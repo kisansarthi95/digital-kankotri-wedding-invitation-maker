@@ -503,7 +503,7 @@
     });
     el.appendChild(list);
     el.appendChild(h('div.row', null,
-      h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.blankProject()); save(); KK.toast('📄 નવી ખાલી કંકોત્રી · New blank'); }); } }, '📄 નવી ખાલી કંકોત્રી · New blank'),
+      h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.blankProject()); save(); KK.toast('📄 નવી કંકોત્રી · New'); }); } }, '📄 નવી કંકોત્રી · New'),
       h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.sampleProject()); save(); KK.toast('📄 નમૂનામાંથી નવી · New from sample'); }); } }, '📄 નમૂનામાંથી · From sample'),
       h('button.btn2', { type: 'button', onclick: function () {
         save().then(function () { var c = JSON.parse(JSON.stringify(p)); c.id = KK.uid('p'); delete c.publish; c.share.publicUrl = ''; c.name = p.name + ' (નકલ)'; loadProject(c); save(); KK.toast('⧉ નકલ બની · Duplicated'); });
@@ -518,7 +518,7 @@
             h('button.btn2', { type: 'button', onclick: function () { close(); } }, 'રદ કરો · Cancel'),
             h('button.btn2', { type: 'button', onclick: function () { close(); doExportJSON(); } }, '⬇️ પહેલાં બેકઅપ · Backup first'),
             h('button.btn2.danger', { type: 'button', onclick: function () { close(); var q = KK.sampleProject(); q.id = p.id; q.publish = p.publish; loadProject(q); save(); KK.toast('♻️ નમૂનો પાછો આવ્યો · Reset to sample'); } }, 'નમૂનાની કંકોત્રી પર રીસેટ · Reset to sample'),
-            h('button.btn2.danger', { type: 'button', onclick: function () { close(); var q = KK.blankProject(); q.id = p.id; q.publish = p.publish; loadProject(q); save(); KK.toast('♻️ ખાલી નમૂનો · Reset to blank'); } }, 'ખાલી નમૂના પર રીસેટ · Reset to blank')));
+            null));
       });
     } }, '♻️ રીસેટ · Reset…')));
     var us = h('p.help');

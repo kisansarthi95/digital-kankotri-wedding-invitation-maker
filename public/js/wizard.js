@@ -83,7 +83,7 @@
           KK.confirm('નવી ખાલી કંકોત્રી શરૂ કરવી છે? હાલની કંકોત્રી “💾 પ્રોજેક્ટ” માં સેવ રહેશે.', 'હા, નવી', false).then(function (ok) {
             if (!ok) return; KK.save().then(function () { KK.loadProject(KK.blankProject()); KK.save(); go(1); });
           });
-        } }, h('span', '📄'), h('b', 'નવી કંકોત્રી'), h('small', 'એ જ ડિઝાઇન, ખાલી માહિતી')),
+        } }, h('span', '📄'), h('b', 'નવી કંકોત્રી'), h('small', 'બધું લખાણ ભરેલું, ફક્ત નામ-તારીખ બદલો')),
         h('button.wbig', { type: 'button', onclick: function () {
           KK.confirm('નમૂનાની કંકોત્રી નવા પ્રોજેક્ટ તરીકે ખોલવી છે? હાલની કંકોત્રી સેવ રહેશે.', 'હા, ખોલો', false).then(function (ok) {
             if (!ok) return; KK.save().then(function () { KK.loadProject(KK.sampleProject()); KK.save(); KK.toast('♻️ નમૂનાની કંકોત્રી ખૂલી'); go(0); });
@@ -111,7 +111,7 @@
       oneByOne(el, {
         key: 'couples', noun: 'યુગલ', list: function () { return p().couples; },
         title: function (c) { return (c.name1 || '') + ' ' + (c.joiner || '') + ' ' + (c.name2 || ''); },
-        add: function () { var c = KK.blankCouple(); c.name1 = 'ચિ. '; c.name2 = 'ચિ. '; c.description = ''; c.date = ''; p().couples.push(c); },
+        add: function () { p().couples.push(KK.blankCouple()); },
         fields: function () {
           return [
             { t: 'text', k: 'name1', label: 'પહેલું નામ', hint: 'ઉદાહરણ: ચિ. રાહુલ' },
@@ -148,7 +148,7 @@
       oneByOne(el, {
         key: 'events', noun: 'પ્રસંગ', list: function () { return s.items; },
         title: function (e) { return e.title; },
-        add: function () { var e = KK.blankEvent(); e.title = ''; e.details = ''; s.items.push(e); },
+        add: function () { s.items.push(KK.blankEvent()); },
         fields: function () {
           return [
             { t: 'text', k: 'title', label: 'પ્રસંગનું નામ', hint: 'ઉદાહરણ: મંડપ મુહૂર્ત' },
@@ -170,7 +170,7 @@
         add: function () {
           var fam = p().sections.filter(function (s) { return s.type === 'blocks' && s !== messageSection(); })[0];
           if (!fam) { fam = KK.makeSection('blocks', 'list'); fam.blocks = []; var a = p().sections, i = a.length; for (var j = a.length - 1; j >= 0; j--) if (a[j].type === 'footer') { i = j; break; } a.splice(i, 0, fam); }
-          fam.blocks.push(KK.blankBlock({ heading: '', items: [], listStyle: 'center', align: 'center' }));
+          fam.blocks.push(KK.blankBlock({ heading: 'યાદીનું શીર્ષક', items: ['શ્રી નામ ૧', 'શ્રી નામ ૨'], listStyle: 'center', align: 'center' }));
         },
         fields: function (b) {
           var x = items.filter(function (y) { return y.block === b; })[0];

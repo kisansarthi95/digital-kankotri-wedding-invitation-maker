@@ -88,11 +88,11 @@
   };
 
   KK.blankBlock = block;
-  KK.blankEvent = function () { return ev('નવો પ્રસંગ', 'તારીખ • સમય'); };
+  KK.blankEvent = function () { return ev('પ્રસંગનું નામ', 'સંવત ૨૦૮૩ મહા સુદ સાતમ • ૧૩/૨/૨૦૨૭ • સવારે ૯-૦૦'); };
   KK.blankButton = function () { return btn('call', '📞 સંપર્ક', ''); };
   KK.blankFirm = function () { return { id: uid('f'), logo: null, name: 'ફર્મનું નામ', address: 'સરનામું', buttons: [btn('map', '📍 લોકેશન જુઓ', '', 'primary')] }; };
   KK.blankCouple = function () {
-    return { id: uid('c'), name1: 'ચિ. વર', name2: 'ચિ. કન્યા', joiner: '💍', image: null, description: 'લગ્નની વિગત અહીં લખો.', date: 'તારીખ', showInHero: true };
+    return { id: uid('c'), name1: 'ચિ. વરનું નામ', name2: 'ચિ. કન્યાનું નામ', joiner: '💍', image: null, description: 'ગામ નિવાસી અ.સૌ. માતાનું નામ તથા શ્રી પિતાનું નામના સુપુત્ર/સુપુત્રી સાથે સંવત ૨૦૮૩ મહા સુદ સાતમ ને શનિવારે તારીખ ૧૩/૨/૨૦૨૭ ના રોજ નિર્ધારેલ છે.', date: '૧૩/૨/૨૦૨૭ શનિવાર', showInHero: true };
   };
   KK.blankGalleryItem = function () { return { id: uid('g'), image: null, caption: '' }; };
   KK.blankGuest = function () { return { id: uid('u'), name: '', phone: '' }; };
@@ -178,17 +178,17 @@
         small: 'પરિવાર', heading: 'આંગણું', bg: 'alt',
         blocks: [
           block({ text: '**નિમંત્રક:** શ્રી રમેશભાઈ મગનભાઈ પટેલ, ૧૨, શાંતિનગર સોસાયટી, આણંદ.\nમો. ૯૮૭૬૫ ૪૩૨૧૦' }),
-          block({ heading: 'વ્હાલા ભાણેજ પક્ષ', items: ['કેતન અશોકભાઈ પટેલ', 'પ્રિયા અશોકભાઈ પટેલ', 'મિહિર જયેશભાઈ અમીન', 'દિયા જયેશભાઈ અમીન'] }),
-          block({ heading: 'દર્શનાભિલાષી', items: ['હર્ષ મહેશભાઈ પટેલ', 'વિશાલ મહેશભાઈ પટેલ', 'ધ્રુવ કિરણભાઈ પટેલ', 'યશ કિરણભાઈ પટેલ', 'પાર્થ નરેશભાઈ પટેલ'] })
+          block({ heading: 'વ્હાલા ભાણેજ પક્ષ', items: ['કેતન અશોકભાઈ અમીન', 'ચિંતન અશોકભાઈ અમીન', 'મિહિર જયેશભાઈ શાહ', 'પાર્થ જયેશભાઈ શાહ', 'નિખિલ રાજેશભાઈ દેસાઈ', 'સાગર રાજેશભાઈ દેસાઈ'] }),
+          block({ heading: 'દર્શનાભિલાષી', items: ['હર્ષ મહેશભાઈ પટેલ', 'વિશાલ મહેશભાઈ પટેલ', 'ધ્રુવ કિરણભાઈ પટેલ', 'યશ કિરણભાઈ પટેલ', 'મીત નરેશભાઈ પટેલ', 'જીગરભાઈ અશોકભાઈ પટેલ', 'ભાવેશભાઈ નટુભાઈ પટેલ', 'તેજસ ઉમેશભાઈ પટેલ', 'દર્શનભાઈ જગદીશભાઈ પટેલ', 'ચેતનભાઈ વિનોદભાઈ પટેલ', 'નીરવભાઈ હિતેશભાઈ પટેલ'] })
         ]
       }),
       sec('blocks', {
         small: 'આશીર્વાદ', heading: 'દિવ્ય આશિષ',
         blocks: [
-          block({ align: 'center', listStyle: 'center', items: ['સ્વ. મગનભાઈ શંકરભાઈ પટેલ', 'સ્વ. શાંતાબેન મગનભાઈ પટેલ', 'સ્વ. ભીખાભાઈ શંકરભાઈ પટેલ'] }),
-          block({ heading: 'સ્નેહાધીન', align: 'center', listStyle: 'center', text: '**પૂ. મહંત શ્રી (નમૂનો)**', items: ['શ્રી મહેશભાઈ મગનભાઈ પટેલ', 'શ્રી કિરણભાઈ મગનભાઈ પટેલ', 'શ્રી નરેશભાઈ ભીખાભાઈ પટેલ', 'શ્રી અશોકભાઈ ભીખાભાઈ પટેલ'] }),
+          block({ align: 'center', listStyle: 'center', items: ['સ્વ. મગનભાઈ શંકરભાઈ પટેલ', 'સ્વ. ભીખાભાઈ શંકરભાઈ પટેલ', 'સ્વ. નટુભાઈ શંકરભાઈ પટેલ', 'સ્વ. છોટાભાઈ શંકરભાઈ પટેલ', 'સ્વ. ગોવિંદભાઈ શંકરભાઈ પટેલ', 'સ્વ. વિઠ્ઠલભાઈ ડાહ્યાભાઈ પટેલ', 'સ્વ. મોહનભાઈ નારણભાઈ પટેલ', 'સ્વ. રણછોડભાઈ નારણભાઈ પટેલ', 'સ્વ. કાનજીભાઈ રામજીભાઈ પટેલ'] }),
+          block({ heading: 'સ્નેહાધીન', align: 'center', listStyle: 'center', text: '**પૂ. સંત શ્રી (નમૂનો)**', items: ['શ્રી મહેશભાઈ મગનભાઈ પટેલ', 'શ્રી કિરણભાઈ મગનભાઈ પટેલ', 'શ્રી નરેશભાઈ ભીખાભાઈ પટેલ', 'શ્રી અશોકભાઈ ભીખાભાઈ પટેલ', 'શ્રી નટુભાઈ ભીખાભાઈ પટેલ', 'શ્રી ઉમેશભાઈ નટુભાઈ પટેલ', 'શ્રી જગદીશભાઈ નટુભાઈ પટેલ', 'શ્રી વિનોદભાઈ છોટાભાઈ પટેલ', 'શ્રી હિતેશભાઈ છોટાભાઈ પટેલ', 'શ્રી રાજુભાઈ ગોવિંદભાઈ પટેલ', 'શ્રી દિલીપભાઈ ગોવિંદભાઈ પટેલ', 'શ્રી સંજયભાઈ ગોવિંદભાઈ પટેલ', 'શ્રી પ્રકાશભાઈ વિઠ્ઠલભાઈ પટેલ', 'શ્રી અરવિંદભાઈ વિઠ્ઠલભાઈ પટેલ', 'શ્રી ભરતભાઈ મોહનભાઈ પટેલ', 'શ્રી કમલેશભાઈ મોહનભાઈ પટેલ', 'શ્રી પંકજભાઈ રણછોડભાઈ પટેલ', 'શ્રી અનિલભાઈ કાનજીભાઈ પટેલ'] }),
           block({ heading: 'મલકાતું મોસાળ પક્ષ', align: 'center', listStyle: 'center', items: ['શ્રી હસમુખભાઈ ચીમનલાલ અમીન', 'શ્રી જયેશભાઈ ચીમનલાલ અમીન'] }),
-          block({ kind: 'poem', heading: 'કલરવ', align: 'center', text: 'સરોવર જલથી શોભે,\nગગનથી તારા શોભે,\nબાગ ફૂલોથી શોભે,\nઆંગણું અવસરથી શોભે,\nમારા ભાઈ તથા બહેનના લગ્નમાં જરૂર ને જરૂર આવજો.\n**આરવ, ક્રિશા, વિહાન, માહી, દેવાંશ.**' })
+          block({ kind: 'poem', heading: 'કલરવ', align: 'center', text: 'સરોવર જલથી શોભે,\nગગનથી તારા શોભે,\nબાગ ફૂલોથી શોભે,\nઆંગણું અવસરથી શોભે,\nમારા ભાઈ તથા બહેનના લગ્નમાં જરૂર ને જરૂર આવજો.\n**આરવ, ક્રિશા, વિહાન, માહી, દેવાંશ, ધ્રુવી, રિયાંશ, કાવ્યા, વેદ, હેત્વી.**' })
         ]
       }),
       sec('business', {
@@ -206,28 +206,11 @@
     return p;
   };
 
-  /* A clean starting point for a brand new invitation. */
+  /* A new invitation starts fully filled in with the sample text and events,
+     so the user only changes names, dates and photos. */
   KK.blankProject = function () {
-    var t = JSON.parse(JSON.stringify(KK.THEME_PRESETS[0]));
-    delete t.name;
-    var p = Object.assign({
-      version: 1, id: uid('p'), name: 'નવી કંકોત્રી', lang: 'gu',
-      meta: { title: 'શુભ લગ્ન', ogTitle: 'શુભ લગ્ન', description: 'કંકોત્રી ખોલવા ટચ કરો 💌' },
-      theme: t, images: {}
-    }, baseSettings());
-    p.gate.subtitle = 'પરિવારનું નામ • ગામ';
-    p.couples = [KK.blankCouple()];
-    p.sections = [
-      KK.makeSection('hero'),
-      (function () { var s = KK.makeSection('blocks'); s.small = 'શુભ આમંત્રણ'; s.heading = 'હાર્દિક નિમંત્રણ'; s.blocks[0].text = 'આમંત્રણનો સંદેશ અહીં લખો.'; return s; })(),
-      KK.makeSection('couples'),
-      KK.makeSection('events'),
-      KK.makeSection('blocks', 'list'),
-      KK.makeSection('contact'),
-      KK.makeSection('footer')
-    ];
-    var d = new Date(Date.now() + 60 * 864e5);
-    p.countdown.target = d.toISOString().slice(0, 10) + 'T10:00';
+    var p = KK.sampleProject();
+    p.name = 'નવી કંકોત્રી';
     return p;
   };
 })(window.KK = window.KK || {});
