@@ -25,6 +25,7 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, acceptDownloads: true });
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem('kk_test')) { sessionStorage.setItem('kk_test', '1'); localStorage.setItem('kk_mode', 'advanced'); } });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -38,7 +39,7 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   await page.waitForTimeout(2000);
   ok(await pv().locator('section.s, header.hero, footer.ft').count() === 8, 'preview shows the 8 original sections');
   ok((await pv().locator('.hero .nm').count()) === 3, 'cover shows 3 couples');
-  ok(await pv().locator('.kk-img img').count() >= 6, 'all 6 original photos are in the preview');
+  ok(await pv().locator('.kk-img img').count() >= 6, 'all 6 sample photos are in the preview');
 
   /* edit a text and see it live */
   await page.locator('details.sec').first().locator('summary').click();
@@ -184,7 +185,7 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   await guest.goto(link);
   await guest.waitForTimeout(1000);
   const og = await guest.getAttribute('meta[property="og:image"]', 'content');
-  ok(/\/i\/[a-z0-9]{8}\/img_radhakrishna/.test(og || ''), 'WhatsApp preview image (og:image) is the first photo');
+  ok(/\/i\/[a-z0-9]{8}\/img_hero/.test(og || ''), 'WhatsApp preview image (og:image) is the first photo');
   const ogRes = await guest.request.get(og);
   ok(ogRes.ok() && /image/.test(ogRes.headers()['content-type']), 'preview image loads');
   ok((await guest.getAttribute('meta[property="og:title"]', 'content')).length > 0, 'og:title present');
@@ -222,6 +223,41 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   ok((await guest.locator('.hero h1').textContent()) === 'મંગળ પરિણય', 'sending changes updates the same link');
   await page.locator('.mbox button:has-text("બંધ")').click();
 
+  /* simple step-by-step mode on a phone (fresh browser) */
+  console.log('Simple mode');
+  const sctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  const simple = await sctx.newPage();
+  const sErr = [];
+  simple.on('pageerror', e => sErr.push(e.message));
+  await simple.goto(BASE + '/');
+  await simple.waitForTimeout(1500);
+  ok(await simple.locator('.wsteps button').count() === 10, 'simple mode is the default and shows 10 numbered steps');
+  ok(await simple.locator('.tabs').isHidden(), 'advanced tabs are hidden in simple mode');
+  await simple.tap('.wnav .btn2.primary');
+  ok((await simple.locator('.whead h2').textContent()).includes('પરિવાર'), 'next goes to step 2');
+  ok(await simple.locator('small.hint').count() >= 3, 'each field has a hint');
+  await simple.locator('input[data-k="gate.subtitle"]').fill('શાહ પરિવાર • સુરત');
+  await simple.tap('.wnav .btn2.primary');
+  const chipsBefore = await simple.locator('.wchips button').count();
+  await simple.tap('.wbody button.add');
+  await simple.waitForTimeout(300);
+  ok(await simple.locator('.wchips button').count() === chipsBefore + 1, 'adds a couple one at a time');
+  await simple.locator('.wcard input[data-k="name1"]').fill('ચિ. મીત');
+  await simple.waitForTimeout(400);
+  ok((await simple.frameLocator('#pv').locator('.hero .nm', { hasText: 'ચિ. મીત' }).count()) === 1, 'new couple shows in preview');
+  ok((await simple.frameLocator('#pv').locator('footer.ft').textContent()).includes('શાહ પરિવાર'), 'family name fills the footer');
+  await simple.tap('.wsteps button:nth-child(10)');
+  ok(await simple.locator('.wdone').count() === 1, 'last step shows the finish page');
+  await simple.tap('.wsteps button:nth-child(1)');
+  await simple.tap('.wbig:has-text("નમૂનાની")');
+  await simple.tap('.mbtns .btn2.primary');
+  await simple.waitForTimeout(800);
+  ok((await simple.frameLocator('#pv').locator('footer.ft').textContent()).includes('પટેલ પરિવાર'), 'sample invitation can be restored');
+  await simple.tap('#mode');
+  ok(await simple.locator('.tabs').isVisible(), 'mode button switches to advanced');
+  ok(sErr.length === 0, 'no JavaScript errors in simple mode' + (sErr.length ? ': ' + sErr.join(' | ') : ''));
+  await sctx.close();
+
   /* mobile editor */
   const phone = await browser.newPage({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
   await phone.goto(BASE + '/');
@@ -236,9 +272,9 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   /* reset */
   await page.click('.tabs button[data-tab="project"]');
   await page.click('text=રીસેટ · Reset…');
-  await page.click('text=મૂળ કોરડિયા કંકોત્રી પર રીસેટ');
+  await page.click('text=નમૂનાની કંકોત્રી પર રીસેટ');
   await page.waitForTimeout(800);
-  ok(await pv().locator('.hero .nm').count() === 3, 'reset brings back the original invitation');
+  ok(await pv().locator('.hero .nm').count() === 3, 'reset brings back the sample invitation');
 
   await browser.close();
   console.log(`\n${passed} passed, ${failed} failed. Screenshots in ${OUT}`);

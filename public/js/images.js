@@ -237,6 +237,7 @@
           h('button.btn2.sm', { type: 'button', onclick: function () { KK.chooseImage().then(use); } }, '🖼️ લાઇબ્રેરી · Library'),
           rec ? h('button.btn2.sm.danger', { type: 'button', onclick: function () { setVal(null); } }, '✖ દૂર · Remove') : null));
       wrap.appendChild(row);
+      if (f.hint) wrap.appendChild(h('small.hint', '👉 ' + f.hint));
       if (rec && !f.noStyle) {
         var g = h('details.grp.imgset', null, h('summary', '⚙️ ફોટો સેટિંગ્સ · Size, crop & position'));
         var body = h('div.gbody');

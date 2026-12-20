@@ -41,7 +41,7 @@
 
   function label(f, input, extra) {
     return h('label.fld' + (f.wide ? '.wide' : '') + (f.cls ? '.' + f.cls : ''), null,
-      h('span.lb', f.label || ''), input, f.help ? h('small.help', f.help) : null, extra || null);
+      h('span.lb', f.label || ''), input, f.help ? h('small.help', f.help) : null, extra || null, f.hint ? h('small.hint', '👉 ' + f.hint) : null);
   }
 
   var T = {};
@@ -64,7 +64,7 @@
     i.value = (get(o, f.k) || []).join('\n');
     i.addEventListener('input', function () { set(o, f.k, i.value.split('\n')); ch(f); });
     i.addEventListener('change', function () { set(o, f.k, i.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean)); ch(f); });
-    return label(f, i, h('small.help', f.help ? '' : 'એક લીટીમાં એક · one per line'));
+    return label(f, i, f.hint ? null : h('small.help', f.help ? '' : 'એક લીટીમાં એક · one per line'));
   };
   T.number = function (f, o, ch) {
     var i = h('input', { type: 'number', value: get(o, f.k), min: f.min, max: f.max, step: f.step || 1, 'data-k': f.k });

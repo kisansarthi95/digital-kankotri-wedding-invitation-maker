@@ -5,7 +5,7 @@
   var rt = KK.rt = KankotriRuntime(window, document);
   var RUNTIME_SRC = KankotriRuntime.toString();
 
-  var app = KK.app = { project: null, tab: 'content', device: 'mobile', openSec: null, play: false, history: [], future: [], lastSnap: '', saving: false };
+  var app = KK.app = { mode: (function () { try { return localStorage.getItem('kk_mode') || 'simple'; } catch (e) { return 'simple'; } })(), project: null, tab: 'content', device: 'mobile', openSec: null, play: false, history: [], future: [], lastSnap: '', saving: false };
 
   var TABS = [
     ['content', '✏️', 'સામગ્રી', 'Content'],
@@ -120,6 +120,7 @@
     w.style.width = d[0] * s + 'px'; w.style.height = hgt * s + 'px';
     w.className = 'fwrap dev-' + app.device;
   }
+  KK.selectInPreview = function (id, scroll) { selectInPreview(id, scroll); };
   function selectInPreview(id, scroll) { var f = frame(); if (f && f.contentWindow) f.contentWindow.postMessage({ kk: 'select', id: id, scroll: scroll }, '*'); }
 
   function exportHTML() { return rt.documentHTML(app.project, RUNTIME_SRC); }
@@ -180,6 +181,9 @@
     document.body.appendChild(i); i.click();
   }
 
+  KK.loadProject = function (p) { loadProject(p); };
+  KK.save = function () { return save(); };
+  KK.fullscreen = function () { fullscreen(); };
   function loadProject(p) {
     app.project = p;
     app.history = []; app.future = []; app.lastSnap = snap(); app.openSec = null;
@@ -254,6 +258,8 @@
   function renderTab() {
     var y = body.scrollTop;
     body.innerHTML = '';
+    document.body.classList.toggle('simple', app.mode === 'simple');
+    if (app.mode === 'simple') { KK.wizard(body); return; }
     var fn = { content: tabContent, couples: tabCouples, sections: tabSections, photos: tabPhotos, design: tabDesign, animation: tabAnimation, share: tabShare, project: tabProject }[app.tab];
     fn(body);
     body.scrollTop = y;
@@ -498,7 +504,7 @@
     el.appendChild(list);
     el.appendChild(h('div.row', null,
       h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.blankProject()); save(); KK.toast('📄 નવી ખાલી કંકોત્રી · New blank'); }); } }, '📄 નવી ખાલી કંકોત્રી · New blank'),
-      h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.sampleProject()); save(); KK.toast('📄 નમૂનામાંથી નવી · New from sample'); }); } }, '📄 કોરડિયા નમૂનામાંથી · From sample'),
+      h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.sampleProject()); save(); KK.toast('📄 નમૂનામાંથી નવી · New from sample'); }); } }, '📄 નમૂનામાંથી · From sample'),
       h('button.btn2', { type: 'button', onclick: function () {
         save().then(function () { var c = JSON.parse(JSON.stringify(p)); c.id = KK.uid('p'); delete c.publish; c.share.publicUrl = ''; c.name = p.name + ' (નકલ)'; loadProject(c); save(); KK.toast('⧉ નકલ બની · Duplicated'); });
       } }, '⧉ આ પ્રોજેક્ટની નકલ · Duplicate')));
@@ -511,7 +517,7 @@
           h('div.mbtns.col', null,
             h('button.btn2', { type: 'button', onclick: function () { close(); } }, 'રદ કરો · Cancel'),
             h('button.btn2', { type: 'button', onclick: function () { close(); doExportJSON(); } }, '⬇️ પહેલાં બેકઅપ · Backup first'),
-            h('button.btn2.danger', { type: 'button', onclick: function () { close(); var q = KK.sampleProject(); q.id = p.id; q.publish = p.publish; loadProject(q); save(); KK.toast('♻️ મૂળ કંકોત્રી પાછી આવી · Reset to original'); } }, 'મૂળ કોરડિયા કંકોત્રી પર રીસેટ · Reset to original'),
+            h('button.btn2.danger', { type: 'button', onclick: function () { close(); var q = KK.sampleProject(); q.id = p.id; q.publish = p.publish; loadProject(q); save(); KK.toast('♻️ નમૂનો પાછો આવ્યો · Reset to sample'); } }, 'નમૂનાની કંકોત્રી પર રીસેટ · Reset to sample'),
             h('button.btn2.danger', { type: 'button', onclick: function () { close(); var q = KK.blankProject(); q.id = p.id; q.publish = p.publish; loadProject(q); save(); KK.toast('♻️ ખાલી નમૂનો · Reset to blank'); } }, 'ખાલી નમૂના પર રીસેટ · Reset to blank')));
       });
     } }, '♻️ રીસેટ · Reset…')));
@@ -538,6 +544,7 @@
       h('div.brand', null, h('span.logo', '💌'), h('div', null, h('b', 'કંકોત્રી બિલ્ડર'), h('small#pname', app.project.name))),
       h('div.tact', null,
         h('span#status.status.saved', '✓ સેવ થયું'),
+        h('button#mode.btn2.sm', { type: 'button', onclick: function (e) { setMode(app.mode === 'simple' ? 'advanced' : 'simple'); } }, app.mode === 'simple' ? '⚙️ એડવાન્સ' : '✨ સરળ'),
         h('button#undo.ib', { type: 'button', title: 'Undo (Ctrl+Z)', onclick: undo }, '↶'),
         h('button#redo.ib', { type: 'button', title: 'Redo (Ctrl+Y)', onclick: redo }, '↷'),
         h('button.btn2.sm.hide-s', { type: 'button', onclick: fullscreen }, '⛶ પૂર્ણ પ્રિવ્યૂ'),
@@ -558,6 +565,14 @@
       h('button', { type: 'button', onclick: fullscreen }, '⛶ પૂર્ણ'),
       h('button', { type: 'button', onclick: KK.openShare }, '📤 શેર')));
   }
+  function setMode(m) {
+    app.mode = m;
+    try { localStorage.setItem('kk_mode', m); } catch (e) { }
+    var b = document.getElementById('mode'); if (b) b.textContent = m === 'simple' ? '⚙️ એડવાન્સ' : '✨ સરળ';
+    renderTab(); body.scrollTop = 0;
+    KK.toast(m === 'simple' ? '✨ સરળ મોડ: એક પછી એક પગલું' : '⚙️ એડવાન્સ મોડ: બધા વિકલ્પો');
+  }
+  KK.setMode = setMode;
   function mview(v) {
     document.body.classList.toggle('mv-preview', v === 'preview');
     Array.prototype.forEach.call(document.querySelectorAll('.mnav [data-mv]'), function (b) { b.classList.toggle('on', b.getAttribute('data-mv') === v); });

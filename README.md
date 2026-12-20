@@ -1,8 +1,16 @@
 # ડિજિટલ કંકોત્રી બિલ્ડર · Digital Kankotri Builder
 
-A no-code builder for Gujarati (and multilingual) digital wedding invitations. It started from the
-Koradiya family invitation (“મંગળ પરિણય — કોરડિયા પરિવાર”). That invitation's maroon and gold design, Gujarati fonts,
-animations and photos are kept as the built-in sample, and every text, photo, color and animation can now be edited.
+A no-code builder for Gujarati (and multilingual) digital wedding invitations. Its maroon and gold design, Gujarati fonts
+and animations come from a real invitation. The built-in sample uses a made-up family (“પટેલ પરિવાર”) with placeholder
+photos, so no real family's details are stored in this repo. Every text, photo, color and animation can be edited.
+
+## Two modes
+
+* **✨ સરળ (Simple, default):** 10 numbered steps that ask for one thing at a time, with a 👉 hint under every field:
+  start, family, couples (added one by one), main photo, date, invitation message, events (one by one),
+  family name lists (one by one), business and contact, and done. Design and animations stay as they are.
+  Step 1 can also reopen the built-in sample at any time.
+* **⚙️ એડવાન્સ (Advanced):** the full editor described below. The button in the top bar switches between the modes.
 
 * **Editor** (`public/`): plain HTML, CSS and JavaScript with no build step and no libraries. It works on Android phones and on desktop.
 * **Sharing server** (`worker/`): a small Cloudflare Worker that stores finished invitations and serves them as links,
@@ -88,7 +96,7 @@ That address already serves everything: the editor at `/`, the admin panel at `/
 echo "ADMIN_PASSWORD=test-admin-123" > .dev.vars
 npm run db:init:local
 npx wrangler dev --port 8787          # open http://127.0.0.1:8787 and http://127.0.0.1:8787/admin
-node tests/e2e.js                      # 47 browser checks: editor, payment, admin, shared link, phone layout
+node tests/e2e.js                      # 58 browser checks: editor, payment, admin, shared link, phone layout
 ```
 
 The editor can also be opened without the server, for example straight from `public/index.html`. In that case everything works except sharing.
@@ -99,8 +107,9 @@ The editor can also be opened without the server, for example straight from `pub
 public/index.html          editor
 public/admin.html          admin panel
 public/js/runtime.js       invitation renderer (preview and shared link)
-public/js/sample-project.js the original Koradiya invitation as data, blank template, themes
-public/js/sample-images.js the 6 original photos
+public/js/sample-project.js sample invitation (made-up family), blank template, themes
+public/js/wizard.js        simple step-by-step mode
+public/js/sample-images.js placeholder photos for the sample
 public/js/editor.js        tabs, live preview, autosave, undo, import/export
 public/js/forms.js         form builder and dialogs
 public/js/schemas.js       fields for every section and setting
@@ -110,6 +119,5 @@ public/js/admin.js         admin panel
 public/js/store.js         browser storage (IndexedDB)
 worker/index.js            Cloudflare Worker (API, invitation pages, photos)
 migrations/0001_init.sql   database table
-original/                  the original invitation file, unchanged
 tests/e2e.js               end-to-end tests
 ```
