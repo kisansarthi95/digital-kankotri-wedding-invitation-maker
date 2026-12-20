@@ -77,6 +77,8 @@
   function save() {
     return KK.store.save(app.project).then(function () { setStatus('saved'); }).catch(function (e) {
       console.error(e); setStatus('error');
+      if (app.saveWarned) return;
+      app.saveWarned = true;
       KK.toast('સેવ ન થયું: જગ્યા ઓછી છે? JSON ડાઉનલોડ કરી લો. · Save failed', true);
     });
   }
