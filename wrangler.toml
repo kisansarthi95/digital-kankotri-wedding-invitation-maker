@@ -1,0 +1,28 @@
+# Cloudflare Worker that stores and serves shared invitations. See README for setup.
+name = "kankotri"
+main = "worker/index.js"
+compatibility_date = "2025-06-01"
+# keep the renderer source unchanged, because it is copied into every invitation page
+keep_names = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kankotri"
+database_id = "00000000-0000-0000-0000-000000000000" # replace with the id from `npx wrangler d1 create kankotri`
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "kankotri"
+
+[vars]
+UPI_ID = "yourname@okaxis"        # your UPI ID
+UPI_NAME = "Kisan Sarthi"         # name shown in UPI apps
+PRICE = "199"                     # one-time price in rupees
+ADMIN_WHATSAPP = "919999999999"   # your WhatsApp number with country code
+BUILDER_URL = "https://kisansarthi95.github.io/digital-kankotri-wedding-invitation-maker/"
+# ADMIN_PASSWORD is a secret: npx wrangler secret put ADMIN_PASSWORD
