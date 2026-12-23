@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>નમૂનાની કંકોત્રી</title>
+<meta name="robots" content="noindex">
+</head>
+<body style="margin:0;background:#2e0306;color:#f7e6b8;font-family:sans-serif">
+<p id="msg" style="text-align:center;padding:40px">નમૂનો ખૂલે છે…</p>
+<script src="js/runtime.js"></script>
+<script src="js/designs.js"></script>
+<script src="js/sample-images.js"></script>
+<script src="js/sample-project.js"></script>
+<script>
+/* Opens a design with the sample family, exactly as guests would see it. */
+(function () {
+  var D = KK.designs;
+  var id = (/[?&]d=([a-z]+)/.exec(location.search) || [])[1] || 'classic';
+  var p = KK.sampleProject();
+  p.design = D.get(id).id;
+  var home = new URL('./', location.href).href;
+  function show(html) { document.open(); document.write(html); document.close(); }
+  if (p.design === 'classic') {
+    p.brand = { url: home, label: '💌 Kisan Sarthi • મારી કંકોત્રી બનાવો' };
+    show(KankotriRuntime(window, document).documentHTML(p, KankotriRuntime.toString()));
+    return;
+  }
+  var d = D.get(p.design);
+  fetch(d.path + 'index.html').then(function (r) { return r.text(); }).then(function (t) {
+    show(D.inject(t, D.config[p.design](p, { builderUrl: home }), new URL(d.path, location.href).href));
+  }).catch(function () { document.getElementById('msg').textContent = 'નમૂનો ખૂલ્યો નહીં. ફરી પ્રયત્ન કરો.'; });
+})();
+</script>
+</body>
+</html>

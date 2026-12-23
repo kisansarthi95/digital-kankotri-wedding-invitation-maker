@@ -24,8 +24,10 @@
     var p = JSON.parse(JSON.stringify(KK.app.project));
     var images = {};
     Object.keys(p.images).forEach(function (id) { images[id] = p.images[id].src; p.images[id].src = ''; });
+    var videos = {};
+    Object.keys(p.videos || {}).forEach(function (id) { if (/^data:/.test(p.videos[id].src)) videos[id] = p.videos[id].src; p.videos[id].src = ''; });
     delete p.publish;
-    return { project: p, images: images };
+    return { project: p, images: images, videos: videos };
   }
 
   function compress(file) {
@@ -76,6 +78,9 @@
         actions.appendChild(h('a.btn2.green', { href: 'https://wa.me/?text=' + encodeURIComponent(waText(p, url)), target: '_blank', rel: 'noopener' }, '💬 WhatsApp પર શેર કરો'));
         actions.appendChild(h('button.btn2', { type: 'button', onclick: function () { navigator.clipboard.writeText(url).then(function () { KK.toast('✓ લિંક કૉપી થઈ'); }); } }, '📋 લિંક કૉપી કરો'));
         actions.appendChild(h('a.btn2', { href: url, target: '_blank', rel: 'noopener' }, '👁️ લિંક ખોલો'));
+        actions.appendChild(h('button.btn2', { type: 'button', onclick: function () {
+          KK.rsvpModal('🙋 મહેમાનોના જવાબો', function () { return api('/api/invites/' + pub.slug + '/rsvps', { headers: { 'x-edit-key': pub.editKey } }).then(function (d) { return d.rsvps; }); });
+        } }, '🙋 “અમે આવીશું” જવાબો જુઓ'));
       } else if (status === 'rejected') {
         st.textContent = '❌ પેમેન્ટ મંજૂર થયું નથી. કૃપા કરી અમારો સંપર્ક કરો.';
         actions.appendChild(h('a.btn2.green', { href: adminMsg(), target: '_blank', rel: 'noopener' }, '💬 સંપર્ક કરો'));
