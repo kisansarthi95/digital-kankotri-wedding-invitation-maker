@@ -49,12 +49,12 @@
     W.idx[key] = i;
     var chips = h('div.wchips', null, arr.map(function (it, n) {
       return h('button' + (n === i ? '.on' : ''), { type: 'button', onclick: function () { W.idx[key] = n; KK.renderTab(); } },
-        h('b', String(n + 1)), ' ', String(o.title(it) || o.noun).slice(0, 26));
+        h('b', String(n + 1)), ' ', String(o.title(it) || KK.f(o.noun)).slice(0, 26));
     }));
     el.appendChild(chips);
     if (arr.length) {
       var it = arr[i];
-      var card = h('div.wcard', null, h('div.wcardh', null, h('span.wnum', String(i + 1)), h('b', o.noun + ' ' + (i + 1)),
+      var card = h('div.wcard', null, h('div.wcardh', null, h('span.wnum', String(i + 1)), h('b', KK.f('{0} {1}', KK.f(o.noun), i + 1)),
         h('button.ib.danger', { type: 'button', title: 'કાઢો', onclick: function () {
           KK.confirm(KK.f('{0} {1} કાઢી નાખવું છે?', KK.f(o.noun), i + 1), 'કાઢી નાખો').then(function (ok) {
             if (!ok) return; o.remove ? o.remove(it, i) : arr.splice(i, 1); W.idx[key] = Math.max(0, i - 1); ch(); KK.renderTab();
@@ -62,7 +62,7 @@
         } }, '🗑')));
       KK.form(card, it, o.fields(it), function () {
         ch();
-        var c = chips.children[i]; if (c) c.lastChild.textContent = ' ' + String(o.title(it) || o.noun).slice(0, 26);
+        var c = chips.children[i]; if (c) c.lastChild.textContent = ' ' + String(o.title(it) || KK.f(o.noun)).slice(0, 26);
       });
       el.appendChild(card);
     } else {

@@ -1,7 +1,6 @@
 1ybdige	વેબસાઇટ કઈ ભાષામાં જોઈએ? • वेबसाइट किस भाषा में चाहिए? • Which language do you want?	index.html
-1rvwjya	"><span>👁️ નમૂનો જુઓ</span></a>	index.html
-occz06	">✏️ આ ડિઝાઇનથી બનાવો</a>	index.html
-1co4vpm	" target="_blank" rel="noopener">👁️ નમૂનો જુઓ</a></div></div>	index.html
+q0tqxy	નમૂનો જુઓ	index.html
+o2l09o	આ ડિઝાઇનથી બનાવો	index.html
 1xize4m	એક કંકોત્રીનો એક વખતનો ચાર્જ: ₹{0}	index.html
 1rdg67g	ડિજિટલ કંકોત્રી બનાવો — Kisan Sarthi	index.html
 xlrpob	ડિજિટલ કંકોત્રી	index.html
@@ -91,10 +90,10 @@ ic9qsi	ઉદાહરણ: ખાસ નોંધ	design-ui.js
 bvautu	લખાણ	design-ui.js
 1a230yb	ખાલી રાખી શકો	design-ui.js
 55e63d	નામોની યાદી (એક લીટીમાં એક નામ)	design-ui.js
-4mqdia	＋ નવો વિભાગ ઉમેરાયો	design-ui.js
-rsshnz	＋ લખાણ વાળો વિભાગ ઉમેરો	design-ui.js
-9pnf9g	＋ નામોની યાદી ઉમેરાઈ	design-ui.js
-pm0i9n	＋ નામોની યાદી ઉમેરો	design-ui.js
+1c7jsfr	નવો વિભાગ ઉમેરાયો	design-ui.js
+u0w1vu	લખાણ વાળો વિભાગ ઉમેરો	design-ui.js
+1jqbzcj	નામોની યાદી ઉમેરાઈ	design-ui.js
+140sple	નામોની યાદી ઉમેરો	design-ui.js
 le48j9	સગાઈ જેવો કોઈ પ્રસંગ ન જોઈતો હોય તો તે “કાર્યક્રમ” માંથી કાઢી નાખો. અહીં આખો વિભાગ ચાલુ/બંધ થાય છે.	design-ui.js
 1qcm83v	ડિઝાઇનનો વિડીયો	design-ui.js
 2pyfbn	વિડીયો નહીં (ડિઝાઇન મુજબ)	design-ui.js
@@ -381,8 +380,6 @@ exj1gc	ગણેશ સ્થાપન / મંડપ	designs.js
 402rzj	હસ્તમેળાપ (લગ્ન મંડપ)	designs.js
 zbmedr	વર-કન્યા (સત્કાર)	designs.js
 gd07bo	યુગલ	designs.js,editor.js,wizard.js
-10x00xk	સવારે|કલાકે|વાગ્યે|વાગે|सुबह|प्रातः|सकाळी|बजे|वाजता|morning|\\ba\\.?m\\b\\.?	designs.js
-1v91h0o	બપોરે|સાંજે|રાત્રે|दोपहर|शाम|सायं|संध्या|रात|दुपारी|संध्याकाळी|रात्री|afternoon|evening|night|\\bp\\.?m\\b\\.?	designs.js
 1q4535q	જાન્યુઆરી	designs.js,app.js,app.js
 9pbtvf	ફેબ્રુઆરી	designs.js,app.js,app.js
 135cmvw	માર્ચ	designs.js,app.js,app.js
@@ -446,8 +443,8 @@ kncgya	આ ફાઇલ કંકોત્રી પ્રોજેક્ટ ન
 1t4qgtt	વિભાગ ડુપ્લિકેટ થયો · Duplicated	editor.js
 j43fr3	“{0}” વિભાગ કાઢી નાખવો છે? (Undo થી પાછો લાવી શકાશે) · Delete this section?	editor.js
 1y3u1y3	કાઢી નાખો · Delete	editor.js,forms.js
-1nbe5ai	＋ વિભાગ ઉમેરાયો · Section added	editor.js
-vme54	＋ નવો વિભાગ · Add a section	editor.js
+1celzgj	વિભાગ ઉમેરાયો · Section added	editor.js
+49ot9x	નવો વિભાગ · Add a section	editor.js
 1dvdk2i	રદ કરો · Cancel	editor.js,forms.js,images.js,publish.js
 mn6d4t	બતાવો / છુપાવો · Show / hide	editor.js
 zk1ds0	ઉપર · Up	editor.js,forms.js
@@ -470,7 +467,7 @@ sr4mdr	ઉપ-શીર્ષક · Subtitle	editor.js,schemas.js
 xwgh2f	મહોર લખાણ · Seal text	editor.js,schemas.js
 ydds81	સૂચન · Hint	editor.js,schemas.js
 wsv7dv	છુપાયેલ	editor.js
-v433za	＋ નવો વિભાગ ઉમેરો · Add section	editor.js
+1a8w8q3	નવો વિભાગ ઉમેરો · Add section	editor.js
 opa0b9	યુગલો · Couples	editor.js,schemas.js
 kd4qv9	ગમે તેટલાં યુગલો ઉમેરો. દરેકનો અલગ ફોટો અને વિગત. ક્રમ બદલવા ▲▼ દબાવો.	editor.js
 pe0otb	ભાગો · Parts	editor.js
@@ -510,7 +507,7 @@ clgwea	“{0}” થીમ કાઢી નાખવી છે?	editor.js
 eyot4u	મારી થીમ {0}	editor.js
 ao2ru8	થીમ સેવ થઈ · Theme saved	editor.js
 1ahpof4	સેવ ન થઈ	editor.js
-178s77c	＋ હાલની ડિઝાઇન થીમ તરીકે સેવ કરો · Save current as theme	editor.js
+h50mpv	હાલની ડિઝાઇન થીમ તરીકે સેવ કરો · Save current as theme	editor.js
 1hjr0y1	એનિમેશન · Animation	editor.js,schemas.js
 19kxhtt	પ્રિવ્યૂમાં “▶ શરૂઆતથી” દબાવીને દરવાજો અને આપોઆપ સ્ક્રોલ જુઓ.	editor.js
 cgvacu	“{0}” ડિઝાઇનનાં એનિમેશન અને સંગીત તૈયાર છે. શરૂઆતનો દરવાજો / કવર “🎨 ડિઝાઇન” માં ભાગ તરીકે ચાલુ-બંધ થાય છે. નીચેનાં સેટિંગ “મંગળ પરિણય” ડિઝાઇન માટે છે.	editor.js
@@ -532,7 +529,7 @@ dro1xj	દરેક મહેમાનને તેમના નામ સાથ
 a2d72p	નામ · Name	editor.js,schemas.js
 1j4yo8c	મોબાઇલ · Phone	editor.js
 12nbdfq	WhatsApp મોકલો	editor.js
-o2o7ea	＋ મહેમાન · Add guest	editor.js
+1mliaed	મહેમાન · Add guest	editor.js
 1ij8frn	રમેશભાઈ પટેલ, {0}	editor.js
 1jvkmmn	સુરેશભાઈ શાહ, {0}	editor.js
 1aks9ym	ઘણા મહેમાન એકસાથે · Bulk add	editor.js
@@ -541,9 +538,11 @@ ox8bvx	રદ કરો	editor.js
 1ym0c1g	ઉમેરો · Add	editor.js,forms.js
 1itfjv4	ઘણા એકસાથે · Bulk add	editor.js
 1hwbax4	ℹ️ લિંક કેવી રીતે બને છે? · How sharing works	editor.js
-1jt6zr7	<ol><li>“📤 શેર કરો” દબાવો અને UPI થી એક વખતનું પેમેન્ટ કરો.</li><li>નામ, મોબાઇલ અને પેમેન્ટનો સ્ક્રીનશોટ મોકલો.</li>	editor.js
-10gdxsf	<li>અમે તપાસીને મંજૂર કરીએ એટલે લિંક ચાલુ થશે.</li><li>WhatsApp માં લિંક સાથે કંકોત્રીનો પહેલો ફોટો દેખાશે, અને iPhone તથા Android બંનેમાં ખૂલશે.</li></ol>	editor.js
-slv9df	<p>પછી ફેરફાર કરો તો “નવા ફેરફાર લિંકમાં મોકલો” દબાવો, લિંક એ જ રહેશે.</p>	editor.js
+1xjpvkl	“📤 શેર કરો” દબાવો અને UPI થી એક વખતનું પેમેન્ટ કરો.	editor.js
+1uvff1i	નામ, મોબાઇલ અને પેમેન્ટનો સ્ક્રીનશોટ મોકલો.	editor.js
+vc0hmk	અમે તપાસીને મંજૂર કરીએ એટલે લિંક ચાલુ થશે.	editor.js
+16yg0q0	WhatsApp માં લિંક સાથે કંકોત્રીનો પહેલો ફોટો દેખાશે, અને iPhone તથા Android બંનેમાં ખૂલશે.	editor.js
+15qgy2k	પછી ફેરફાર કરો તો “નવા ફેરફાર લિંકમાં મોકલો” દબાવો, લિંક એ જ રહેશે.	editor.js
 e6rry9	સેવ અને એક્સપોર્ટ · Save & export	editor.js
 12b3yjq	દરેક ફેરફાર આ બ્રાઉઝરમાં આપોઆપ સેવ થાય છે. બેકઅપ માટે JSON ડાઉનલોડ કરતા રહો.	editor.js
 eyu0lu	લિંક બનાવો અને શેર કરો · Share	editor.js
@@ -685,7 +684,7 @@ blog43	ફરી તપાસો	publish.js
 1m8yg2h	તમારી કંકોત્રીની લિંક	publish.js
 1ej2ko1	લિંક પર ક્લિક કરવાથી કંકોત્રી iPhone અને Android બંનેમાં ખૂલશે. એડિટરમાં ફેરફાર કર્યા પછી “નવા ફેરફાર લિંકમાં મોકલો” દબાવો.	publish.js
 1vffvka	તમારું નામ	publish.js
-va0255	મોબાઇલ નંબર	publish.js,wizard.js,app.js,app.js,app.js
+va0255	મોબાઇલ નંબર	publish.js,wizard.js,app.js,app.js,app.js,index.html
 12xqet4	સ્ક્રીનશોટ પસંદ કરો	publish.js
 rscnol	ફોટો ખૂલ્યો નહીં	publish.js
 1469mue	મોકલો	publish.js
@@ -702,7 +701,10 @@ bpycah	કૉપી	publish.js
 1kjof7b	{0}. તમારી માહિતી	publish.js
 8296wl	{0}. પેમેન્ટનો સ્ક્રીનશોટ	publish.js
 1qhya87	મોકલ્યા પછી અમે પેમેન્ટ તપાસીને લિંક ચાલુ કરીશું. તમારી કંકોત્રી પણ સાથે સેવ થશે.	publish.js
-1gonse7	JavaScript ચાલુ કરો.</p></noscript>	runtime.js
+1qfe15p	JavaScript ચાલુ કરો.	runtime.js
+qap91c	ભગવાન / શુભ ચિહ્ન (નમૂનો)	sample-images.js
+4vg1ky	યુગલ {0} (નમૂનો)	sample-images.js
+167x34k	ફર્મ લોગો {0} (નમૂનો)	sample-images.js
 z8srei	શાહી મરૂન (મૂળ) · Royal Maroon	sample-project.js
 qs9bo5	લીલું સોનેરી · Emerald Gold	sample-project.js
 72qnx2	રાજવી વાદળી · Royal Blue	sample-project.js
@@ -1126,7 +1128,7 @@ ak0nq4	નામો	wizard.js
 169adu6	દરેક નામ નવી લીટીમાં લખો	wizard.js
 1dvw0je	ફર્મ / સંપર્ક	wizard.js
 1ddpjbi	તમારી દુકાન / ફર્મની જાહેરાત અને સંપર્ક નંબર (વૈકલ્પિક). ન જોઈએ તો “આગળ ▶” દબાવો.	wizard.js
-1d50ijj	＋ ફર્મ વિભાગ ઉમેરો	wizard.js
+9e13oc	ફર્મ વિભાગ ઉમેરો	wizard.js
 c61ixg	લોગો	wizard.js
 a1b32n	ફર્મનો લોગો (વૈકલ્પિક)	wizard.js
 q4bjdx	ઉદાહરણ: શ્રીજી ટેક્સટાઇલ	wizard.js
@@ -1199,11 +1201,11 @@ fwx4nk	બીજો જવાબ આપો	RSVPSection.tsx
 qtcd48	મહેમાનનું નામ *	RSVPSection.tsx
 1v7pty	વોટ્સએપ નંબર *	RSVPSection.tsx
 1wvelhk	હાજરી *	RSVPSection.tsx
-1h5ss5k	હા, જરૂર પધારીશું	RSVPSection.tsx
+1h5ss5k	હા, જરૂર પધારીશું	RSVPSection.tsx,index.html
 9amgsk	માફ કરશો, નહીં આવી શકાય	RSVPSection.tsx
 jkudg2	કેટલા લોકો પધારશો?	RSVPSection.tsx
 u140n6	મોકલાય છે...	RSVPSection.tsx
-1i82jr5	જવાબ મોકલો	RSVPSection.tsx,app.js,app.js,app.js
+1i82jr5	જવાબ મોકલો	RSVPSection.tsx,app.js,app.js,app.js,index.html
 nxa1dv	તારીખ યાદ રાખજો	ReminderSection.tsx
 1q4eic3	કેલેન્ડરમાં ઉમેરો	ReminderSection.tsx,app.js,index.html
 12i5u08	આપની રાહ જોઈશું	VenueSection.tsx
@@ -1232,7 +1234,7 @@ yaqkr7	નકશો ખોલો	app.js
 pli98u	કેટલા લોકો આવશો?	app.js,app.js,app.js
 maafu8	આપનું નામ	app.js,app.js,app.js
 1b7vu8g	હા, જરૂર આવીશું	app.js,app.js
-1n10q9j	નહીં આવી શકાય	app.js,app.js
+1n10q9j	નહીં આવી શકાય	app.js,app.js,index.html
 11zadvb	શુભેચ્છા સંદેશ (ઇચ્છા હોય તો)	app.js,app.js,app.js
 14u5oey	કૃપા કરી આપનું નામ લખો.	app.js,app.js,app.js
 1nx5n72	આભાર, {0}! આપની રાહ જોઈશું.	app.js,app.js,app.js
@@ -1268,13 +1270,9 @@ tr29nt	સંગીતમય સાંજ	index.html
 1s4yzbo	શુભમ પાર્ટી પ્લોટ, અમદાવાદ	index.html
 xhx3l6	કન્યા	index.html
 1vnm3ds	વર	index.html
-4axezc	<label>આપનું નામ *<input name="name" maxlength="{0}" required autocomplete="name"></label>	index.html
-1og988e	<label>મોબાઇલ નંબર<input name="phone" maxlength="{0}" inputmode="tel" autocomplete="tel"></label>	index.html
-xsddqn	<div class="kk-radio"><label><input type="radio" name="attending" value="yes" checked> હા, જરૂર પધારીશું</label>	index.html
-1wqueev	<label><input type="radio" name="attending" value="no"> નહીં આવી શકાય</label></div>	index.html
-h4wbkc	<label class="kk-count">કેટલા લોકો?<input name="guests" type="number" min="{0}" max="{1}" value="{2}"></label>	index.html
-1irb9hp	<label>સંદેશ (ઇચ્છા હોય તો)<textarea name="message" maxlength="{0}" rows="{1}"></textarea></label>	index.html
-1qplycb	<button type="submit" class="kk-btn kk-wide">જવાબ મોકલો</button><p class="kk-msg" aria-live="polite"></p>	index.html
+1oia7vy	આપનું નામ *	index.html
+ubk2sm	કેટલા લોકો?	index.html
+p1mjvq	સંદેશ (ઇચ્છા હોય તો)	index.html
 1qn4sad	કૃપા કરીને આપનું નામ લખો.	index.html
 5r24ce	મોકલાય છે…	index.html
 1r3br48	, આપને સાદર આમંત્રણ	index.html

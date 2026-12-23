@@ -74,7 +74,7 @@
   I.hash = hash;
 
   var DIGITS = /[0-9\u0AE6-\u0AEF\u0966-\u096F]+/g;
-  var PRE = /^[\s\u2022\u00b7\u2713\u2714\u2192\u2190\u2191\u2193\u2026\u21b6\u21b7\u25b6\u25c0\u2715\u2716\u29c9\u26f6\u2197\u2b06\u2b07\u2795\u2796\u2728\u2764\ufe0f\u200d\u20e3*#+\-–—|:]*(?:[\ud800-\udbff][\udc00-\udfff][\ufe0f\u200d\s]*|[\u2600-\u27bf][\ufe0f\u200d\s]*)*/;
+  var PRE = /^[\s\uff0b\u2022\u00b7\u2713\u2714\u2192\u2190\u2191\u2193\u2026\u21b6\u21b7\u25b6\u25c0\u2715\u2716\u29c9\u26f6\u2197\u2b06\u2b07\u2795\u2796\u2728\u2764\ufe0f\u200d\u20e3*#+\-–—|:]*(?:[\ud800-\udbff][\udc00-\udfff][\ufe0f\u200d\s]*|[\u2600-\u27bf][\ufe0f\u200d\s]*)*/;
   var POST = /(?:[\s\ufe0f\u200d]*(?:[\ud800-\udbff][\udc00-\udfff]|[\u2600-\u27bf\u2190-\u21ff\u2b00-\u2bff]))*[\s\ufe0f\u200d]*$/;
   /* "🙋 જવાબો (૫)" → { pre: "🙋 ", core: "જવાબો ({0})", post: "", nums: ["૫"] } */
   function split(s) {
@@ -112,6 +112,19 @@
   I.byHash = byHash;
   I.lookup = lookup;
 
+  function words(core, lang) {
+    var toks = core.split(/(\s+)/);
+    if (toks.length > 11) return null;
+    var ok = true, any = false;
+    var out = toks.map(function (w) {
+      if (!/[\u0A80-\u0AE5\u0AF0-\u0AFF]/.test(w)) return w;
+      var m = /^(.*?)([:,.!?।]*)$/.exec(w), tr = lookup(m[1], lang);
+      if (tr == null) { ok = false; return w; }
+      any = true; return tr + m[2];
+    }).join('');
+    return ok && any ? out : null;
+  }
+
   /* t(text, lang) — lang defaults to the website language. Extra arguments fill {0}, {1} … */
   I.t = function (s, lang) {
     if (s == null || s === '') return s;
@@ -122,6 +135,8 @@
       var p = split(out), tr = lookup(p.core, lang);
       /* only numbers and signs: just change the digits */
       if (tr == null && !/[\u0A80-\u0AE5\u0AF0-\u0AFF]/.test(p.core)) tr = p.core;
+      /* a few words put together by a page ("10 ફેબ્રુઆરી 2027", "સમય:"): word by word, if every word is known */
+      if (tr == null) tr = words(p.core, lang);
       if (tr != null) out = p.pre + tr.replace(/\{(\d+)\}/g, function (m, i) { return p.nums[i] != null ? I.num(p.nums[i], lang) : m; }) + p.post;
     }
     if (args.length) out = out.replace(/\{(\d+)\}/g, function (m, i) { return args[i] != null ? args[i] : m; });
@@ -230,7 +245,7 @@
       if (t !== v) n.nodeValue = t; else if (I.missing) I.missing(v);
     }
     function attrs(el) {
-      if (skip(el)) return;
+      if (el.hasAttribute('data-raw') || el.getAttribute('translate') === 'no' || skip(el.parentNode)) return;
       ATTRS.forEach(function (a) {
         var v = el.getAttribute(a);
         if (v && hasSource(v)) { var t = I.t(v); if (t !== v) el.setAttribute(a, t); else if (I.missing) I.missing(v); }
@@ -313,7 +328,7 @@
       b.className = cls || 'kk-lang-open';
       b.setAttribute('translate', 'no');
       b.textContent = '🌐 ' + (I.info(I.ui) || I.LANGS[0])[1];
-      b.title = 'ભાષા · Language';
+      b.title = I.t('ભાષા · Language');
       b.addEventListener('click', function () { I.picker(); });
       return b;
     };

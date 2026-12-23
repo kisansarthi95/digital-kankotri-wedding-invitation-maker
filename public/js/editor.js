@@ -580,7 +580,7 @@
     KK.store.list().forEach(function (x) {
       var cur = x.id === p.id;
       list.appendChild(h('div.prow' + (cur ? '.cur' : ''), null,
-        h('div.pn', null, h('b', x.name || x.id), h('small', (cur ? '● હાલનો · current · ' : '') + new Date(x.updatedAt).toLocaleString())),
+        h('div.pn', null, h('b', x.name || x.id), h('small', cur ? h('span', '● હાલનો · current · ') : null, new Date(x.updatedAt).toLocaleString(KK.locale()))),
         cur ? null : h('button.btn2.sm', { type: 'button', onclick: function () {
           KK.store.load(x.id).then(function (q) { if (q) { loadProject(migrate(q)); KK.toast('✓ ' + q.name); } else KK.toast('પ્રોજેક્ટ મળ્યો નહીં', true); });
         } }, 'ખોલો · Open'),

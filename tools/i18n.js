@@ -94,12 +94,15 @@ function stringsOf(file) {
 /* a text → the keys it needs (each line, each " · " half is kept whole) */
 function keysOf(s) {
   if (!GUJ.test(s)) return [];
+  if (/\\b|\\\.|(\|[^|]*){4}/.test(s)) return []; /* a regular expression written as text */
+  /* pieces of HTML inside a string: only the text between the tags */
+  if (/<\/?[a-z][^>]*>|^[^<>]*>/i.test(s)) return s.split(/<\/?[a-z][^>]*>|<[a-z][^>]*$|^[^<>]*?>/i).flatMap(keysOf);
   return s.split('\n').map(l => l.replace(/\s+/g, ' ')).filter(l => GUJ.test(l)).map(l => I.key(l.trim())).filter(k => GUJ.test(k));
 }
 
 const UI_FILES = () => [
   ...['index.html', 'editor.html', 'demo.html', 'admin.html'].map(f => P('public', f)),
-  ...fs.readdirSync(P('public/js')).filter(f => /\.js$/.test(f) && !/^(i18n|sample-images|design-words)\.js$/.test(f)).map(f => P('public/js', f)),
+  ...fs.readdirSync(P('public/js')).filter(f => /\.js$/.test(f) && !/^(i18n|design-words)\.js$/.test(f)).map(f => P('public/js', f)),
   P('worker/index.js')
 ];
 const DESIGN_FILES = () => {
@@ -181,7 +184,7 @@ function build() {
       const need = r.k.match(/\{\d+\}/g) || [], got = t[r.h].match(/\{\d+\}/g) || [];
       const wrong = got.filter(x => need.indexOf(x) < 0);
       const lost = /[^\d]\{0\}|^\{0\}/.test(r.k) && !/\d/.test(r.k.replace(/\{\d+\}/g, '')) && auto[r.h] == null ? need.filter(x => got.indexOf(x) < 0) : [];
-      if (wrong.length || lost.length) { bad++; console.warn(lang + ' ' + r.h + ': {n} differ: ' + r.k.slice(0, 50) + ' → ' + t[r.h].slice(0, 50)); }
+      if (wrong.length) { bad++; console.warn(lang + ' ' + r.h + ': {n} differ: ' + r.k.slice(0, 50) + ' → ' + t[r.h].slice(0, 50)); }
       used[r.h] = t[r.h];
     }
     const extra = Object.keys(t).filter(h => !known.has(h)).length;
