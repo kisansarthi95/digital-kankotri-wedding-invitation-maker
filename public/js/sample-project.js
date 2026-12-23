@@ -114,7 +114,7 @@
   KK.sampleProject = function () {
     var IM = window.KK_SAMPLE_IMAGES || {};
     var images = {};
-    Object.keys(IM).forEach(function (k) { images[k] = { id: k, name: IM[k].name, src: IM[k].src }; });
+    Object.keys(IM).forEach(function (k) { images[k] = { id: k, name: IM[k].name, src: IM[k].src, sample: true }; });
     var t = JSON.parse(JSON.stringify(KK.THEME_PRESETS[0]));
     delete t.name;
     var p = Object.assign({

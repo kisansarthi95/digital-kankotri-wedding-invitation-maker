@@ -81,7 +81,7 @@
         h('button.wbig', { type: 'button', onclick: function () { go(1); } }, h('span', '✏️'), h('b', 'હાલની કંકોત્રી બદલો'), h('small', 'જે ખુલ્લી છે તેમાં જ નામ, ફોટા બદલો')),
         h('button.wbig', { type: 'button', onclick: function () {
           KK.confirm('નવી ખાલી કંકોત્રી શરૂ કરવી છે? હાલની કંકોત્રી “💾 પ્રોજેક્ટ” માં સેવ રહેશે.', 'હા, નવી', false).then(function (ok) {
-            if (!ok) return; KK.save().then(function () { KK.loadProject(KK.blankProject()); KK.save(); go(1); });
+            if (!ok) return; KK.save().then(function () { var q = KK.blankProject(); q.design = KK.designId(); KK.loadProject(q); KK.save(); go(1); });
           });
         } }, h('span', '📄'), h('b', 'નવી કંકોત્રી'), h('small', 'બધું લખાણ ભરેલું, ફક્ત નામ-તારીખ બદલો')),
         h('button.wbig', { type: 'button', onclick: function () {
@@ -90,6 +90,15 @@
           });
         } }, h('span', '♻️'), h('b', 'નમૂનાની કંકોત્રી'), h('small', 'તૈયાર નમૂનો ફરી ખોલો'))));
       el.appendChild(h('p.help', 'આગળ વધવા નીચે “આગળ ▶” દબાવો.'));
+    } },
+    { icon: '🎨', name: 'ડિઝાઇન', render: function (el) {
+      el.appendChild(h('p.help', '૧. તમને ગમતી ડિઝાઇન પસંદ કરો. પછી ગમે ત્યારે બદલી શકાશે, વિગતો ફરી ભરવી નહીં પડે.'));
+      KK.designPicker(el);
+      if (KK.designId() !== 'classic') {
+        el.appendChild(h('h4', '૨. કયા ભાગ દેખાડવા છે?'));
+        el.appendChild(h('p.help', 'જે ભાગ ન જોઈતો હોય તેનું ખાનું ✓ કાઢી નાખો. ▲▼ થી ક્રમ બદલો.'));
+        KK.partsEditor(el);
+      }
     } },
     { icon: '🙏', name: 'પરિવાર', render: function (el) {
       var hero = ensure('hero'), foot = ensure('footer');

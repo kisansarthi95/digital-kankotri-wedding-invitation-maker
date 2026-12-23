@@ -214,4 +214,37 @@
     t.appendChild(el);
     setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); }, 400); }, 2600);
   };
+
+  /* Guests' replies ("અમે આવીશું"): totals, list and a CSV download. */
+  KK.rsvpModal = function (title, load) {
+    return KK.modal(function (close) {
+      var body = h('div.rsvp', null, h('p.mmsg', '⏳ જવાબો આવી રહ્યા છે…'));
+      load().then(function (list) {
+        body.innerHTML = '';
+        var yes = list.filter(function (r) { return r.attending; });
+        var people = yes.reduce(function (a, r) { return a + (r.guests || 1); }, 0);
+        body.appendChild(h('div.rsum', null,
+          h('div', null, h('b', String(yes.length)), h('span', 'પરિવાર આવશે')),
+          h('div', null, h('b', String(people)), h('span', 'કુલ વ્યક્તિ')),
+          h('div', null, h('b', String(list.length - yes.length)), h('span', 'નહીં આવી શકે'))));
+        if (!list.length) body.appendChild(h('p.help', 'હજુ કોઈ જવાબ આવ્યો નથી. મહેમાન કંકોત્રીમાં “અમે આવીશું” ફોર્મ ભરશે એટલે અહીં દેખાશે.'));
+        var ul = h('div.rlist');
+        list.forEach(function (r) {
+          ul.appendChild(h('div.rrow', null,
+            h('div', null, h('b', r.name), r.phone ? h('a', { href: 'tel:' + r.phone }, ' 📞 ' + r.phone) : null),
+            h('div.rmeta', (r.attending ? '✅ આવશે • ' + (r.guests || 1) + ' વ્યક્તિ' : '🙏 નહીં આવી શકે') + ' • ' + new Date(r.created_at).toLocaleDateString('gu-IN')),
+            r.message ? h('div.rmsg', r.message) : null));
+        });
+        body.appendChild(ul);
+        if (list.length) body.appendChild(h('button.btn2.sm', { type: 'button', onclick: function () {
+          var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+          var csv = '\ufeffનામ,મોબાઇલ,આવશે,વ્યક્તિ,સંદેશ,તારીખ\n' + list.map(function (r) { return [r.name, r.phone, r.attending ? 'હા' : 'ના', r.guests, r.message, new Date(r.created_at).toLocaleString('gu-IN')].map(q).join(','); }).join('\n');
+          var a = h('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'rsvp.csv' });
+          document.body.appendChild(a); a.click(); a.remove();
+        } }, '⬇️ Excel માટે યાદી (CSV)'));
+      }).catch(function (e) { body.innerHTML = ''; body.appendChild(h('p.mmsg', '⚠ જવાબો મળ્યા નહીં: ' + e.message)); });
+      return h('div', null, h('h3', title || '🙋 અમે આવીશું — જવાબો'), body,
+        h('div.mbtns', null, h('button.btn2', { type: 'button', onclick: function () { close(); } }, 'બંધ કરો · Close')));
+    }, { wide: true });
+  };
 })(window.KK = window.KK || {});

@@ -34,6 +34,9 @@
     p.couples = p.couples || [];
     p.sections = (p.sections || []).map(function (s) { return deepFill(s, KK.makeSection(s.type)); });
     p.share.guests = p.share.guests || [];
+    if (!KK.designs.LIST.some(function (d) { return d.id === p.design; })) p.design = 'classic';
+    p.designOpts = p.designOpts || {};
+    if (p.design !== 'classic') KK.designs.opts(p, p.design);
     return p;
   }
   KK.migrate = migrate;
@@ -96,9 +99,63 @@
       '\nvar api=KankotriRuntime(window,document);addEventListener("message",function f(e){if(e.data&&e.data.kk==="init"){removeEventListener("message",f);api.boot(e.data.project,e.data.opts)}});parent.postMessage({kk:"loaded"},"*");<\/script></body></html>';
   }
   function frame() { return document.getElementById('pv'); }
-  function reloadPreview() { var f = frame(); if (f) f.srcdoc = previewDoc(); }
+
+  /* Other designs: their page with the details put in, reloaded after each change. */
+  var tplCache = {}, tDesign = 0;
+  function designOf() { return app.project.design || 'classic'; }
+  function loadTpl(id) {
+    if (tplCache[id]) return Promise.resolve(tplCache[id]);
+    return fetch(KK.designs.get(id).path + 'index.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { tplCache[id] = t; return t; });
+  }
+  function builderHome() { return new URL('./', location.href).href; }
+  /* Big videos go to the preview as blob links instead of being copied into the page each time. */
+  var blobs = {};
+  function withBlobVideos(p) {
+    var vids = p.videos || {}, ids = Object.keys(vids);
+    if (!ids.length) return p;
+    var out = Object.assign({}, p, { videos: {} });
+    ids.forEach(function (id) {
+      var v = vids[id], src = v.src;
+      if (/^data:/.test(src)) {
+        if (!blobs[id] || blobs[id].data !== src) {
+          var m = /^data:([^;]+);base64,(.*)$/.exec(src), bin = atob(m[2]), a = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+          blobs[id] = { data: src, url: URL.createObjectURL(new Blob([a], { type: m[1] })) };
+        }
+        src = blobs[id].url;
+      }
+      out.videos[id] = Object.assign({}, v, { src: src });
+    });
+    return out;
+  }
+  function designHTML(id, preview) {
+    var cfg = KK.designs.config[id](withBlobVideos(app.project), { preview: preview, builderUrl: builderHome() });
+    return KK.designs.inject(tplCache[id], cfg, new URL(KK.designs.get(id).path, location.href).href);
+  }
+  function showDesign(keepScroll) {
+    var f = frame(), id = designOf();
+    if (!f) return;
+    var y = 0;
+    try { if (keepScroll && f.contentWindow) y = f.contentWindow.scrollY || 0; } catch (e) { }
+    loadTpl(id).then(function () {
+      if (designOf() !== id) return;
+      f.onload = function () { try { if (y) { f.contentDocument.documentElement.style.scrollBehavior = 'auto'; f.contentWindow.scrollTo(0, y); } } catch (e) { } };
+      f.srcdoc = designHTML(id, !app.play);
+    }).catch(function () { KK.toast('ડિઝાઇન ખૂલી નહીં. ઇન્ટરનેટ તપાસો. · Design failed to load', true); });
+  }
+  function reloadPreview() {
+    var f = frame();
+    if (!f) return;
+    document.body.classList.toggle('dz-other', designOf() !== 'classic');
+    if (designOf() !== 'classic') { showDesign(false); return; }
+    f.onload = null;
+    f.srcdoc = previewDoc();
+  }
+  KK.reloadPreview = reloadPreview;
   function sendPreview() {
     var f = frame();
+    if (designOf() !== 'classic') { clearTimeout(tDesign); tDesign = setTimeout(function () { showDesign(true); }, 350); return; }
     if (f && f.contentWindow) f.contentWindow.postMessage({ kk: 'render', project: app.project, opts: { selected: app.openSec } }, '*');
   }
   window.addEventListener('message', function (e) {
@@ -125,19 +182,31 @@
 
   function exportHTML() { return rt.documentHTML(app.project, RUNTIME_SRC); }
   KK.exportHTML = exportHTML;
+  /* The whole invitation as guests will see it (any design). */
+  function fullHTML() {
+    var id = designOf();
+    if (id === 'classic') return Promise.resolve(exportHTML());
+    return loadTpl(id).then(function () { return designHTML(id, false); });
+  }
 
   function fullscreen() {
+    fullHTML().then(function (doc) { fullscreenDoc(doc); }).catch(function () { KK.toast('પ્રિવ્યૂ ખૂલ્યો નહીં · Preview failed', true); });
+  }
+  function fullscreenDoc(doc) {
     var ov = h('div.fsov', null,
-      h('iframe.fsf', { title: 'preview', srcdoc: exportHTML() }),
+      h('iframe.fsf', { title: 'preview', srcdoc: doc, allow: 'autoplay' }),
       h('button.fsx', { type: 'button', onclick: function () { ov.remove(); document.body.classList.remove('nofl'); } }, '✕ બંધ કરો · Close'));
     document.body.appendChild(ov);
     document.body.classList.add('nofl');
   }
   function openTab() {
-    var url = URL.createObjectURL(new Blob([exportHTML()], { type: 'text/html' }));
-    var w = window.open(url, '_blank');
-    if (!w) KK.toast('પૉપ-અપ અટક્યું · Popup blocked', true);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    var w = window.open('', '_blank');
+    if (!w) { KK.toast('પૉપ-અપ અટક્યું · Popup blocked', true); return; }
+    fullHTML().then(function (doc) {
+      var url = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
+      w.location.href = url;
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    });
   }
 
   /* ---------- files ---------- */
@@ -317,6 +386,12 @@
   }
 
   function tabSections(el) {
+    if (designOf() !== 'classic') {
+      el.appendChild(h('div.tabhead', null, h('h2', '🧩 ભાગો · Parts'), h('p.help', '“' + KK.designs.get(designOf()).name + '” ડિઝાઇનમાં કયો ભાગ દેખાય અને કયા ક્રમમાં, તે અહીં નક્કી કરો. તમારો પોતાનો વિભાગ પણ ઉમેરી શકો.')));
+      KK.partsEditor(el);
+      el.appendChild(h('details.grp', null, h('summary', 'ℹ️ વિગતો (નામ, પ્રસંગ, યાદી) ક્યાં બદલવી?'), h('div.gbody', null, h('p.help', 'લખાણ “✏️ સામગ્રી” અને “💍 યુગલ” ટેબમાં બદલો. તે બધી ડિઝાઇનમાં એકસાથે બદલાશે.'))));
+      return;
+    }
     el.appendChild(h('div.tabhead', null, h('h2', '🧩 વિભાગો · Sections'), h('p.help', 'ક્રમ બદલો (▲▼ અથવા ખેંચો), છુપાવો, ડુપ્લિકેટ કરો કે કાઢો. નામ પર ટચ કરીને એડિટ કરો.')));
     var list = h('div.slist');
     var dragFrom = -1;
@@ -385,7 +460,15 @@
     KK.toast('🎨 થીમ લાગુ થઈ · Theme applied (Undo ↶ શક્ય)');
   }
   function tabDesign(el) {
-    el.appendChild(h('div.tabhead', null, h('h2', '🎨 ડિઝાઇન · Design'), h('p.help', 'તૈયાર થીમ પસંદ કરો અથવા દરેક રંગ, ફૉન્ટ અને જગ્યા જાતે બદલો.')));
+    el.appendChild(h('div.tabhead', null, h('h2', '🎨 ડિઝાઇન · Design'), h('p.help', 'કંકોત્રીની ડિઝાઇન પસંદ કરો. વિગતો બધી ડિઝાઇનમાં એક જ રહે છે.')));
+    KK.designPicker(el);
+    if (designOf() !== 'classic') {
+      el.appendChild(h('h4', '🧩 આ ડિઝાઇનના ભાગો · Parts'));
+      KK.partsEditor(el);
+      KK.designExtras(el);
+      return;
+    }
+    el.appendChild(h('h4', '🎨 રંગ અને ફૉન્ટ · Colors & fonts'));
     el.appendChild(h('h4', 'તૈયાર થીમ · Theme presets'));
     el.appendChild(h('div.themes', null, KK.THEME_PRESETS.map(function (t) {
       return h('button.theme', { type: 'button', onclick: function () { applyTheme(t); } }, swatch(t), h('span', t.name));
@@ -411,6 +494,9 @@
 
   function tabAnimation(el) {
     el.appendChild(h('div.tabhead', null, h('h2', '✨ એનિમેશન · Animation'), h('p.help', 'પ્રિવ્યૂમાં “▶ શરૂઆતથી” દબાવીને દરવાજો અને આપોઆપ સ્ક્રોલ જુઓ.')));
+    if (designOf() !== 'classic') {
+      el.appendChild(h('p.note', '“' + KK.designs.get(designOf()).name + '” ડિઝાઇનનાં એનિમેશન અને સંગીત તૈયાર છે. શરૂઆતનો દરવાજો / કવર “🎨 ડિઝાઇન” માં ભાગ તરીકે ચાલુ-બંધ થાય છે. નીચેનાં સેટિંગ “મંગળ પરિણય” ડિઝાઇન માટે છે.'));
+    }
     KK.form(el, app.project, KK.ANIMATION_FIELDS(), onCh);
   }
 
@@ -541,7 +627,7 @@
       app.play = !app.play; playBtn.textContent = app.play ? '✏️ એડિટ મોડ' : '▶ શરૂઆતથી'; reloadPreview();
     } }, '▶ શરૂઆતથી');
     root.appendChild(h('header.top', null,
-      h('div.brand', null, h('span.logo', '💌'), h('div', null, h('b', 'કંકોત્રી બિલ્ડર'), h('small#pname', app.project.name))),
+      h('a.brand', { href: './', title: 'બધી ડિઝાઇન · All designs' }, h('span.logo', '💌'), h('div', null, h('b', 'કંકોત્રી બિલ્ડર'), h('small#pname', app.project.name))),
       h('div.tact', null,
         h('span#status.status.saved', '✓ સેવ થયું'),
         h('button#mode.btn2.sm', { type: 'button', onclick: function (e) { setMode(app.mode === 'simple' ? 'advanced' : 'simple'); } }, app.mode === 'simple' ? '⚙️ એડવાન્સ' : '✨ સરળ'),
@@ -584,6 +670,13 @@
     (cur ? KK.store.load(cur) : Promise.resolve(null)).catch(function () { return null; }).then(function (p) {
       var fresh = !p;
       app.project = migrate(p || KK.sampleProject());
+      var want = /[?&]design=([a-z]+)/.exec(location.search);
+      if (want && KK.designs.LIST.some(function (d) { return d.id === want[1]; }) && app.project.design !== want[1]) {
+        app.project.design = want[1];
+        migrate(app.project);
+        fresh = true;
+        try { history.replaceState(null, '', location.pathname); } catch (e) { }
+      }
       app.lastSnap = snap();
       shell();
       setTab('content');

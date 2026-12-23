@@ -86,6 +86,9 @@
         KK.confirm('આ પેમેન્ટ નામંજૂર કરવું છે? લિંક બંધ થશે.', 'નામંજૂર').then(function (ok) { if (ok) act(v, 'reject'); });
       } }, '❌ નામંજૂર') : null,
       v.status !== 'pending' ? h('button.btn2.sm', { type: 'button', onclick: function () { act(v, 'pending'); } }, '⏳ બાકીમાં મૂકો') : null,
+      h('button.btn2.sm', { type: 'button', onclick: function () {
+        KK.rsvpModal('🙋 ' + (v.title || v.slug) + ' — જવાબો', function () { return call('/api/admin/invites/' + v.slug + '/rsvps').then(function (r) { return r.json(); }).then(function (d) { return d.rsvps; }); });
+      } }, '🙋 જવાબો' + (v.rsvps ? ' (' + v.rsvps + ')' : '')),
       h('a.btn2.sm', { href: wa(v.phone, 'નમસ્તે ' + v.name + ' 🙏\n'), target: '_blank', rel: 'noopener' }, '💬 ગ્રાહક'),
       h('a.btn2.sm', { href: 'tel:' + v.phone }, '📞'),
       h('button.btn2.sm.danger', { type: 'button', onclick: function () {

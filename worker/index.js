@@ -5,12 +5,15 @@
    - Admin approves payments at /admin.
    The invitation page is built by the same renderer the editor uses (public/js/runtime.js). */
 import KankotriRuntime from '../public/js/runtime.js';
+import Designs from '../public/js/designs.js';
 
 const RT = KankotriRuntime({ location: { protocol: 'https:', search: '', hash: '', href: '' } }, {});
 const RUNTIME_SRC = KankotriRuntime.toString();
 
 const MAX_IMAGE = 6 * 1024 * 1024;
 const MAX_TOTAL = 30 * 1024 * 1024;
+const MAX_VIDEO = 20 * 1024 * 1024;
+const MAX_RSVP = 2000; /* replies kept per invitation */
 
 const CORS = {
   'access-control-allow-origin': '*',
@@ -34,8 +37,9 @@ function safeEq(a, b) {
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
 }
-function decodeDataUrl(d) {
-  const m = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(String(d || ''));
+function decodeDataUrl(d, video) {
+  const re = video ? /^data:(video\/(?:mp4|webm));base64,([A-Za-z0-9+/=]+)$/ : /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/;
+  const m = re.exec(String(d || ''));
   if (!m) return null;
   const bin = atob(m[2]);
   const bytes = new Uint8Array(bin.length);
@@ -69,8 +73,30 @@ async function storeProject(env, slug, body) {
       continue;
     }
     keep.add(key);
-    p.images[id] = { id, name: clean(p.images[id].name, 80), src: `/i/${slug}/${id}?v=${v}` };
+    const im = { id, name: clean(p.images[id].name, 80), src: `/i/${slug}/${id}?v=${v}` };
+    if (p.images[id].sample) im.sample = true;
+    p.images[id] = im;
   }
+  /* customer videos (used by designs that play a video) */
+  const videos = body.videos || {};
+  p.videos = p.videos && typeof p.videos === 'object' ? p.videos : {};
+  for (const id of Object.keys(p.videos)) {
+    if (!/^[\w-]{1,60}$/.test(id)) { delete p.videos[id]; continue; }
+    const key = `i/${slug}/${id}`;
+    const src = videos[id];
+    if (src) {
+      const d = decodeDataUrl(src, true);
+      if (!d) throw new Error('bad video ' + id);
+      if (d.bytes.length > MAX_VIDEO) throw new Error('video too large');
+      await env.BUCKET.put(key, d.bytes, { httpMetadata: { contentType: d.type } });
+    } else if (!(await env.BUCKET.head(key))) {
+      delete p.videos[id];
+      continue;
+    }
+    keep.add(key);
+    p.videos[id] = { id, name: clean(p.videos[id].name, 80), src: `/i/${slug}/${id}?v=${v}` };
+  }
+  if (p.design && !(p.design === 'classic' || Designs.config[p.design])) p.design = 'classic';
   /* remove photos no longer used */
   const old = await env.BUCKET.list({ prefix: `i/${slug}/` });
   for (const o of old.objects) if (!keep.has(o.key)) await env.BUCKET.delete(o.key);
@@ -94,20 +120,41 @@ async function renderInvite(env, req, slug) {
   const obj = await env.BUCKET.get(`p/${slug}.json`);
   if (!obj) return null;
   const p = await obj.json();
-  const origin = new URL(req.url).origin;
-  p.brand = { url: env.BUILDER_URL || origin + '/', label: env.BRAND_LABEL || '💌 મારી કંકોત્રી બનાવો' };
+  const url = new URL(req.url);
+  const origin = url.origin;
+  const builder = env.BUILDER_URL || origin + '/';
+  p.brand = { url: builder, label: env.BRAND_LABEL || '💌 Kisan Sarthi • મારી કંકોત્રી બનાવો' };
   p.share = p.share || {};
   p.share.publicUrl = `${origin}/k/${slug}`;
   for (const id of Object.keys(p.images || {})) if (p.images[id].src && p.images[id].src[0] === '/') p.images[id].src = origin + p.images[id].src;
+  for (const id of Object.keys(p.videos || {})) if (p.videos[id].src && p.videos[id].src[0] === '/') p.videos[id].src = origin + p.videos[id].src;
   const og = ogImageId(p);
-  return RT.documentHTML(p, RUNTIME_SRC, { ogImage: og ? p.images[og].src : '', url: p.share.publicUrl });
+  const ogImage = og ? p.images[og].src : '';
+  if (p.design && p.design !== 'classic' && Designs.config[p.design]) {
+    const id = p.design;
+    const tpl = await env.ASSETS.fetch(new Request(`${origin}/designs/${id}/`));
+    if (!tpl.ok) return null;
+    const guest = clean(url.searchParams.get('to'), 60);
+    const cfg = Designs.config[id](p, { rsvpUrl: `${origin}/api/rsvp/${slug}`, builderUrl: builder, guest });
+    const e = Designs.esc;
+    const title = (p.meta && (p.meta.ogTitle || p.meta.title)) || '';
+    const desc = (p.meta && p.meta.description) || '';
+    const head = `<meta property="og:type" content="website"><meta property="og:url" content="${e(p.share.publicUrl)}">` +
+      (title ? `<meta property="og:title" content="${e(title)}">` : '') +
+      (desc ? `<meta property="og:description" content="${e(desc)}"><meta name="description" content="${e(desc)}">` : '') +
+      (ogImage ? `<meta property="og:image" content="${e(ogImage)}"><meta name="twitter:card" content="summary_large_image">` : '');
+    return { html: Designs.inject(await tpl.text(), cfg, `${origin}/designs/${id}/`, head), design: true };
+  }
+  return { html: RT.documentHTML(p, RUNTIME_SRC, { ogImage, url: p.share.publicUrl }), design: false };
 }
 
+const DESIGN_CSP = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'";
 const PAGE_CSP = "default-src 'self' https: data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; connect-src 'none'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'";
 
-function htmlResponse(html, extra = {}) {
-  return new Response(html, { headers: Object.assign({ 'content-type': 'text/html; charset=utf-8', 'content-security-policy': PAGE_CSP, 'x-content-type-options': 'nosniff' }, extra) });
+function htmlResponse(html, extra = {}, csp = PAGE_CSP) {
+  return new Response(html, { headers: Object.assign({ 'content-type': 'text/html; charset=utf-8', 'content-security-policy': csp, 'x-content-type-options': 'nosniff' }, extra) });
 }
+const inviteResponse = (r, extra) => htmlResponse(r.html, extra, r.design ? DESIGN_CSP : PAGE_CSP);
 
 function infoPage(title, text, builder) {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -150,7 +197,35 @@ async function api(req, env, path) {
     return json({ slug, editKey, status: 'pending', url: new URL(req.url).origin + '/k/' + slug });
   }
 
-  let m = /^\/api\/invites\/([a-z0-9]{8})(\/status)?$/.exec(path);
+  /* A guest's reply ("અમે આવીશું"). Only for approved invitations. */
+  let m = /^\/api\/rsvp\/([a-z0-9]{8})$/.exec(path);
+  if (m && method === 'POST') {
+    const r = await row(env, m[1]);
+    if (!r || r.status !== 'approved') return err('not found', 404);
+    let b;
+    try { b = await req.json(); } catch { return err('bad json'); }
+    const name = clean(b.name, 80), phone = clean(b.phone, 20).replace(/[^\d+]/g, '');
+    if (!name) return err('નામ લખો');
+    const attending = b.attending === false || b.attending === 'no' || b.attending === 0 ? 0 : 1;
+    const guests = Math.max(attending ? 1 : 0, Math.min(50, parseInt(b.guests, 10) || (attending ? 1 : 0)));
+    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM rsvps WHERE slug = ?').bind(r.slug).first();
+    if (n && n.n >= MAX_RSVP) return err('too many replies', 429);
+    await env.DB.prepare('INSERT INTO rsvps (slug, name, phone, attending, guests, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(r.slug, name, phone, attending, guests, clean(b.message, 500), Date.now()).run();
+    return json({ ok: true });
+  }
+
+  /* The host's list of replies. */
+  m = /^\/api\/invites\/([a-z0-9]{8})\/rsvps$/.exec(path);
+  if (m && method === 'GET') {
+    const r = await row(env, m[1]);
+    if (!r) return err('not found', 404);
+    if (!safeEq(req.headers.get('x-edit-key'), r.edit_key)) return err('forbidden', 403);
+    const { results } = await env.DB.prepare('SELECT name,phone,attending,guests,message,created_at FROM rsvps WHERE slug = ? ORDER BY created_at DESC LIMIT 2000').bind(r.slug).all();
+    return json({ rsvps: results });
+  }
+
+  m = /^\/api\/invites\/([a-z0-9]{8})(\/status)?$/.exec(path);
   if (m) {
     const r = await row(env, m[1]);
     if (!r) return err('not found', 404);
@@ -176,9 +251,12 @@ async function api(req, env, path) {
       const q = st ? env.DB.prepare('SELECT slug,name,phone,title,status,created_at,updated_at,approved_at,note FROM invites WHERE status = ? ORDER BY created_at DESC LIMIT 500').bind(st)
         : env.DB.prepare('SELECT slug,name,phone,title,status,created_at,updated_at,approved_at,note FROM invites ORDER BY created_at DESC LIMIT 500');
       const { results } = await q.all();
+      const { results: counts } = await env.DB.prepare("SELECT slug, COUNT(*) AS n, SUM(CASE WHEN attending = 1 THEN guests ELSE 0 END) AS people FROM rsvps GROUP BY slug").all();
+      const by = Object.fromEntries(counts.map(c => [c.slug, c]));
+      for (const r of results) { r.rsvps = by[r.slug] ? by[r.slug].n : 0; r.people = by[r.slug] ? by[r.slug].people || 0 : 0; }
       return json({ invites: results });
     }
-    m = /^\/api\/admin\/invites\/([a-z0-9]{8})\/(screenshot|preview|approve|reject|pending|delete)$/.exec(path);
+    m = /^\/api\/admin\/invites\/([a-z0-9]{8})\/(screenshot|preview|rsvps|approve|reject|pending|delete)$/.exec(path);
     if (!m) return err('not found', 404);
     const slug = m[1], act = m[2];
     const r = await row(env, slug);
@@ -189,8 +267,12 @@ async function api(req, env, path) {
       return new Response(o.body, { headers: Object.assign({ 'content-type': o.httpMetadata.contentType || 'image/jpeg', 'cache-control': 'no-store' }, CORS) });
     }
     if (act === 'preview') {
-      const html = await renderInvite(env, req, slug);
-      return html ? htmlResponse(html, Object.assign({ 'cache-control': 'no-store' }, CORS)) : err('no data', 404);
+      const r2 = await renderInvite(env, req, slug);
+      return r2 ? inviteResponse(r2, Object.assign({ 'cache-control': 'no-store' }, CORS)) : err('no data', 404);
+    }
+    if (act === 'rsvps') {
+      const { results } = await env.DB.prepare('SELECT name,phone,attending,guests,message,created_at FROM rsvps WHERE slug = ? ORDER BY created_at DESC LIMIT 2000').bind(slug).all();
+      return json({ rsvps: results });
     }
     if (method !== 'POST') return err('method not allowed', 405);
     if (act === 'delete') {
@@ -198,6 +280,7 @@ async function api(req, env, path) {
       for (const o of list.objects) await env.BUCKET.delete(o.key);
       await env.BUCKET.delete(`p/${slug}.json`);
       await env.BUCKET.delete(`s/${slug}`);
+      await env.DB.prepare('DELETE FROM rsvps WHERE slug = ?').bind(slug).run();
       await env.DB.prepare('DELETE FROM invites WHERE slug = ?').bind(slug).run();
       return json({ ok: true });
     }
@@ -223,9 +306,9 @@ export default {
         const r = await row(env, m[1]);
         if (!r) return infoPage('કંકોત્રી મળી નહીં', 'આ લિંક ખોટી છે અથવા કાઢી નાખેલ છે.', env.BUILDER_URL);
         if (r.status !== 'approved') return infoPage('કંકોત્રી જલ્દી ખૂલશે', 'આ કંકોત્રી મંજૂરીની રાહ જુએ છે. થોડી વારમાં ફરી ખોલો.', env.BUILDER_URL);
-        const html = await renderInvite(env, req, m[1]);
-        if (!html) return infoPage('કંકોત્રી મળી નહીં', 'આ લિંક ખોટી છે.', env.BUILDER_URL);
-        return htmlResponse(html, { 'cache-control': 'no-cache' });
+        const page = await renderInvite(env, req, m[1]);
+        if (!page) return infoPage('કંકોત્રી મળી નહીં', 'આ લિંક ખોટી છે.', env.BUILDER_URL);
+        return inviteResponse(page, { 'cache-control': 'no-cache' });
       }
 
       m = /^\/i\/([a-z0-9]{8})\/([\w-]{1,60})$/.exec(path);

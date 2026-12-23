@@ -35,7 +35,7 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   const pvEval = fn => page.evaluate(`(${fn})(document.getElementById('pv').contentDocument)`);
 
   console.log('Editor');
-  await page.goto(BASE + '/');
+  await page.goto(BASE + '/editor.html');
   await page.waitForTimeout(2000);
   ok(await pv().locator('section.s, header.hero, footer.ft').count() === 8, 'preview shows the 8 original sections');
   ok((await pv().locator('.hero .nm').count()) === 3, 'cover shows 3 couples');
@@ -229,12 +229,29 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   const simple = await sctx.newPage();
   const sErr = [];
   simple.on('pageerror', e => sErr.push(e.message));
-  await simple.goto(BASE + '/');
+  await simple.goto(BASE + '/editor.html');
   await simple.waitForTimeout(1500);
-  ok(await simple.locator('.wsteps button').count() === 10, 'simple mode is the default and shows 10 numbered steps');
+  ok(await simple.locator('.wsteps button').count() === 11, 'simple mode is the default and shows 11 numbered steps');
   ok(await simple.locator('.tabs').isHidden(), 'advanced tabs are hidden in simple mode');
   await simple.tap('.wnav .btn2.primary');
-  ok((await simple.locator('.whead h2').textContent()).includes('પરિવાર'), 'next goes to step 2');
+  ok((await simple.locator('.whead h2').textContent()).includes('ડિઝાઇન'), 'next goes to step 2, the design');
+  ok(await simple.locator('.dcard').count() >= 5, 'all designs are offered');
+  const srcdoc = () => simple.locator('#pv').getAttribute('srcdoc');
+  for (const d of ['suraj', 'atelier', 'blush', 'haldi']) {
+    await simple.tap('.dcard[data-design="' + d + '"]');
+    await simple.waitForTimeout(1500);
+    const html = (await srcdoc()) || '';
+    ok(html.includes('KK_CFG') && html.includes('રાહુલ'), d + ': preview shows the same details');
+  }
+  ok(await simple.frameLocator('#pv').locator('[data-part="countdown"]').count() === 1, 'haldi shows the countdown part');
+  await simple.locator('.prow2[data-part="countdown"] .ptog input').uncheck();
+  await simple.waitForTimeout(1200);
+  ok(await simple.frameLocator('#pv').locator('[data-part="countdown"]').count() === 0, 'a part can be turned off');
+  await simple.locator('.prow2[data-part="countdown"] .ptog input').check();
+  await simple.tap('.dcard[data-design="classic"]');
+  await simple.waitForTimeout(1200);
+  await simple.tap('.wnav .btn2.primary');
+  ok((await simple.locator('.whead h2').textContent()).includes('પરિવાર'), 'next goes to step 3');
   ok(await simple.locator('small.hint').count() >= 3, 'each field has a hint');
   await simple.locator('input[data-k="gate.subtitle"]').fill('શાહ પરિવાર • સુરત');
   await simple.tap('.wnav .btn2.primary');
@@ -246,7 +263,7 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   await simple.waitForTimeout(400);
   ok((await simple.frameLocator('#pv').locator('.hero .nm', { hasText: 'ચિ. મીત' }).count()) === 1, 'new couple shows in preview');
   ok((await simple.frameLocator('#pv').locator('footer.ft').textContent()).includes('શાહ પરિવાર'), 'family name fills the footer');
-  await simple.tap('.wsteps button:nth-child(10)');
+  await simple.tap('.wsteps button:nth-child(11)');
   ok(await simple.locator('.wdone').count() === 1, 'last step shows the finish page');
   await simple.tap('.wsteps button:nth-child(1)');
   await simple.tap('.wbig:has-text("નમૂનાની")');
@@ -258,9 +275,24 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   ok(sErr.length === 0, 'no JavaScript errors in simple mode' + (sErr.length ? ': ' + sErr.join(' | ') : ''));
   await sctx.close();
 
+  /* front page and demos */
+  console.log('Front page');
+  const land = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const lErr = [];
+  land.on('pageerror', e => lErr.push(e.message));
+  await land.goto(BASE + '/');
+  ok(await land.locator('.grid .card').count() >= 5, 'front page lists every design');
+  ok(await land.locator('.card a[href^="editor.html?design="]').count() >= 5, 'each design has a make button');
+  for (const d of ['classic', 'suraj', 'atelier', 'blush', 'haldi']) {
+    await land.goto(BASE + '/demo.html?d=' + d);
+    await land.waitForTimeout(1500);
+    ok(lErr.length === 0, d + ' demo opens without errors' + (lErr.length ? ': ' + lErr.join(' | ') : ''));
+  }
+  await land.close();
+
   /* mobile editor */
   const phone = await browser.newPage({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
-  await phone.goto(BASE + '/');
+  await phone.goto(BASE + '/editor.html');
   await phone.waitForTimeout(1500);
   ok(await phone.locator('.mnav').isVisible(), 'phone layout shows bottom bar');
   await phone.screenshot({ path: path.join(OUT, 'phone-edit.png') });

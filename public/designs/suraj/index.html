@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3A0B12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="msapplication-navbutton-color" content="#3A0B12">
+<title>શુભ વિવાહ કંકોત્રી</title>
+<meta name="description" content="શુભ વિવાહ. આપને સાદર નિમંત્રણ.">
+<link rel="stylesheet" href="css/fonts.css">
+
+<link rel="stylesheet" href="css/invitation.css">
+<link rel="stylesheet" href="css/tailwind.css">
+</head>
+<!-- Built with the Kisan Sarthi kankotri builder. Based on "wedding-invite" by Suraj Kumar. Original artwork, video and music are not used.
+MIT License
+
+Copyright (c) 2026 Suraj Kumar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<body class="bg-cream text-ink font-body">
+
+<!-- =====================================================================
+     SINGLE SOURCE OF TRUTH — edit all text, date, venue and media URLs here.
+     ===================================================================== -->
+<script id="wedding-config" type="application/json">
+{
+  "couple": {
+    "brideName": "કાવ્યા",
+    "groomName": "આરવ",
+    "coupleShort": "કાવ્યા અને આરવ"
+  },
+  "hosts": {
+    "blessingsLine": "માતા-પિતા તથા સમસ્ત પરિવારજનોના આશીર્વાદથી",
+    "inviteLine": "અમારા લગ્નના આ પાવન પ્રસંગે આપને પધારવા ભાવભર્યું આમંત્રણ પાઠવીએ છીએ",
+    "invitationNote": "સાદર નિમંત્રણ"
+  },
+  "event": {
+    "title": "શુભ વિવાહ",
+    "dateDisplay": "૨૧ ફેબ્રુઆરી ૨૦૨૭, રવિવાર",
+    "cityLine": "અમદાવાદ"
+  },
+  "venue": {
+    "name": "શુભમ પાર્ટી પ્લોટ",
+    "city": "રિંગ રોડ, અમદાવાદ, ગુજરાત",
+    "mapQuery": "Ahmedabad, Gujarat",
+    "mapLink": "https://www.google.com/maps/search/?api=1&query=Ahmedabad%2C%20Gujarat",
+    "parkingNote": "સ્થળ પર પાર્કિંગની વ્યવસ્થા છે"
+  },
+  "schedule": {
+    "events": [
+      {
+        "title": "પીઠી સમારોહ",
+        "subtitle": "હલ્દીની મંગળ વિધિ",
+        "dateDisplay": "૨૦ ફેબ્રુઆરી ૨૦૨૭, શનિવાર",
+        "dateISO": "2027-02-20T10:00:00+05:30",
+        "timeDisplay": "સવારે ૧૦:૦૦ વાગ્યે",
+        "venueLine": "નિવાસસ્થાન, અમદાવાદ"
+      },
+      {
+        "title": "મહેંદી અને ગરબા",
+        "subtitle": "સંગીતમય સાંજ",
+        "dateDisplay": "૨૦ ફેબ્રુઆરી ૨૦૨૭, શનિવાર",
+        "dateISO": "2027-02-20T18:00:00+05:30",
+        "timeDisplay": "સાંજે ૬:૦૦ વાગ્યે",
+        "venueLine": "નિવાસસ્થાન, અમદાવાદ"
+      },
+      {
+        "title": "લગ્ન સમારોહ",
+        "subtitle": "હસ્તમેળાપ અને સપ્તપદી",
+        "dateDisplay": "૨૧ ફેબ્રુઆરી ૨૦૨૭, રવિવાર",
+        "dateISO": "2027-02-21T18:30:00+05:30",
+        "timeDisplay": "સાંજે ૬:૩૦ વાગ્યે",
+        "venueLine": "શુભમ પાર્ટી પ્લોટ, અમદાવાદ"
+      }
+    ]
+  },
+  "media": {
+    "heroVideoDesktop": "",
+    "heroVideoMobile": "",
+    "bgMusicPrimary": "music/hero.mp3",
+    "bgMusicSecondary": "music/invitation.mp3",
+    "heroImage": "images/ganesh.webp",
+    "introImage": "images/couple.webp"
+  },
+  "footer": {
+    "line": "આપનું શુભ આગમન એ જ અમારા માટે સૌથી મોટા આશીર્વાદ છે"
+  }
+}
+</script>
+
+<!-- ================= PRELOADER ================= -->
+<div id="preloader" class="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,_#7A1E2B_0%,_#3A0B12_100%)] transition-opacity duration-700">
+  <div class="w-[70px] h-[70px] mb-6">
+    <svg viewBox="0 0 100 100" class="w-full h-full">
+      <ellipse class="flame" cx="50" cy="42" rx="9" ry="18" fill="#F4B94D"/>
+      <ellipse class="flame" cx="50" cy="46" rx="5" ry="11" fill="#E8961F"/>
+      <path d="M20 62 Q50 90 80 62 Q80 78 50 82 Q20 78 20 62 Z" fill="#C9A34E"/>
+      <ellipse cx="50" cy="62" rx="30" ry="8" fill="#E0B565"/>
+    </svg>
+  </div>
+  <div class="hindi-text font-display text-brass-light/80 text-sm md:text-base mb-3">॥ શ્રી ગણેશાય નમઃ ॥</div>
+  <div id="preloaderTitle" class="hindi-text font-display text-brass-light text-3xl md:text-4xl drop-shadow-[0_0_18px_rgba(201,163,78,0.5)]"></div>
+  <div class="hindi-text font-display text-brass-light/70 text-xs md:text-sm mt-3">મંગલમ્ ભગવાન વિષ્ણુઃ</div>
+  <div class="w-56 h-0.5 bg-brass-light/20 rounded-full relative overflow-hidden mt-8">
+    <div id="loadFill" class="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-brass to-brass-light transition-[width] duration-200 ease-linear"></div>
+  </div>
+  <div id="loadPct" class="mt-3 text-brass-light text-xs tracking-widest opacity-70">લોડ થાય છે ૦%</div>
+</div>
+
+<!-- ================= MAIN SITE ================= -->
+<div id="site">
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="snap-section relative min-h-screen flex flex-col items-center justify-center text-center px-5 py-16 overflow-hidden bg-maroon-deep">
+    <div class="hero-art" aria-hidden="true"><div class="toran"><span class="strand" style="--n:9"></span><span class="strand" style="--n:6"></span><span class="strand" style="--n:4"></span><span class="strand" style="--n:3"></span><span class="strand" style="--n:2"></span><span class="strand" style="--n:3"></span><span class="strand" style="--n:2"></span><span class="strand" style="--n:3"></span><span class="strand" style="--n:4"></span><span class="strand" style="--n:6"></span><span class="strand" style="--n:9"></span></div><img id="heroImage" class="murti" alt="શ્રી ગણેશ"><div class="diyas"><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span></div></div>
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+    <div class="hero-video-overlay"></div>
+
+    <div class="sanskrit-invocation absolute z-[2] top-6 md:top-10 left-1/2 -translate-x-1/2 px-4 sm:px-6 whitespace-nowrap">
+      <span class="om-dot"></span>
+      <span data-t="ganesh" class="hindi-text font-display text-lg sm:text-xl md:text-2xl text-brass-light [text-shadow:0_2px_10px_rgba(0,0,0,0.6)]">॥ શ્રી ગણેશાય નમઃ ॥</span>
+      <span class="om-dot"></span>
+    </div>
+
+    <div class="hero-shloka shloka-panel absolute z-[2] left-1/2 -translate-x-1/2 bottom-40 md:bottom-32 text-center max-w-[92vw] px-4 sm:px-7">
+      <p data-t="shloka1" class="hindi-text leading-relaxed">વક્રતુણ્ડ મહાકાય સૂર્યકોટિ સમપ્રભ ।</p>
+      <p data-t="shloka2" class="hindi-text leading-relaxed mt-1">નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥</p>
+    </div>
+
+    <button id="inviteCardBtn" type="button" aria-label="આમંત્રણ ખોલો" class="absolute z-[20] right-4 bottom-6 md:right-10 md:bottom-10 group cursor-pointer bg-transparent border-none p-0 outline-none focus-visible:ring-2 focus-visible:ring-brass-light rounded-lg">
+      <svg id="inviteCardSvg" viewBox="0 0 200 260" style="overflow:visible;" class="w-[110px] h-auto md:w-[140px] drop-shadow-[0_16px_30px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:-translate-y-1 group-active:scale-95">
+        <defs>
+          <linearGradient id="cardPaper" x1="0" y1="0" x2="0.3" y2="1">
+            <stop offset="0%" stop-color="#FFFEFA"/>
+            <stop offset="100%" stop-color="#F3E6C4"/>
+          </linearGradient>
+          <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E9DAB5"/>
+            <stop offset="55%" stop-color="#DCC48C"/>
+            <stop offset="100%" stop-color="#BC9C5E"/>
+          </linearGradient>
+          <linearGradient id="envSideL" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="envSideR" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="envTopShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#000000" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E4A340"/>
+            <stop offset="65%" stop-color="#CC841C"/>
+            <stop offset="100%" stop-color="#93600F"/>
+          </linearGradient>
+          <linearGradient id="flapInner" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#C2A367"/>
+            <stop offset="100%" stop-color="#EBDCB0"/>
+          </linearGradient>
+          <radialGradient id="sealGrad" cx="32%" cy="26%" r="85%">
+            <stop offset="0%" stop-color="#AE3742"/>
+            <stop offset="48%" stop-color="#7C1E2A"/>
+            <stop offset="100%" stop-color="#3B0A10"/>
+          </radialGradient>
+          <filter id="ds1" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#000" flood-opacity="0.4"/>
+          </filter>
+          <filter id="ds2" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow dx="1" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.5"/>
+          </filter>
+        </defs>
+
+        <ellipse cx="100" cy="244" rx="58" ry="7" fill="#000000" opacity="0.38"/>
+
+        <g id="inviteFlapBack">
+          <path d="M26 156 L100 104 L174 156 Z" fill="url(#flapInner)"/>
+          <path d="M26 156 L100 104 L174 156" fill="none" stroke="#00000030" stroke-width="1"/>
+        </g>
+
+        <g id="inviteCardInner" transform="rotate(-7 100 150)" style="transform-origin:100px 150px; transition:transform .7s cubic-bezier(.2,.8,.3,1);">
+          <rect x="52" y="74" width="98" height="118" rx="2.5" fill="url(#cardPaper)" filter="url(#ds2)"/>
+          <rect x="52" y="74" width="98" height="118" rx="2.5" fill="none" stroke="#00000018" stroke-width="0.8"/>
+          <rect x="58" y="80" width="86" height="106" fill="none" stroke="#C9A34E" stroke-width="0.6" opacity="0.45"/>
+          <text id="inviteCardTitle" x="101" y="126" text-anchor="middle" font-family="'Baloo Bhai 2', cursive" font-size="14" letter-spacing="0" fill="#7A1E2B" font-weight="700"></text>
+          <line x1="83" y1="135" x2="119" y2="135" stroke="#C9A34E" stroke-width="0.7"/>
+          <text id="inviteCardNames" x="101" y="152" text-anchor="middle" font-family="'Rasa', serif" font-style="italic" font-size="10.5" fill="#3A0B12"></text>
+        </g>
+
+        <g filter="url(#ds1)">
+          <path d="M26 156 L174 156 L174 232 Q174 238 168 238 L32 238 Q26 238 26 232 Z" fill="url(#envBody)"/>
+          <path d="M26 156 L100 198 L26 232 Z" fill="url(#envSideL)"/>
+          <path d="M174 156 L100 198 L174 232 Z" fill="url(#envSideR)"/>
+          <path d="M26 156 L174 156 L174 170 L26 170 Z" fill="url(#envTopShade)"/>
+          <path d="M26 232 L100 198 L174 232" fill="none" stroke="#00000030" stroke-width="1"/>
+          <path d="M26 156 L174 156" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="0.8"/>
+        </g>
+
+        <g id="inviteFlap" style="transform-origin:100px 156px; transition:transform .3s ease-in;">
+          <path d="M26 156 L100 202 L174 156 L174 164 L100 210 L26 164 Z" fill="url(#flapGrad)" filter="url(#ds1)"/>
+          <path d="M26 156 L100 202 L174 156" fill="none" stroke="#FFF3D6" stroke-opacity="0.4" stroke-width="1"/>
+          <path d="M26 164 L100 210 L174 164" fill="none" stroke="#4a2e05" stroke-opacity="0.5" stroke-width="1"/>
+        </g>
+
+        <g id="inviteSeal" filter="url(#ds1)" style="transition:opacity .35s ease, transform .35s ease;">
+          <path d="M88 198 q0 -7 4 -10 q-2 5 0 9 q3 -6 7 -7 q-2 5 0.5 9 q4 -4 7 -2 q-3 3 -1.5 7 q4 -0.5 5.5 3.5 q-4 1.5 -6.5 -1.5 q1.5 4 -1.5 6.5 q-2.5 -3 -1 -6.5 q-3.5 3 -6.5 0.5 q1.5 -3 3.5 -4.5 q-4.5 0.5 -6 -1.5 q2.5 -2 4.5 -1.5 q-3.5 -1.5 -3 -4.5 z" fill="#4C1119" opacity="0.85"/>
+          <circle cx="100" cy="193" r="13.5" fill="url(#sealGrad)"/>
+          <circle cx="100" cy="193" r="13.5" fill="none" stroke="#2E080D" stroke-width="0.6" opacity="0.55"/>
+          <ellipse cx="94.5" cy="186.5" rx="4.2" ry="2.6" fill="#ffffff" opacity="0.2"/>
+          <text id="inviteSealLetter" x="100" y="198" text-anchor="middle" font-family="'Baloo Bhai 2', cursive" font-size="12.5" fill="#E9B65E" opacity="0.92" style="pointer-events:none;"></text>
+        </g>
+      </svg>
+      <div id="inviteLabel" class="mt-2 text-[14px] uppercase tap-glow pulse-text text-center transition-opacity duration-300" data-t="openLabel">આમંત્રણ ખોલો</div>
+    </button>
+  </section>
+
+  <!-- ============ INTRO / NAMES ============
+       Desktop: image left, content right. Mobile: full-screen image, content at bottom. -->
+  <section id="intro" data-part="intro" class="js-parallax-section snap-section relative min-h-screen flex flex-col items-center justify-end md:justify-center text-center overflow-hidden bg-maroon-deep">
+
+    <div class="absolute inset-0 z-0 bg-maroon-deep">
+      <div class="couple-panel"><img id="introImage" class="couple" alt="વર-કન્યાનું ચિત્ર"></div>
+      <div class="md:hidden absolute inset-0" style="background:linear-gradient(0deg, #3A0B12 0%, #3A0B12 28%, rgba(58,11,18,0.96) 42%, rgba(58,11,18,0.86) 52%, rgba(58,11,18,0.5) 58%, rgba(58,11,18,0.12) 66%, rgba(58,11,18,0) 72%);"></div>
+      <div class="hidden md:block absolute inset-0" style="background:linear-gradient(90deg, rgba(58,11,18,0) 0%, rgba(58,11,18,0) 41%, rgba(58,11,18,.35) 45%, rgba(58,11,18,.8) 48%, #3A0B12 50%, #3A0B12 100%);"></div>
+    </div>
+
+    <div class="relative z-[2] w-full md:w-1/2 md:ml-auto flex flex-col items-center justify-end md:justify-center text-center px-6 pt-0 pb-16 md:pt-0 md:pb-0 md:min-h-screen">
+      <p id="blessingsLine" class="hindi-text js-parallax-item text-[14px] sm:text-base uppercase text-brass-light/90 mb-1 md:mb-3 max-w-[280px] sm:max-w-sm mx-auto [text-shadow:0_2px_10px_rgba(0,0,0,0.7)]"></p>
+
+      <p id="inviteLine" class="hindi-text js-parallax-item font-serif italic text-cream/90 text-[15px] leading-snug sm:text-lg max-w-xs sm:max-w-md mx-auto [text-shadow:0_2px_10px_rgba(0,0,0,0.7)]"></p>
+
+      <h1 id="introTitle" class="hindi-text js-parallax-item font-display text-[clamp(2rem,6vw,4rem)] text-cream mt-1 md:mt-4 [text-shadow:0_2px_16px_rgba(0,0,0,0.7)]"></h1>
+
+      <p id="introNames" class="hindi-text js-parallax-item font-display text-[clamp(1.5rem,4vw,2.6rem)] mt-1 md:mt-4 text-cream [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]"></p>
+
+      <div class="js-parallax-item w-[70px] h-0.5 bg-marigold my-3 md:my-5"></div>
+
+      <p id="introDateCity" class="js-parallax-item text-sm md:text-base uppercase text-brass-light [text-shadow:0_2px_10px_rgba(0,0,0,0.7)]"></p>
+
+      <p id="invitationNote" class="hindi-text js-parallax-item font-display mt-1 md:mt-5 text-lg sm:text-xl text-brass-light [text-shadow:0_2px_10px_rgba(0,0,0,0.7)]"></p>
+    </div>
+
+    <div id="introPetals" class="petals-layer z-[4]"></div>
+  </section>
+
+  <!-- ============ CEREMONY CAROUSEL ============
+       Mobile: swipeable card. Desktop: event list left, large card right. -->
+  <section id="ceremony-section" data-part="ceremony" class="js-parallax-section snap-section relative min-h-screen flex flex-col items-center justify-center text-center px-5 py-16 sm:py-0 overflow-hidden">
+    <div class="absolute inset-0 -z-10 pointer-events-none">
+      <div class="absolute inset-0 opacity-60" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><g fill=%22none%22 stroke=%22%23C9A34E%22 stroke-opacity=%220.18%22 stroke-width=%221%22><circle cx=%2260%22 cy=%2260%22 r=%2224%22/><circle cx=%2260%22 cy=%2260%22 r=%2233%22/></g></svg>'); background-size:140px 140px;"></div>
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] md:w-[900px] md:h-[900px] rounded-full bg-[radial-gradient(circle,_rgba(232,150,31,0.14),_transparent_70%)]"></div>
+      <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_45%,_rgba(122,30,43,0.10)_100%)]"></div>
+    </div>
+
+    <div data-t="ceremonySmall" class="js-parallax-item text-[15px] uppercase text-brass-dark mb-2">શુભ પ્રસંગો</div>
+    <h2 class="hindi-text js-parallax-item font-display text-[clamp(1.7rem,4vw,2.8rem)] text-maroon-deep mb-3" data-t="ceremonyHeading">કાર્યક્રમ</h2>
+    <div class="js-parallax-item flex items-center justify-center gap-3 mb-7 md:mb-12">
+      <span class="w-10 h-px bg-marigold/60"></span>
+      <span class="text-marigold text-sm">❋</span>
+      <span class="w-10 h-px bg-marigold/60"></span>
+    </div>
+
+    <div class="js-parallax-item w-full max-w-5xl mx-auto md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] md:gap-14 lg:gap-20 md:items-center">
+
+      <div id="ceremonyTabs" class="hidden md:flex flex-col gap-3 text-left"></div>
+
+      <div class="max-w-xs sm:max-w-sm md:max-w-none mx-auto w-full">
+        <div id="ceremonyCard" class="invite-card relative bg-gradient-to-b from-white to-[#FBF6E9] rounded-[10px] px-6 sm:px-8 md:px-10 pt-11 sm:pt-14 md:pt-16 pb-8 sm:pb-10 md:pb-12 border border-brass/30 md:shadow-[0_30px_70px_rgba(58,11,18,0.22)]">
+          <span class="card-corner tl"></span>
+          <span class="card-corner tr"></span>
+          <span class="card-corner bl"></span>
+          <span class="card-corner br"></span>
+
+          <div class="absolute -top-6 sm:-top-7 left-1/2 -translate-x-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-maroon to-maroon-deep shadow-[0_8px_18px_rgba(58,11,18,0.35)] flex items-center justify-center border-2 border-brass-light">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6" fill="none">
+              <circle cx="12" cy="14" r="7" stroke="#F0D896" stroke-width="1.6"/>
+              <path d="M12 7 L9 2 H15 L12 7Z" fill="#F4B94D" stroke="#C9A34E" stroke-width="0.6"/>
+            </svg>
+          </div>
+
+          <h3 id="ceremonyTitle" class="hindi-text font-display text-2xl md:text-3xl text-maroon mb-1.5 mt-2"></h3>
+          <p id="ceremonySubtitle" class="text-[15px] uppercase text-brass-dark mb-4 sm:mb-5"></p>
+
+          <div class="w-10 h-px bg-brass/50 mx-auto mb-4 sm:mb-5"></div>
+
+          <p id="ceremonyDate" class="hindi-text font-body font-semibold text-xl md:text-2xl text-ink mb-1.5"></p>
+          <p id="ceremonyTime" class="hindi-text text-base md:text-lg text-ink/70 mb-4 sm:mb-5"></p>
+
+          <div class="flex w-fit mx-auto items-center gap-2 text-sm md:text-base text-maroon/80 bg-marigold/10 px-4 py-2 rounded-full border border-marigold/20">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/>
+              <circle cx="12" cy="10" r="2.4"/>
+            </svg>
+            <span id="ceremonyVenueLine" class="hindi-text"></span>
+          </div>
+
+          <a id="addToCalendarBtn" href="#" target="_blank" rel="noopener"
+             class="mt-5 sm:mt-4 md:mt-6 inline-flex items-center gap-2 bg-maroon hover:bg-maroon-light border border-brass-light/40 transition-all duration-300 hover:shadow-[0_6px_22px_rgba(232,150,31,0.4)] text-cream text-sm px-4 md:px-5 py-2.5 rounded-full">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M8 3v4M16 3v4M3 10h18"/>
+            </svg>
+            કેલેન્ડરમાં ઉમેરો
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 mt-4 sm:mt-8">
+          <button id="ceremonyPrevBtn" type="button" aria-label="પાછલો કાર્યક્રમ"
+            class="w-9 h-9 rounded-full border border-brass/40 text-maroon flex items-center justify-center hover:bg-marigold/10 transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div id="ceremonyDots" class="flex items-center gap-2"></div>
+          <button id="ceremonyNextBtn" type="button" aria-label="આગલો કાર્યક્રમ"
+            class="w-9 h-9 rounded-full border border-brass/40 text-maroon flex items-center justify-center hover:bg-marigold/10 transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div id="ceremonyHint" class="mt-2 sm:mt-5 flex flex-col items-center gap-1.5 text-maroon/60 transition-opacity duration-500">
+          <div id="ceremonyHintIcons" class="md:hidden flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 swipe-chev-l" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            <svg viewBox="0 0 24 24" class="w-6 h-6 swipe-hand" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M9 12.5V7a1.5 1.5 0 0 1 3 0v4.2M12 11.2V6a1.5 1.5 0 0 1 3 0v5.6M15 11.4V8a1.5 1.5 0 0 1 3 0v6c0 3.3-2.2 6-6 6s-5.4-1.6-6.6-3.6L4 12.8c-.5-.9-.2-1.9.6-2.3.7-.4 1.5-.1 2 .5L9 13"/>
+            </svg>
+            <svg viewBox="0 0 24 24" class="w-4 h-4 swipe-chev-r" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <span id="ceremonyHintMobile" class="md:hidden hindi-text text-sm">બીજા કાર્યક્રમ જોવા સ્વાઇપ કરો</span>
+          <span id="ceremonyHintDesktop" class="hidden md:inline hindi-text text-sm">સ્ક્રોલ કરો અથવા ← → કી દબાવો</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VENUE / MAP ============ -->
+  <section id="venue" data-part="venue" class="js-parallax-section snap-section min-h-screen flex flex-col items-center justify-center max-w-4xl mx-auto text-center px-5 pt-8 pb-14 sm:py-20">
+    <div data-t="venueSmall" class="js-parallax-item text-[15px] uppercase text-brass-dark mb-2">શુભ સ્થળ</div>
+    <h2 class="hindi-text js-parallax-item font-display text-[clamp(1.7rem,4vw,2.4rem)] text-maroon-deep mb-3" data-t="venueHeading">કેવી રીતે પહોંચશો</h2>
+    <div class="js-parallax-item w-16 h-0.5 bg-marigold/70 mx-auto mb-4"></div>
+    <p data-t="venueText" class="hindi-text js-parallax-item text-sm sm:text-base text-ink/70 max-w-md mx-auto mb-4 sm:mb-8 leading-relaxed">આપની ગરિમામય ઉપસ્થિતિ આ શુભ પ્રસંગની શોભા વધારશે. અમે આપની રાહ જોઈશું.</p>
+
+    <div class="js-parallax-item invite-card max-w-2xl w-full mx-auto rounded-lg overflow-hidden border border-brass/30">
+      <span class="card-corner tl"></span>
+      <span class="card-corner tr"></span>
+      <span class="card-corner bl"></span>
+      <span class="card-corner br"></span>
+      <div class="relative w-full h-[170px] sm:h-[340px] bg-marigold/10">
+        <svg class="map-art" viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#F3E6C8" d="M0 0h640v340H0z"/><path d="M-10 250 C120 200 180 300 320 262 S520 200 660 240 V300 C520 262 420 320 320 322 S120 270 -10 310Z" fill="#BFDCE0"/><g fill="#DDE3B4"><path d="M40 30h120v80H40zM470 60h110v90H470z"/></g><g stroke="#fff" stroke-width="14" fill="none"><path d="M-10 150H650M210 -10V350M420 -10V350M-10 40L650 210"/></g><g stroke="#E8C98A" stroke-width="2" fill="none"><path d="M-10 150H650M210 -10V350M420 -10V350M-10 40L650 210"/></g><path d="M320 176c-26-30-36-46-36-64a36 36 0 0 1 72 0c0 18-10 34-36 64z" fill="#7A1E2B" stroke="#F0D896" stroke-width="3"/><circle cx="320" cy="112" r="13" fill="#F0D896"/></svg><iframe id="venueMapFrame" title="સ્થળનો નકશો" src="" class="relative w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="bg-white px-5 sm:px-6 py-6 flex flex-col items-center gap-4">
+        <div class="text-center">
+          <p id="venueName" class="font-serif text-lg text-maroon"></p>
+          <p id="venueCity" class="text-sm sm:text-base text-ink/70 max-w-xs sm:max-w-sm mx-auto leading-relaxed"></p>
+        </div>
+        <a id="venueDirectionsLink" href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 whitespace-nowrap bg-maroon hover:bg-maroon-light border border-brass-light/40 transition-all duration-300 hover:shadow-[0_6px_22px_rgba(232,150,31,0.4)] text-cream text-sm px-5 py-2.5 rounded-full">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/>
+            <circle cx="12" cy="10" r="2.4"/>
+          </svg>
+          રસ્તો જુઓ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer data-part="footer" class="js-parallax-section snap-section relative overflow-hidden bg-maroon-deep text-brass-light text-center px-5 py-14 font-display text-xl">
+    <div class="absolute inset-0 z-0" style="background:
+      radial-gradient(circle at 30% 20%, rgba(232,150,31,0.2), transparent 40%),
+      radial-gradient(circle at 75% 80%, rgba(201,163,78,0.18), transparent 45%);"></div>
+    <span id="footerLine" class="hindi-text relative z-[1] block max-w-md mx-auto"></span>
+    <span id="footerCoupleDate" class="relative z-[1] block mt-3 font-body text-sm opacity-70"></span>
+    <a id="kkBrand" class="kk-brand" href="#" target="_blank" rel="noopener" hidden>💌 Kisan Sarthi • મારી કંકોત્રી બનાવો</a>
+  </footer>
+</div>
+
+<!-- ================= SCROLL HINT ================= -->
+<button id="scrollHint" type="button" class="scroll-hint" aria-label="આગળ સ્ક્રોલ કરો">
+  <span class="hindi-text scroll-hint-label">નીચે સ્ક્રોલ કરો</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+
+<!-- ================= LETTER OVERLAY ================= -->
+<div id="letterOverlay" aria-hidden="true">
+  <div id="letterCard">
+    <div id="letterTop">॥ શ્રી ગણેશાય નમઃ ॥</div>
+    <div id="letterTitle"></div>
+    <div id="letterRule"></div>
+    <div id="letterNames"></div>
+    <div id="letterBottom"></div>
+  </div>
+</div>
+
+<!-- ================= BACKGROUND MUSIC ================= -->
+<audio id="bgMusic" loop preload="auto" playsinline></audio>
+<audio id="bgMusicSecondary" loop preload="auto" playsinline></audio>
+
+<!-- ================= DOOR SCENE ================= -->
+<div id="door-scene" class="fixed inset-0 z-[900]">
+  <div class="temple-gate absolute inset-0 cursor-pointer" id="doorFrame" role="button" tabindex="0" aria-label="આમંત્રણ જોવા દરવાજો ખોલો">
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,#0c0805_0%,#161009_50%,#0a0703_100%)]" id="doorWall" style="transition:opacity 1.4s cubic-bezier(.45,0,.2,1);"></div>
+
+    <div class="door-leaf-wrap absolute inset-0 z-[1] shadow-[inset_0_0_120px_rgba(0,0,0,0.85)]" style="transform-style:preserve-3d;">
+      <div class="glow-inside absolute inset-0 opacity-0 z-[5] bg-[radial-gradient(circle_at_50%_35%,_rgba(232,183,110,0.4),_transparent_60%)]"></div>
+
+      <div class="door-leaf left knock-left wood-grain absolute inset-y-0 left-0 w-1/2 shadow-[inset_-10px_0_30px_rgba(0,0,0,0.6),8px_0_40px_rgba(0,0,0,0.5)]">
+        <div class="grain-overlay"></div>
+        <div class="panel-inlay wood-grain-panel absolute left-[9%] right-[9%] top-[4%] h-[27%]"><div class="panel-inlay-inner"></div></div>
+        <div class="panel-inlay wood-grain-panel absolute left-[9%] right-[9%] top-[36.5%] h-[27%]"><div class="panel-inlay-inner"></div></div>
+        <div class="panel-inlay wood-grain-panel absolute left-[9%] right-[9%] top-[69%] h-[27%]"><div class="panel-inlay-inner"></div></div>
+        <div class="absolute top-[4%] bottom-[4%] right-[10px] w-[8px] flex flex-col justify-between z-[3]">
+          <span class="iron-stud"></span><span class="iron-stud"></span><span class="iron-stud"></span>
+          <span class="iron-stud"></span><span class="iron-stud"></span><span class="iron-stud"></span>
+          <span class="iron-stud"></span><span class="iron-stud"></span>
+        </div>
+        <div class="absolute top-1/2 -translate-y-1/2 right-[22px] w-[26px] h-[36px] z-[3]">
+          <div class="w-full h-full rounded-full border-[5px] border-[#2b2420] shadow-[0_2px_3px_rgba(0,0,0,0.6),inset_0_1px_2px_rgba(255,255,255,0.08)] bg-[radial-gradient(circle_at_35%_30%,#4a4038,#1c1712_75%)]"></div>
+        </div>
+      </div>
+
+      <div class="door-leaf right knock-right wood-grain absolute inset-y-0 right-0 w-1/2 shadow-[inset_10px_0_30px_rgba(0,0,0,0.6),-8px_0_40px_rgba(0,0,0,0.5)]">
+        <div class="grain-overlay"></div>
+        <div class="panel-inlay wood-grain-panel absolute left-[9%] right-[9%] top-[4%] h-[27%]"><div class="panel-inlay-inner"></div></div>
+        <div class="panel-inlay wood-grain-panel absolute left-[9%] right-[9%] top-[36.5%] h-[27%]"><div class="panel-inlay-inner"></div></div>
+        <div class="panel-inlay wood-grain-panel absolute left-[9%] right-[9%] top-[69%] h-[27%]"><div class="panel-inlay-inner"></div></div>
+        <div class="absolute top-[4%] bottom-[4%] left-[10px] w-[8px] flex flex-col justify-between z-[3]">
+          <span class="iron-stud"></span><span class="iron-stud"></span><span class="iron-stud"></span>
+          <span class="iron-stud"></span><span class="iron-stud"></span><span class="iron-stud"></span>
+          <span class="iron-stud"></span><span class="iron-stud"></span>
+        </div>
+        <div class="absolute top-1/2 -translate-y-1/2 left-[22px] w-[26px] h-[36px] z-[3]">
+          <div class="w-full h-full rounded-full border-[5px] border-[#2b2420] shadow-[0_2px_3px_rgba(0,0,0,0.6),inset_0_1px_2px_rgba(255,255,255,0.08)] bg-[radial-gradient(circle_at_35%_30%,#4a4038,#1c1712_75%)]"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="knock-hint absolute z-[6] left-1/2 bottom-10 md:bottom-14 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none">
+      <svg viewBox="0 0 24 24" class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="#E9B65E" stroke-width="1.6">
+        <path d="M9 12.5V7a1.5 1.5 0 0 1 3 0v4.2M12 11.2V6a1.5 1.5 0 0 1 3 0v5.6M15 11.4V8a1.5 1.5 0 0 1 3 0v6c0 3.3-2.2 6-6 6s-5.4-1.6-6.6-3.6L4 12.8c-.5-.9-.2-1.9.6-2.3.7-.4 1.5-.1 2 .5L9 13"/>
+      </svg>
+      <span class="text-[15px] uppercase text-brass-light font-body [text-shadow:0_2px_8px_rgba(0,0,0,0.7)]">ખોલવા માટે ટેપ કરો</span>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <style>
+    #preloader, #door-scene{ display:none !important; }
+    #site{ opacity:1 !important; visibility:visible !important; }
+  </style>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------------
+  // 1. LOAD CONFIG
+  // ---------------------------------------------------------------------
+  var CONFIG;
+  try {
+    CONFIG = window.KK_CFG || JSON.parse(document.getElementById('wedding-config').textContent);
+  } catch (err) {
+    console.error('Wedding config could not be parsed, using fallback.', err);
+    CONFIG = {
+      couple: { brideName: 'કન્યા', groomName: 'વર', coupleShort: '' },
+      hosts: { blessingsLine: '', invitationNote: '' },
+      event: { title: 'શુભ વિવાહ', dateDisplay: '', cityLine: '' },
+      venue: { name: '', city: '', mapQuery: '' },
+      schedule: { events: [] },
+      media: {},
+      footer: { line: '' }
+    };
+  }
+  CONFIG.media = CONFIG.media || {};
+  CONFIG.hosts = CONFIG.hosts || {};
+
+  // Shared state so the scroll hint can wait for the last ceremony card.
+  var hintState = { ceremonyLast: true, update: function () {} };
+
+  // True viewport height fallback (mobile URL bar).
+  (function initViewportHeightVar() {
+    function setVh() {
+      document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+    }
+    setVh();
+    window.addEventListener('resize', setVh);
+    window.addEventListener('orientationchange', setVh);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', setVh);
+  })();
+
+  function guNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '૦૧૨૩૪૫૬૭૮૯'.charAt(+d); }); }
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el && value !== undefined && value !== null) el.textContent = value;
+  }
+
+  // ---------------------------------------------------------------------
+  // 1b. BUILDER: parts on/off and order, editable headings, extra parts
+  // ---------------------------------------------------------------------
+  var KKX = CONFIG.kk || null;
+  var PREVIEW = !!(KKX && KKX.preview);
+  var KK_INTRO = null;
+  var KK_DOOR = true;
+  function kel(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  (function kkBuild() {
+    if (!KKX) return;
+    var T = KKX.text || {};
+    var F = KKX.facts || {};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+      var v = T[el.getAttribute('data-t')];
+      if (v !== undefined && v !== null) el.textContent = v;
+    });
+    var siteEl = document.getElementById('site');
+    var built = {};
+    Array.prototype.forEach.call(siteEl.querySelectorAll('[data-part]'), function (el) { built[el.getAttribute('data-part')] = el; });
+
+    function sec(id, small, heading) {
+      var s = kel('section', 'kk-sec js-parallax-section');
+      s.setAttribute('data-part', id);
+      var inner = kel('div', 'kk-in');
+      if (small) inner.appendChild(kel('div', 'kk-small js-parallax-item', small));
+      if (heading) inner.appendChild(kel('h2', 'kk-h hindi-text js-parallax-item', heading));
+      inner.appendChild(kel('div', 'kk-rule js-parallax-item', '❋'));
+      s.appendChild(inner);
+      return { s: s, inner: inner };
+    }
+    function card(parent) {
+      var c = kel('div', 'kk-card invite-card js-parallax-item');
+      ['tl', 'tr', 'bl', 'br'].forEach(function (k) { c.appendChild(kel('span', 'card-corner ' + k)); });
+      parent.appendChild(c);
+      return c;
+    }
+    function list(c, items, cols) {
+      var ul = kel('ul', 'kk-list' + (cols ? ' kk-cols' : ''));
+      items.forEach(function (n) { ul.appendChild(kel('li', '', n)); });
+      c.appendChild(ul);
+    }
+    function btn(parent, href, label, cls) {
+      var a = kel('a', 'kk-btn ' + (cls || ''), label);
+      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      parent.appendChild(a);
+      return a;
+    }
+
+    var makers = {
+      invite: function () {
+        if (!F.invite && !F.host) return null;
+        var x = sec('invite', 'શુભ આમંત્રણ', 'હાર્દિક નિમંત્રણ');
+        var c = card(x.inner);
+        if (F.invite) c.appendChild(kel('p', 'kk-p', F.invite));
+        if (F.host) { var hp = kel('p', 'kk-host'); hp.appendChild(kel('b', '', 'નિમંત્રક: ')); hp.appendChild(document.createTextNode(F.host)); c.appendChild(hp); }
+        return x.s;
+      },
+      couples: function () {
+        if (!F.couples || F.couples.length < 2) return null;
+        var x = sec('couples', 'મંગળ પરિણય', 'શુભ લગ્ન વિગત');
+        F.couples.forEach(function (cp) {
+          var c = card(x.inner);
+          if (cp.anyImage) { var im = kel('img', 'kk-cimg'); im.src = cp.anyImage; im.alt = ''; c.appendChild(im); }
+          c.appendChild(kel('div', 'kk-names hindi-text', cp.name1 + ' ' + (cp.joiner || '❋') + ' ' + cp.name2));
+          if (cp.description) c.appendChild(kel('p', 'kk-p', cp.description));
+          if (cp.date) c.appendChild(kel('div', 'kk-date', cp.date));
+        });
+        return x.s;
+      },
+      family: function () {
+        var groups = F.groups || [];
+        if (!groups.length && !F.poem) return null;
+        var x = sec('family', 'સ્નેહ અને આવકાર', 'પરિવાર');
+        groups.forEach(function (g) {
+          var c = card(x.inner);
+          if (g.small) c.appendChild(kel('div', 'kk-csmall', g.small));
+          if (g.heading) c.appendChild(kel('h3', 'kk-ch hindi-text', g.heading));
+          if (g.note) c.appendChild(kel('p', 'kk-p', g.note));
+          if (g.items.length) list(c, g.items, g.items.length > 6);
+        });
+        if (F.poem) {
+          var pc = card(x.inner);
+          pc.appendChild(kel('h3', 'kk-ch hindi-text', F.poem.heading));
+          pc.appendChild(kel('p', 'kk-poem', F.poem.text));
+        }
+        return x.s;
+      },
+      contact: function () {
+        var contacts = F.contacts || [], firms = F.firms || [];
+        if (!contacts.length && !firms.length) return null;
+        var x = sec('contact', 'આપની સેવામાં', T.contactHeading || 'સંપર્ક');
+        if (contacts.length) {
+          var c = card(x.inner);
+          contacts.forEach(function (ct) {
+            var row = kel('div', 'kk-crow');
+            row.appendChild(kel('div', 'kk-cname', ct.label || ct.phone));
+            var bs = kel('div', 'kk-btns');
+            btn(bs, 'tel:' + ct.phone, '📞 ફોન કરો', '');
+            btn(bs, 'https://wa.me/' + (ct.phone.length === 10 ? '91' : '') + ct.phone.replace(/^\+/, ''), '💬 વોટ્સએપ', 'kk-green');
+            row.appendChild(bs);
+            c.appendChild(row);
+          });
+        }
+        firms.forEach(function (fm) {
+          var c2 = card(x.inner);
+          if (fm.logo) { var lg = kel('img', 'kk-logo'); lg.src = fm.logo; lg.alt = ''; c2.appendChild(lg); }
+          c2.appendChild(kel('h3', 'kk-ch hindi-text', fm.name));
+          if (fm.address) c2.appendChild(kel('p', 'kk-p', fm.address));
+          if (fm.mapUrl) { var bw = kel('div', 'kk-btns'); btn(bw, fm.mapUrl, '📍 લોકેશન જુઓ', ''); c2.appendChild(bw); }
+        });
+        return x.s;
+      },
+      rsvp: function () {
+        var x = sec('rsvp', 'આપની હાજરી અમારું ગૌરવ', T.rsvpHeading || 'આપ પધારશો ને?');
+        var c = card(x.inner);
+        c.appendChild(kel('p', 'kk-p', 'આપ પ્રસંગમાં પધારી શકશો કે નહીં તે અમને જણાવશો.'));
+        var form = kel('form', 'kk-form');
+        form.innerHTML =
+          '<label>આપનું નામ *<input name="name" maxlength="80" required autocomplete="name"></label>' +
+          '<label>મોબાઇલ નંબર<input name="phone" maxlength="15" inputmode="tel" autocomplete="tel"></label>' +
+          '<div class="kk-radio"><label><input type="radio" name="attending" value="yes" checked> હા, જરૂર પધારીશું</label>' +
+          '<label><input type="radio" name="attending" value="no"> નહીં આવી શકાય</label></div>' +
+          '<label class="kk-count">કેટલા લોકો?<input name="guests" type="number" min="1" max="50" value="1"></label>' +
+          '<label>સંદેશ (ઇચ્છા હોય તો)<textarea name="message" maxlength="400" rows="2"></textarea></label>' +
+          '<button type="submit" class="kk-btn kk-wide">જવાબ મોકલો</button><p class="kk-msg" aria-live="polite"></p>';
+        var name = form.querySelector('[name=name]');
+        if (KKX.guest) name.value = KKX.guest;
+        form.addEventListener('change', function () {
+          form.querySelector('.kk-count').style.display = form.querySelector('[name=attending]:checked').value === 'yes' ? '' : 'none';
+        });
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var msg = form.querySelector('.kk-msg'), b = form.querySelector('button');
+          var data = {
+            name: name.value.trim(), phone: form.querySelector('[name=phone]').value.trim(),
+            attending: form.querySelector('[name=attending]:checked').value === 'yes',
+            guests: +form.querySelector('[name=guests]').value || 1, message: form.querySelector('[name=message]').value.trim()
+          };
+          if (!data.name) { msg.textContent = 'કૃપા કરીને આપનું નામ લખો.'; return; }
+          if (!KKX.rsvpUrl) { msg.textContent = 'આ નમૂનો છે. લિંક બન્યા પછી જવાબ યજમાનને પહોંચશે.'; return; }
+          b.disabled = true; msg.textContent = 'મોકલાય છે…';
+          fetch(KKX.rsvpUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function () {
+              form.reset(); name.value = data.name;
+              msg.textContent = data.attending ? 'આભાર, ' + data.name + '! આપની રાહ જોઈશું. 🙏' : 'જાણ કરવા બદલ આભાર, ' + data.name + '.';
+            })
+            .catch(function () { msg.textContent = 'જવાબ મોકલાયો નહીં. થોડી વાર પછી ફરી પ્રયત્ન કરો.'; })
+            .then(function () { b.disabled = false; });
+        });
+        c.appendChild(form);
+        return x.s;
+      }
+    };
+
+    var footerEl = built.footer;
+    var order = KKX.parts || [];
+    var placed = {};
+    order.forEach(function (pt) {
+      if (pt.id === 'door') { KK_DOOR = pt.on; return; }
+      var el = built[pt.id];
+      if (!el && pt.extra) {
+        var ex = pt.extra, x = sec(pt.id, ex.small, ex.heading), c = card(x.inner);
+        if (ex.text) c.appendChild(kel('p', 'kk-p', ex.text));
+        if (ex.items && ex.items.length) list(c, ex.items, ex.items.length > 6);
+        el = x.s;
+      } else if (!el && makers[pt.id]) el = makers[pt.id]();
+      if (!el) return;
+      placed[pt.id] = 1;
+      if (!pt.on) { el.style.display = 'none'; el.classList.remove('snap-section', 'js-parallax-section'); return; }
+      siteEl.appendChild(el);
+    });
+    if (footerEl && !placed.footer) siteEl.appendChild(footerEl);
+    /* first visible part after the hero: where the opened envelope lands */
+    var kids = siteEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].id !== 'hero' && kids[i].style.display !== 'none' && /SECTION|FOOTER/.test(kids[i].tagName)) { KK_INTRO = kids[i]; break; }
+    }
+    if (siteEl.querySelector('.kk-sec')) document.documentElement.classList.add('kk-free');
+    var brand = document.getElementById('kkBrand');
+    if (brand && KKX.brand !== false && KKX.builderUrl) { brand.href = KKX.builderUrl; brand.hidden = false; }
+    if (KKX.guest) {
+      var g = kel('div', 'kk-guest', 'પ્રિય ' + KKX.guest + ', આપને સાદર આમંત્રણ');
+      var door = document.getElementById('door-scene');
+      if (door) door.appendChild(g);
+    }
+  })();
+
+  // ---------------------------------------------------------------------
+  // 2. RENDER
+  // ---------------------------------------------------------------------
+  document.title = CONFIG.event.title + ' | ' + CONFIG.couple.brideName + ' ❋ ' + CONFIG.couple.groomName;
+
+  setText('preloaderTitle', CONFIG.event.title);
+  setText('inviteCardTitle', CONFIG.event.title);
+  setText('inviteCardNames', CONFIG.couple.groomName + ' ❋ ' + CONFIG.couple.brideName);
+  setText('inviteSealLetter', (CONFIG.couple.groomName || '').charAt(0));
+  setText('blessingsLine', CONFIG.hosts.blessingsLine);
+  setText('invitationNote', CONFIG.hosts.invitationNote);
+
+  var introTitle = document.getElementById('introTitle');
+  if (introTitle) {
+    var titleWords = (CONFIG.event.title || '').split(' ');
+    introTitle.textContent = titleWords.shift() + ' ';
+    var titleRest = document.createElement('span');
+    titleRest.className = 'text-marigold-light';
+    titleRest.textContent = titleWords.join(' ');
+    introTitle.appendChild(titleRest);
+  }
+  setText('inviteLine', CONFIG.hosts.inviteLine);
+
+  var introNames = document.getElementById('introNames');
+  if (introNames) {
+    introNames.textContent = '';
+    introNames.appendChild(document.createTextNode(CONFIG.couple.groomName || ''));
+    var nameSep = document.createElement('span');
+    nameSep.className = 'font-display not-italic text-marigold-light mx-3';
+    nameSep.textContent = '❋';
+    introNames.appendChild(document.createTextNode(' '));
+    introNames.appendChild(nameSep);
+    introNames.appendChild(document.createTextNode(' ' + (CONFIG.couple.brideName || '')));
+  }
+
+  var introDateCityEl = document.getElementById('introDateCity');
+  if (introDateCityEl) {
+    var dateDisplay = CONFIG.event.dateDisplay || '';
+    var cityLine = CONFIG.event.cityLine || '';
+    introDateCityEl.textContent = '';
+    if (dateDisplay) { var dSpan = document.createElement('span'); dSpan.textContent = dateDisplay; introDateCityEl.appendChild(dSpan); }
+    if (cityLine) { var cSpan = document.createElement('span'); cSpan.className = 'hindi-text tracking-normal block mt-2'; cSpan.textContent = cityLine; introDateCityEl.appendChild(cSpan); }
+  }
+
+  var heroImg = document.getElementById('heroImage');
+  if (heroImg && CONFIG.media.heroImage) heroImg.src = CONFIG.media.heroImage;
+
+  var introImg = document.getElementById('introImage');
+  if (introImg && CONFIG.media.introImage) introImg.src = CONFIG.media.introImage;
+
+  // Venue + map
+  setText('venueName', CONFIG.venue.name);
+  setText('venueCity', CONFIG.venue.city);
+  var embedQuery = CONFIG.venue.mapQuery || [CONFIG.venue.name, CONFIG.venue.city].filter(Boolean).join(', ');
+  var mapFrame = document.getElementById('venueMapFrame');
+  if (mapFrame && embedQuery) {
+    mapFrame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(embedQuery) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+  }
+  var directionsLink = document.getElementById('venueDirectionsLink');
+  if (directionsLink) {
+    directionsLink.href = CONFIG.venue.mapLink ||
+      (embedQuery ? 'https://maps.google.com/?q=' + encodeURIComponent(embedQuery) : '#');
+  }
+  if (CONFIG.venue.parkingNote) {
+    var venueCityEl = document.getElementById('venueCity');
+    if (venueCityEl) {
+      var parkEl = document.createElement('p');
+      parkEl.className = 'text-sm text-ink/60 mt-1';
+      parkEl.textContent = CONFIG.venue.parkingNote;
+      venueCityEl.parentNode.insertBefore(parkEl, venueCityEl.nextSibling);
+    }
+  }
+
+  setText('footerLine', CONFIG.footer.line);
+  setText('footerCoupleDate', [CONFIG.couple.coupleShort, CONFIG.event.dateDisplay].filter(Boolean).join(' · '));
+
+  // ---------------------------------------------------------------------
+  // 3. EVENT CARD CAROUSEL
+  // ---------------------------------------------------------------------
+  (function initCeremonyCarousel() {
+    var events = (CONFIG.schedule && CONFIG.schedule.events) || [];
+    if (!events.length) return;
+
+    var cardEl = document.getElementById('ceremonyCard');
+    var calBtn = document.getElementById('addToCalendarBtn');
+    var dotsWrap = document.getElementById('ceremonyDots');
+    var tabsWrap = document.getElementById('ceremonyTabs');
+    var prevBtn = document.getElementById('ceremonyPrevBtn');
+    var nextBtn = document.getElementById('ceremonyNextBtn');
+    var current = 0;
+
+    function toGCalDate(d) {
+      return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    }
+
+    function buildCalendarLink(ev) {
+      if (!ev.dateISO) return '#';
+      var start = new Date(ev.dateISO);
+      if (isNaN(start.getTime())) return '#';
+      var end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+      var title = encodeURIComponent(
+        (ev.title || 'લગ્ન પ્રસંગ') + ' — ' +
+        (CONFIG.couple.brideName || '') + ' ❋ ' + (CONFIG.couple.groomName || '')
+      );
+      var location = encodeURIComponent(ev.venueLine || [CONFIG.venue.name, CONFIG.venue.city].filter(Boolean).join(', '));
+      var details = encodeURIComponent(ev.title || '');
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + title +
+        '&dates=' + toGCalDate(start) + '/' + toGCalDate(end) +
+        '&details=' + details + '&location=' + location;
+    }
+
+    function renderDots() {
+      if (!dotsWrap) return;
+      dotsWrap.innerHTML = '';
+      events.forEach(function (ev, idx) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', (ev.title || 'કાર્યક્રમ') + ' બતાવો');
+        dot.className = 'rounded-full transition-all duration-300 ' +
+          (idx === current ? 'w-6 h-2 bg-marigold' : 'w-2 h-2 bg-brass/35 hover:bg-brass/60');
+        dot.addEventListener('click', function () { fadeSwap(idx); });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function renderTabs() {
+      if (!tabsWrap) return;
+      tabsWrap.innerHTML = '';
+      events.forEach(function (ev, idx) {
+        var active = idx === current;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'group rounded-xl px-5 py-4 border transition-all duration-300 text-left ' +
+          (active
+            ? 'bg-white/70 border-marigold/60 shadow-[0_10px_30px_rgba(58,11,18,0.10)]'
+            : 'bg-transparent border-brass/20 hover:bg-white/40 hover:border-brass/40');
+        b.innerHTML =
+          '<div class="flex items-center gap-3"><span class="font-display text-sm"></span><span class="hindi-text font-display text-lg"></span></div>' +
+          '<div class="hindi-text text-sm text-ink/60 mt-0.5 pl-8"></div>';
+        var spans = b.querySelectorAll('span');
+        spans[0].textContent = guNum((idx < 9 ? '0' : '') + (idx + 1));
+        spans[0].className += active ? ' text-marigold' : ' text-brass/60';
+        spans[1].textContent = ev.title || '';
+        spans[1].className += active ? ' text-maroon' : ' text-maroon/70';
+        b.querySelector('div:last-child').textContent = [ev.dateDisplay, ev.timeDisplay].filter(Boolean).join(' · ');
+        b.addEventListener('click', function () { fadeSwap(idx); });
+        tabsWrap.appendChild(b);
+      });
+    }
+
+    var hintIcons = document.getElementById('ceremonyHintIcons');
+    var hintMobile = document.getElementById('ceremonyHintMobile');
+    var hintDesktop = document.getElementById('ceremonyHintDesktop');
+
+    // Hint always tells the visitor what to do next: browse events, or move on.
+    function updateHint() {
+      var last = current === events.length - 1;
+      if (hintIcons) hintIcons.style.display = last ? 'none' : '';
+      // On phones the fixed scroll hint takes over after the last event.
+      if (hintMobile) hintMobile.style.visibility = last ? 'hidden' : '';
+      if (hintMobile) hintMobile.textContent = last ? 'આગળ વધવા ઉપર સ્વાઇપ કરો' : 'બીજા કાર્યક્રમ જોવા સ્વાઇપ કરો';
+      if (hintDesktop) hintDesktop.textContent = last ? 'આગળ વધવા નીચે સ્ક્રોલ કરો' : 'સ્ક્રોલ કરો અથવા ← → કી દબાવો';
+    }
+
+    function render() {
+      var ev = events[current];
+      if (!ev) return;
+      updateHint();
+      setText('ceremonyTitle', ev.title);
+      setText('ceremonySubtitle', ev.subtitle);
+      setText('ceremonyDate', ev.dateDisplay);
+      setText('ceremonyTime', ev.timeDisplay);
+      setText('ceremonyVenueLine', ev.venueLine);
+      if (calBtn) calBtn.href = buildCalendarLink(ev);
+      renderDots();
+      renderTabs();
+    }
+
+    function fadeSwap(idx) {
+      if (idx === current || idx < 0 || idx >= events.length) return;
+      var dir = idx > current ? 1 : -1;
+      current = idx;
+
+      hintState.ceremonyLast = (current === events.length - 1);
+      hintState.update();
+
+      if (!cardEl) { render(); return; }
+
+      cardEl.style.transition = 'transform .28s ease-in, opacity .28s ease-in';
+      cardEl.style.transform = 'translateX(' + (-dir * 70) + 'px)';
+      cardEl.style.opacity = '0';
+
+      setTimeout(function () {
+        render();
+        cardEl.style.transition = 'none';
+        cardEl.style.transform = 'translateX(' + (dir * 70) + 'px)';
+        void cardEl.offsetWidth;
+        cardEl.style.transition = 'transform .4s cubic-bezier(.16,.8,.3,1), opacity .4s ease-out';
+        cardEl.style.transform = 'translateX(0)';
+        cardEl.style.opacity = '1';
+      }, 280);
+    }
+
+    function goNext() { if (current < events.length - 1) fadeSwap(current + 1); }
+    function goPrev() { if (current > 0) fadeSwap(current - 1); }
+
+    if (prevBtn) prevBtn.addEventListener('click', goPrev);
+    if (nextBtn) nextBtn.addEventListener('click', goNext);
+
+    // The page only scrolls past this section after the last event is reached,
+    // so the global scroll hint waits until then.
+    hintState.ceremonyLast = (events.length <= 1);
+
+    var ceremonySection = document.getElementById('ceremony-section');
+    var sectionInView = false;
+    var peeked = false;
+    var gestureLocked = false;
+
+    if (ceremonySection && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          sectionInView = entry.isIntersecting && entry.intersectionRatio > 0.6;
+          if (sectionInView && !peeked && cardEl) {
+            peeked = true;
+            setTimeout(function () { cardEl.classList.add('card-peek'); }, 900);
+            cardEl.addEventListener('animationend', function () { cardEl.classList.remove('card-peek'); }, { once: true });
+          }
+        });
+      }, { threshold: [0, 0.6, 1] }).observe(ceremonySection);
+    }
+
+    function lockGestureBriefly() {
+      gestureLocked = true;
+      setTimeout(function () { gestureLocked = false; }, 700);
+    }
+
+    document.addEventListener('wheel', function (e) {
+      if (!sectionInView || gestureLocked) return;
+      var down = e.deltaY > 0;
+      if (down && current < events.length - 1) { e.preventDefault(); goNext(); lockGestureBriefly(); }
+      else if (!down && current > 0) { e.preventDefault(); goPrev(); lockGestureBriefly(); }
+    }, { passive: false, capture: true });
+
+    var touchStartY = null;
+    document.addEventListener('touchstart', function (e) {
+      if (sectionInView) touchStartY = e.touches[0].clientY;
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', function (e) {
+      if (!sectionInView || gestureLocked || touchStartY === null) return;
+      var dy = touchStartY - e.touches[0].clientY;
+      if (Math.abs(dy) < 28) return;
+      var down = dy > 0;
+      if (down && current < events.length - 1) {
+        e.preventDefault(); goNext(); lockGestureBriefly(); touchStartY = e.touches[0].clientY;
+      } else if (!down && current > 0) {
+        e.preventDefault(); goPrev(); lockGestureBriefly(); touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: false, capture: true });
+
+    document.addEventListener('touchend', function () { touchStartY = null; }, { passive: true, capture: true });
+
+    document.addEventListener('keydown', function (e) {
+      if (!sectionInView) return;
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowRight') && current < events.length - 1) { e.preventDefault(); goNext(); }
+      else if ((e.key === 'ArrowUp' || e.key === 'ArrowLeft') && current > 0) { e.preventDefault(); goPrev(); }
+    });
+
+    var cardTouchStartX = null;
+    if (cardEl) {
+      cardEl.addEventListener('touchstart', function (e) { cardTouchStartX = e.touches[0].clientX; }, { passive: true });
+      cardEl.addEventListener('touchend', function (e) {
+        if (cardTouchStartX === null) return;
+        var dx = e.changedTouches[0].clientX - cardTouchStartX;
+        if (Math.abs(dx) > 40) { if (dx < 0) goNext(); else goPrev(); }
+        cardTouchStartX = null;
+      }, { passive: true });
+    }
+
+    render();
+  })();
+
+  // ---------------------------------------------------------------------
+  // 4. HERO BACKGROUND VIDEO
+  // ---------------------------------------------------------------------
+  (function initHeroVideo() {
+    var video = document.getElementById('heroVideo');
+    if (!video) return;
+    var DESKTOP_SRC = CONFIG.media.heroVideoDesktop || '';
+    var MOBILE_SRC = CONFIG.media.heroVideoMobile || '';
+    if (!DESKTOP_SRC && !MOBILE_SRC) return;
+
+    function pick() {
+      return (window.innerWidth >= 768 ? DESKTOP_SRC : MOBILE_SRC) || DESKTOP_SRC || MOBILE_SRC;
+    }
+
+    function tryPlay() {
+      var p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          var resume = function () {
+            video.play().catch(function () {});
+            document.removeEventListener('touchstart', resume);
+            document.removeEventListener('click', resume);
+          };
+          document.addEventListener('touchstart', resume, { once: true, passive: true });
+          document.addEventListener('click', resume, { once: true });
+        });
+      }
+    }
+
+    video.src = pick();
+    video.addEventListener('loadedmetadata', tryPlay);
+    tryPlay();
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var wanted = pick();
+        if (wanted && !video.src.endsWith(wanted)) {
+          var wasPlaying = !video.paused;
+          video.src = wanted;
+          if (wasPlaying) tryPlay();
+        }
+      }, 300);
+    });
+  })();
+
+  // ---------------------------------------------------------------------
+  // 5. PRELOADER
+  // ---------------------------------------------------------------------
+  var fill = document.getElementById('loadFill');
+  var pct = document.getElementById('loadPct');
+  var preloader = document.getElementById('preloader');
+  var doorScene = document.getElementById('door-scene');
+  var site = document.getElementById('site');
+
+  var progress = 0;
+  var loadInterval = setInterval(function () {
+    progress += Math.random() * 18 + 6;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(loadInterval);
+      if (fill) fill.style.width = '100%';
+      if (pct) pct.textContent = 'લોડ થાય છે ૧૦૦%';
+      setTimeout(function () {
+        if (preloader) preloader.classList.add('hide');
+        if (site) site.classList.add('reveal');
+      }, 350);
+      return;
+    }
+    if (fill) fill.style.width = progress + '%';
+    if (pct) pct.textContent = 'લોડ થાય છે ' + guNum(Math.floor(progress)) + '%';
+  }, 220);
+
+  // Safety net in case something stalls.
+  setTimeout(function () {
+    if (preloader) preloader.classList.add('hide');
+    if (site) site.classList.add('reveal');
+  }, 6000);
+
+  // ---------------------------------------------------------------------
+  // 6. DOOR + BACKGROUND MUSIC
+  // ---------------------------------------------------------------------
+  var doorFrame = document.getElementById('doorFrame');
+  var opened = false;
+
+  var BG_MUSIC_SRC = CONFIG.media.bgMusicPrimary || '';
+  var BG_MUSIC_SECONDARY_SRC = CONFIG.media.bgMusicSecondary || '';
+  var TARGET_VOLUME = 0.6;
+  var CROSSFADE_MS = 1500;
+  var activeTrack = 'hero';
+  var fadeTimer = null;
+
+  var bgAudioEl = document.getElementById('bgMusic');
+  if (bgAudioEl && BG_MUSIC_SRC) {
+    bgAudioEl.src = BG_MUSIC_SRC;
+    bgAudioEl.volume = TARGET_VOLUME;
+    bgAudioEl.load();
+  }
+  var bgAudioSecondaryEl = document.getElementById('bgMusicSecondary');
+  if (bgAudioSecondaryEl && BG_MUSIC_SECONDARY_SRC) {
+    bgAudioSecondaryEl.src = BG_MUSIC_SECONDARY_SRC;
+    bgAudioSecondaryEl.volume = 0;
+    bgAudioSecondaryEl.load();
+  }
+
+  function crossfade(toSecondary) {
+    if ((toSecondary && activeTrack === 'secondary') || (!toSecondary && activeTrack === 'hero')) return;
+    activeTrack = toSecondary ? 'secondary' : 'hero';
+
+    var fadeInEl = toSecondary ? bgAudioSecondaryEl : bgAudioEl;
+    var fadeOutEl = toSecondary ? bgAudioEl : bgAudioSecondaryEl;
+    if (!fadeInEl || !fadeInEl.src) return;
+    if (fadeTimer) clearInterval(fadeTimer);
+
+    if (fadeInEl.paused) {
+      var p = fadeInEl.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+
+    var steps = 30, i = 0;
+    fadeTimer = setInterval(function () {
+      i++;
+      var t = i / steps;
+      fadeInEl.volume = Math.min(TARGET_VOLUME, TARGET_VOLUME * t);
+      if (fadeOutEl) fadeOutEl.volume = Math.max(0, TARGET_VOLUME * (1 - t));
+      if (i >= steps) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        if (fadeOutEl) fadeOutEl.pause();
+      }
+    }, CROSSFADE_MS / steps);
+  }
+
+  function playBackgroundMusic() {
+    if (!BG_MUSIC_SRC || !bgAudioEl) return;
+    bgAudioEl.volume = TARGET_VOLUME;
+    var p = bgAudioEl.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  }
+
+  function openDoor() {
+    if (opened) return;
+    opened = true;
+    playBackgroundMusic();
+
+    var leftLeaf = document.querySelector('.door-leaf.left');
+    var rightLeaf = document.querySelector('.door-leaf.right');
+    if (leftLeaf) leftLeaf.classList.remove('knock-left');
+    if (rightLeaf) rightLeaf.classList.remove('knock-right');
+    if (leftLeaf) void leftLeaf.offsetWidth;
+    if (rightLeaf) void rightLeaf.offsetWidth;
+
+    doorScene.classList.add('opened');
+    var doorWall = document.getElementById('doorWall');
+    if (doorWall) doorWall.style.opacity = '0';
+
+    setTimeout(function () {
+      doorScene.classList.add('dismiss');
+    }, 1400);
+  }
+
+  // Page cannot scroll until the invitation is opened from the envelope.
+  var scrollLocked = true;
+  function lockScroll(on) {
+    scrollLocked = on;
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  lockScroll(true);
+  document.addEventListener('touchmove', function (e) { if (scrollLocked) e.preventDefault(); }, { passive: false });
+  document.addEventListener('wheel', function (e) { if (scrollLocked) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if (scrollLocked && [' ', 'PageDown', 'PageUp', 'End', 'Home', 'ArrowDown', 'ArrowUp'].indexOf(e.key) !== -1 &&
+        e.target === document.body) e.preventDefault();
+  });
+
+  if (doorFrame) {
+    doorFrame.addEventListener('click', openDoor);
+    doorFrame.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoor(); }
+    });
+  }
+
+  // ---------------------------------------------------------------------
+  // 7. FALLING PETALS
+  // ---------------------------------------------------------------------
+  (function initPetals() {
+    var layer = document.getElementById('introPetals');
+    if (!layer) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var colors = ['petal-marigold', 'petal-brass', 'petal-rose'];
+    var count = window.innerWidth < 640 ? 22 : 32;
+
+    for (var i = 0; i < count; i++) {
+      var petal = document.createElement('span');
+      var size = 9 + Math.random() * 10;
+      var duration = 9 + Math.random() * 8;
+
+      petal.className = 'petal ' + colors[Math.floor(Math.random() * colors.length)];
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.width = size + 'px';
+      petal.style.height = size * 0.85 + 'px';
+      petal.style.animationDuration = duration + 's';
+      petal.style.animationDelay = -(Math.random() * duration) + 's';
+      petal.style.setProperty('--drift', Math.round((Math.random() - 0.5) * 220) + 'px');
+      petal.style.setProperty('--spin', Math.round(180 + Math.random() * 360) + 'deg');
+      petal.style.opacity = String(0.6 + Math.random() * 0.35);
+      layer.appendChild(petal);
+    }
+  })();
+
+  // ---------------------------------------------------------------------
+  // 8. SCROLL REVEAL, MUSIC SWITCH, THEME COLOR, SCROLL HINT
+  // ---------------------------------------------------------------------
+  var parallaxSections = document.querySelectorAll('.js-parallax-section');
+  var snapSections = document.querySelectorAll('.snap-section');
+  var hasIO = 'IntersectionObserver' in window;
+
+  if (hasIO) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+    parallaxSections.forEach(function (s) { revealObserver.observe(s); });
+  } else {
+    parallaxSections.forEach(function (s) { s.classList.add('in-view'); });
+  }
+
+  var heroEl = document.getElementById('hero');
+  var introEl = KK_INTRO || document.getElementById('intro');
+  var ceremonyEl = document.getElementById('ceremony-section');
+
+  if (hasIO && heroEl && introEl) {
+    var audioObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        crossfade(entry.target === introEl);
+      });
+    }, { threshold: 0.35 });
+    audioObserver.observe(introEl);
+    audioObserver.observe(heroEl);
+  }
+
+  // Dynamic browser theme color
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (hasIO && themeMeta) {
+    var themeObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var dark = entry.target.classList.contains('bg-maroon-deep') || entry.target.tagName.toLowerCase() === 'footer';
+        themeMeta.setAttribute('content', dark ? '#3A0B12' : '#F6EEDD');
+      });
+    }, { threshold: 0.5 });
+    snapSections.forEach(function (s) { themeObserver.observe(s); });
+  }
+
+  // Scroll hint: hidden on the hero and footer, while the letter animates, and in
+  // the ceremony section until the last event card. Tapping it moves to the next section.
+  (function initScrollHint() {
+    var hint = document.getElementById('scrollHint');
+    if (!hint || !hasIO) return;
+    var currentSection = null;
+    var list = Array.prototype.slice.call(snapSections);
+
+    function refresh() {
+      if (!currentSection) return;
+      var hide = inviteState !== 'open' ||
+                 currentSection.id === 'hero' ||
+                 currentSection.offsetHeight > window.innerHeight + 4 ||
+                 currentSection.tagName.toLowerCase() === 'footer' ||
+                 (currentSection === ceremonyEl && !hintState.ceremonyLast);
+      hint.classList.toggle('show', !hide);
+    }
+    hintState.update = refresh;
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        currentSection = entry.target;
+        refresh();
+      });
+    }, { threshold: 0.5 });
+    snapSections.forEach(function (s) { obs.observe(s); });
+
+    hint.addEventListener('click', function () {
+      var idx = list.indexOf(currentSection);
+      if (idx > -1 && idx < list.length - 1) list[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+
+  // ---------------------------------------------------------------------
+  // 9. ENVELOPE <-> LETTER
+  //    Open: seal lifts, flap unfolds, card slides out, then is pulled toward
+  //    the viewer until it fills the screen (and the page unlocks).
+  //    Back at the hero: the card shrinks, slides back in, flap folds shut.
+  // ---------------------------------------------------------------------
+  var inviteCardBtn = document.getElementById('inviteCardBtn');
+  var inviteFlap = document.getElementById('inviteFlap');
+  var inviteFlapBack = document.getElementById('inviteFlapBack');
+  var inviteCardInner = document.getElementById('inviteCardInner');
+  var inviteSeal = document.getElementById('inviteSeal');
+  var inviteLabel = document.getElementById('inviteLabel');
+  var letterOverlay = document.getElementById('letterOverlay');
+  var letterCard = document.getElementById('letterCard');
+  var letterTitle = document.getElementById('letterTitle');
+  var letterNames = document.getElementById('letterNames');
+  var letterTop = document.getElementById('letterTop');
+  var letterBottom = document.getElementById('letterBottom');
+  var inviteState = 'closed'; // closed | opening | open | closing
+  var heroVisible = true;
+
+  setText('letterTitle', CONFIG.event.title);
+  setText('letterNames', (CONFIG.couple.brideName || '') + ' ❋ ' + (CONFIG.couple.groomName || ''));
+  setText('letterBottom', [CONFIG.event.dateDisplay, CONFIG.event.cityLine].filter(Boolean).join(' · '));
+  if (inviteCardBtn) inviteCardBtn.style.transition = 'opacity .5s ease';
+
+  function placeCard(r) {
+    letterCard.style.left = r.left + 'px';
+    letterCard.style.top = r.top + 'px';
+    letterCard.style.width = r.width + 'px';
+    letterCard.style.height = r.height + 'px';
+  }
+  function fullRect() { return { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }; }
+  function setFonts(t, n) {
+    letterTitle.style.fontSize = t + 'px';
+    letterNames.style.fontSize = n + 'px';
+    letterTop.style.fontSize = (t * 0.42) + 'px';
+    letterBottom.style.fontSize = (n * 0.85) + 'px';
+  }
+  function smallFonts(w) { setFonts(w * 0.143, w * 0.107); }
+  function fullFonts() {
+    var w = window.innerWidth;
+    setFonts(Math.min(w * 0.11, 54), Math.min(w * 0.065, 28));
+  }
+  function later(fn, ms) { setTimeout(fn, ms); }
+
+  function openEnvelope() {
+    if (!opened) { opened = true; playBackgroundMusic(); }
+    inviteState = 'opening';
+    inviteCardBtn.style.pointerEvents = 'none';
+    if (inviteLabel) inviteLabel.style.opacity = '0';
+
+    inviteSeal.classList.add('opened');                           // seal lifts off
+    inviteFlap.classList.add('opened');                           // front flap folds up
+    later(function () { inviteFlapBack.classList.add('opened'); }, 250);   // flap lies open behind
+    later(function () { inviteCardInner.classList.add('opened'); }, 520);  // card slides out
+
+    // Card is out: pull it toward the viewer until it fills the screen.
+    later(function () {
+      var r = inviteCardInner.getBoundingClientRect();
+      letterCard.classList.remove('anim', 'full');
+      placeCard(r);
+      smallFonts(r.width);
+      letterOverlay.style.transition = 'none';
+      letterOverlay.style.opacity = '1';
+      letterOverlay.classList.add('on');
+      void letterCard.offsetWidth;
+
+      letterCard.classList.add('anim', 'full');
+      placeCard(fullRect());
+      fullFonts();
+      later(function () { inviteCardBtn.style.opacity = '0'; }, 700);
+
+      // Fills the screen: unlock, jump to the intro underneath, fade the letter away.
+      later(function () {
+        lockScroll(false);
+        var root = document.documentElement;
+        if (introEl) introEl.classList.add('intro-hold');
+        root.style.scrollBehavior = 'auto';
+        if (introEl) introEl.scrollIntoView({ block: 'start' });
+        root.style.scrollBehavior = '';
+        // Letter drifts forward and dissolves into the photo; no intro text is visible yet.
+        letterCard.style.transition = 'transform .8s cubic-bezier(.3,.6,.3,1)';
+        letterCard.style.transform = 'scale(1.05)';
+        letterOverlay.style.transition = 'opacity .8s ease';
+        letterOverlay.style.opacity = '0';
+        later(function () {
+          letterOverlay.classList.remove('on');
+          letterCard.style.transition = '';
+          letterCard.style.transform = '';
+          if (introEl) introEl.classList.remove('intro-hold'); // text + petals now rise in
+          inviteState = 'open';
+          hintState.update();
+        }, 850);
+      }, 1000);
+    }, 1250);
+  }
+
+  function closeEnvelope() {
+    inviteState = 'closing';
+    hintState.update();
+    lockScroll(true);
+
+    // Full-screen letter comes back over the hero...
+    letterCard.classList.remove('anim');
+    letterCard.classList.add('full');
+    placeCard(fullRect());
+    fullFonts();
+    letterCard.style.transition = 'none';
+    letterCard.style.transform = 'scale(1.05)';
+    letterOverlay.style.transition = 'none';
+    letterOverlay.style.opacity = '0';
+    letterOverlay.classList.add('on');
+    void letterCard.offsetWidth;
+    letterCard.style.transition = 'transform .35s cubic-bezier(.3,.6,.3,1)';
+    letterCard.style.transform = 'scale(1)';
+    letterOverlay.style.transition = 'opacity .35s ease';
+    letterOverlay.style.opacity = '1';
+    inviteCardBtn.style.opacity = '1';
+
+    // ...shrinks back to the card's position at the envelope mouth...
+    later(function () {
+      var r = inviteCardInner.getBoundingClientRect();
+      letterCard.style.transition = '';
+      letterCard.style.transform = '';
+      letterCard.classList.add('anim');
+      letterCard.classList.remove('full');
+      placeCard(r);
+      smallFonts(r.width);
+
+      // ...then slides back in, the flap folds over and the seal returns.
+      later(function () {
+        letterOverlay.style.transition = 'opacity .12s ease';
+        letterOverlay.style.opacity = '0';
+        later(function () { letterOverlay.classList.remove('on'); }, 130);
+        inviteCardInner.classList.remove('opened');
+        later(function () { inviteFlapBack.classList.remove('opened'); }, 600);
+        later(function () { inviteFlap.classList.remove('opened'); }, 850);
+        later(function () {
+          inviteSeal.classList.remove('opened');
+          if (inviteLabel) inviteLabel.style.opacity = '1';
+          inviteCardBtn.style.pointerEvents = 'auto';
+          inviteState = 'closed';
+        }, 1200);
+      }, 950);
+    }, 400);
+  }
+
+  if (inviteCardBtn) {
+    inviteCardBtn.addEventListener('click', function () {
+      if (inviteState === 'closed') openEnvelope();
+    });
+  }
+
+  // Scrolling back up to the hero re-wraps the invitation in the envelope.
+  if (hasIO && heroEl) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroVisible = entry.isIntersecting && entry.intersectionRatio >= 0.6;
+        if (heroVisible && inviteState === 'open' && !PREVIEW) {
+          later(function () {
+            if (heroVisible && inviteState === 'open') closeEnvelope();
+          }, 450); // let scroll-snap settle first
+        }
+      });
+    }, { threshold: [0, 0.6, 1] }).observe(heroEl);
+  }
+
+  // Builder: door turned off, or the editor's live preview.
+  function kkSkipIntro() {
+    clearInterval(loadInterval);
+    if (preloader) preloader.classList.add('hide');
+    if (site) site.classList.add('reveal');
+    if (doorScene) { doorScene.classList.add('opened', 'dismiss'); doorScene.style.display = 'none'; }
+  }
+  if (PREVIEW) {
+    kkSkipIntro();
+    lockScroll(false);
+    inviteState = 'open';
+    if (introEl) introEl.classList.remove('intro-hold');
+    Array.prototype.forEach.call(parallaxSections, function (s) { s.classList.add('in-view'); });
+    var focus = KKX && KKX.focus ? document.querySelector('[data-part="' + KKX.focus + '"]') : null;
+    if (focus) { document.documentElement.style.scrollBehavior = 'auto'; focus.scrollIntoView({ block: 'start' }); document.documentElement.style.scrollBehavior = ''; }
+  } else if (!KK_DOOR && doorScene) {
+    doorScene.style.display = 'none';
+  }
+})();
+</script>
+
+</body>
+</html>
