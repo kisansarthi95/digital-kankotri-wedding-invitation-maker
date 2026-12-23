@@ -4,10 +4,33 @@ A no-code builder for Gujarati (and multilingual) digital wedding invitations. I
 and animations come from a real invitation. The built-in sample uses a made-up family (“પટેલ પરિવાર”) with placeholder
 photos, so no real family's details are stored in this repo. Every text, photo, color and animation can be edited.
 
+## Designs and the front page
+
+`public/index.html` is the website's front page. It lists every design with a sample preview (`demo.html?d=<id>`)
+and a “આ ડિઝાઇનથી બનાવો” button that opens the editor (`editor.html?design=<id>`).
+
+| Design | id | Highlights |
+|---|---|---|
+| મંગળ પરિણય | classic | Gate, falling flowers, auto scroll, many couples and long name lists |
+| શુભ વિવાહ | suraj | Temple door, card coming out of an envelope, event cards, map |
+| રાજવી કંકોત્રી | atelier | Door video cover, event pictures, gallery, wishes |
+| ગુલાબી પત્રિકા | blush | Light blush stationery, countdown, timeline, confetti |
+| હલ્દી ઉત્સવ | haldi | Scratch the disc to reveal the date, marigold petals |
+
+The customer types the details once. Every design reads the same details (`public/js/designs.js`, `facts()`), so switching
+design keeps names, dates, events, family lists and contacts. Each design can turn any of its parts on or off, reorder them,
+add its own text or name-list parts, change its headings, pick its own photos, and keep, replace or remove its video.
+Photos the customer uploads carry across designs; the sample's placeholder photos do not.
+
+Every design has a “અમે આવીશું” form. Replies are stored in the Cloudflare D1 table `rsvps`. The customer sees their own
+replies in the share window (with the edit key), the admin sees every invitation's replies, and both can download a CSV.
+
+Licences of the designs that came from other projects are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Two modes
 
-* **✨ સરળ (Simple, default):** 10 numbered steps that ask for one thing at a time, with a 👉 hint under every field:
-  start, family, couples (added one by one), main photo, date, invitation message, events (one by one),
+* **✨ સરળ (Simple, default):** 11 numbered steps that ask for one thing at a time, with a 👉 hint under every field:
+  start, design (pick a design and turn its parts on or off), family, couples (added one by one), main photo, date, invitation message, events (one by one),
   family name lists (one by one), business and contact, and done. Design and animations stay as they are.
   Step 1 can also reopen the built-in sample at any time.
 * **⚙️ એડવાન્સ (Advanced):** the full editor described below. The button in the top bar switches between the modes.
@@ -55,7 +78,7 @@ npm install
 npx wrangler login
 npx wrangler d1 create kankotri          # copy the database_id it prints into wrangler.toml
 npx wrangler r2 bucket create kankotri   # R2 asks you to add a payment card once; small use stays free
-npm run db:init                          # creates the table
+npm run db:init                          # creates the tables (invitations and replies)
 npx wrangler secret put ADMIN_PASSWORD   # choose a strong admin password
 ```
 
@@ -96,15 +119,21 @@ That address already serves everything: the editor at `/`, the admin panel at `/
 echo "ADMIN_PASSWORD=test-admin-123" > .dev.vars
 npm run db:init:local
 npx wrangler dev --port 8787          # open http://127.0.0.1:8787 and http://127.0.0.1:8787/admin
-node tests/e2e.js                      # 58 browser checks: editor, payment, admin, shared link, phone layout
+node tests/e2e.js                      # 73 browser checks: editor, designs, payment, admin, shared link, front page, phone layout
 ```
 
-The editor can also be opened without the server, for example straight from `public/index.html`. In that case everything works except sharing.
+The editor can also be opened without the server, for example straight from `public/editor.html`. In that case everything works except sharing.
 
 ## Files
 
 ```
-public/index.html          editor
+public/index.html          front page with all designs
+public/editor.html         editor
+public/demo.html           sample preview of one design
+public/designs/<id>/       the other designs (suraj, atelier, blush, haldi)
+public/js/designs.js       design list, shared details, per-design settings
+public/js/design-ui.js     design picker, parts editor, design texts/photos/videos
+designs-src/atelier/       source of the Atelier design (npm ci && npx vite build)
 public/admin.html          admin panel
 public/js/runtime.js       invitation renderer (preview and shared link)
 public/js/sample-project.js sample invitation (made-up family), blank template, themes
@@ -118,6 +147,7 @@ public/js/publish.js       UPI payment and share link
 public/js/admin.js         admin panel
 public/js/store.js         browser storage (IndexedDB)
 worker/index.js            Cloudflare Worker (API, invitation pages, photos)
-migrations/0001_init.sql   database table
+migrations/0001_init.sql   invitations table
+migrations/0002_rsvp.sql   guests' replies table
 tests/e2e.js               end-to-end tests
 ```
