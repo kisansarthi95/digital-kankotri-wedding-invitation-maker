@@ -6,6 +6,40 @@
    The invitation page is built by the same renderer the editor uses (public/js/runtime.js). */
 import KankotriRuntime from '../public/js/runtime.js';
 import Designs from '../public/js/designs.js';
+import I18N from '../public/js/i18n.js';
+import L_hi from '../public/i18n/hi.js';
+import L_en from '../public/i18n/en.js';
+import L_mr from '../public/i18n/mr.js';
+import L_bn from '../public/i18n/bn.js';
+import L_ta from '../public/i18n/ta.js';
+import L_te from '../public/i18n/te.js';
+import L_kn from '../public/i18n/kn.js';
+import L_ml from '../public/i18n/ml.js';
+import L_pa from '../public/i18n/pa.js';
+import L_or from '../public/i18n/or.js';
+import L_ur from '../public/i18n/ur.js';
+import L_as from '../public/i18n/as.js';
+import L_ne from '../public/i18n/ne.js';
+import L_kok from '../public/i18n/kok.js';
+import L_mai from '../public/i18n/mai.js';
+import L_sa from '../public/i18n/sa.js';
+import L_doi from '../public/i18n/doi.js';
+import L_brx from '../public/i18n/brx.js';
+import L_sd from '../public/i18n/sd.js';
+import L_ks from '../public/i18n/ks.js';
+import L_mni from '../public/i18n/mni.js';
+import L_sat from '../public/i18n/sat.js';
+
+/* every language's words, for invitations and messages */
+Object.entries({ hi: L_hi, en: L_en, mr: L_mr, bn: L_bn, ta: L_ta, te: L_te, kn: L_kn, ml: L_ml, pa: L_pa, or: L_or, ur: L_ur, as: L_as, ne: L_ne, kok: L_kok, mai: L_mai, sa: L_sa, doi: L_doi, brx: L_brx, sd: L_sd, ks: L_ks, mni: L_mni, sat: L_sat }).forEach(([l, t]) => I18N.add(l, t));
+/* the language a visitor's phone asks for, if we have it */
+function reqLang(req) {
+  for (const part of String(req.headers.get('accept-language') || '').split(',')) {
+    const l = part.split(';')[0].trim().toLowerCase().split('-')[0];
+    if (l && I18N.valid(l)) return l;
+  }
+  return 'gu';
+}
 
 const RT = KankotriRuntime({ location: { protocol: 'https:', search: '', hash: '', href: '' } }, {});
 const RUNTIME_SRC = KankotriRuntime.toString();
@@ -123,7 +157,7 @@ async function renderInvite(env, req, slug) {
   const url = new URL(req.url);
   const origin = url.origin;
   const builder = env.BUILDER_URL || origin + '/';
-  p.brand = { url: builder, label: env.BRAND_LABEL || '💌 Kisan Sarthi • મારી કંકોત્રી બનાવો' };
+  p.brand = { url: builder, label: env.BRAND_LABEL || I18N.t('💌 Kisan Sarthi • મારી કંકોત્રી બનાવો', Designs.lang(p)) };
   p.share = p.share || {};
   p.share.publicUrl = `${origin}/k/${slug}`;
   for (const id of Object.keys(p.images || {})) if (p.images[id].src && p.images[id].src[0] === '/') p.images[id].src = origin + p.images[id].src;
@@ -156,11 +190,13 @@ function htmlResponse(html, extra = {}, csp = PAGE_CSP) {
 }
 const inviteResponse = (r, extra) => htmlResponse(r.html, extra, r.design ? DESIGN_CSP : PAGE_CSP);
 
-function infoPage(title, text, builder) {
+function infoPage(title, text, builder, lang = 'gu') {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  return htmlResponse(`<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
+  title = I18N.t(title, lang); text = I18N.t(text, lang);
+  const make = I18N.t('💌 મારી કંકોત્રી બનાવો', lang);
+  return htmlResponse(`<!DOCTYPE html><html lang="${lang}"${I18N.rtl(lang) ? ' dir="rtl"' : ''}><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:'Noto Sans Gujarati',system-ui,sans-serif;background:radial-gradient(circle at 50% 30%,#8a1620,#3a0509 75%);color:#f7e6b8;text-align:center;padding:24px}h1{color:#fff3cf}a{color:#f7e19a}</style></head>
-<body><div><div style="font-size:3rem">💌</div><h1>${esc(title)}</h1><p>${esc(text)}</p><p><a href="${esc(builder || '/')}">💌 મારી કંકોત્રી બનાવો</a></p></div></body></html>`, { 'cache-control': 'no-store' });
+<body><div><div style="font-size:3rem">💌</div><h1>${esc(title)}</h1><p>${esc(text)}</p><p><a href="${esc(builder || '/')}">${esc(make)}</a></p></div></body></html>`, { 'cache-control': 'no-store' });
 }
 
 async function row(env, slug) {
@@ -304,10 +340,11 @@ export default {
       let m = /^\/k\/([a-z0-9]{8})\/?$/.exec(path);
       if (m) {
         const r = await row(env, m[1]);
-        if (!r) return infoPage('કંકોત્રી મળી નહીં', 'આ લિંક ખોટી છે અથવા કાઢી નાખેલ છે.', env.BUILDER_URL);
-        if (r.status !== 'approved') return infoPage('કંકોત્રી જલ્દી ખૂલશે', 'આ કંકોત્રી મંજૂરીની રાહ જુએ છે. થોડી વારમાં ફરી ખોલો.', env.BUILDER_URL);
+        const lang = reqLang(req);
+        if (!r) return infoPage('કંકોત્રી મળી નહીં', 'આ લિંક ખોટી છે અથવા કાઢી નાખેલ છે.', env.BUILDER_URL, lang);
+        if (r.status !== 'approved') return infoPage('કંકોત્રી જલ્દી ખૂલશે', 'આ કંકોત્રી મંજૂરીની રાહ જુએ છે. થોડી વારમાં ફરી ખોલો.', env.BUILDER_URL, lang);
         const page = await renderInvite(env, req, m[1]);
-        if (!page) return infoPage('કંકોત્રી મળી નહીં', 'આ લિંક ખોટી છે.', env.BUILDER_URL);
+        if (!page) return infoPage('કંકોત્રી મળી નહીં', 'આ લિંક ખોટી છે.', env.BUILDER_URL, lang);
         return inviteResponse(page, { 'cache-control': 'no-cache' });
       }
 

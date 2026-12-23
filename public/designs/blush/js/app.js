@@ -34,7 +34,11 @@
     return s;
   }
   var GU = '૦૧૨૩૪૫૬૭૮૯';
-  function gu(n) { return String(n).replace(/[0-9]/g, function (d) { return GU[d]; }); }
+  var LANG = K.lang || 'gu';
+  /* numbers in Gujarati digits only for a Gujarati invitation */
+  function gu(n) { return LANG === 'gu' ? String(n).replace(/[0-9]/g, function (d) { return GU[d]; }) : String(n); }
+  /* a text with {0}, {1} … in the invitation's language */
+  function L(s) { var a = arguments, I = window.KK && window.KK.i18n; s = I ? I.t(s, LANG) : s; return String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1] != null ? a[+i + 1] : m; }); }
   var MONTHS = ['જાન્યુઆરી', 'ફેબ્રુઆરી', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન', 'જુલાઈ', 'ઑગસ્ટ', 'સપ્ટેમ્બર', 'ઑક્ટોબર', 'નવેમ્બર', 'ડિસેમ્બર'];
   var DAYS = ['રવિવાર', 'સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
   function dateParts(iso) {
@@ -107,7 +111,7 @@
     add(text, cta);
     add(inner, text);
     if (photos.hero) {
-      var img = el('img'); img.src = photos.hero; img.alt = short1 + ' અને ' + short2; img.loading = 'eager';
+      var img = el('img'); img.src = photos.hero; img.alt = L('{0} અને {1}', short1, short2); img.loading = 'eager';
       add(inner, add(el('div', 'hero-photo-wrapper'), add(el('div', 'hero-photo-frame'), img, T.photoBadge ? el('div', 'hero-photo-badge', T.photoBadge) : null)));
     }
     add(card, inner);
@@ -128,7 +132,7 @@
     });
     var past = el('div', 'countdown-past-msg'); past.style.display = 'none';
     add(card, grid, past);
-    var cal = calUrl(F.title + ' — ' + short1 + ' અને ' + short2, F.countdownISO, F.venue && F.venue.address);
+    var cal = calUrl(F.title + ' — ' + L('{0} અને {1}', short1, short2), F.countdownISO, F.venue && F.venue.address);
     if (cal) { var a = link(cal, 'btn btn-secondary btn-sm', '', true); a.appendChild(svg(ICON_CAL)); a.appendChild(document.createTextNode(' ' + T.calendarButton)); add(card, add(el('div', 'countdown-actions'), a)); }
     var target = new Date(F.countdownISO).getTime();
     function pad(n) { return gu(n < 10 ? '0' + n : n); }
@@ -210,7 +214,7 @@
       add(card, ul);
       if (ev.chips && ev.chips.length) add(card, el('p', 'kk-chips', ev.chips.join(' • ')));
       var acts = el('div', 'event-actions');
-      var cal = calUrl(ev.title + ' — ' + short1 + ' અને ' + short2, ev.iso, ev.venue);
+      var cal = calUrl(ev.title + ' — ' + L('{0} અને {1}', short1, short2), ev.iso, ev.venue);
       if (cal) { var a = link(cal, 'btn btn-secondary btn-sm', '', true); a.appendChild(svg(ICON_CAL)); a.appendChild(document.createTextNode(' કેલેન્ડરમાં ઉમેરો')); acts.appendChild(a); }
       if (ev.venue || ev.mapUrl) { var m = link(ev.mapUrl || mapsUrl(ev.venue), 'btn btn-outline-gold btn-sm', '📍 નકશો ખોલો ↗', true); acts.appendChild(m); }
       if (acts.children.length) add(card, acts);
@@ -289,7 +293,7 @@
       fetch(K.rsvpUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) {
         if (!r.ok) throw new Error();
         f.reset(); name.value = '';
-        out.textContent = data.attending ? 'આભાર, ' + data.name + '! આપની રાહ જોઈશું. 🙏' : 'જાણ કરવા બદલ આભાર, ' + data.name + '.';
+        out.textContent = data.attending ? L('આભાર, {0}! આપની રાહ જોઈશું. 🙏', data.name) : L('જાણ કરવા બદલ આભાર, {0}.', data.name);
         if (data.attending && window.KKConfetti && window.KKConfetti.burst) window.KKConfetti.burst();
       }).catch(function () { out.textContent = 'જવાબ મોકલાયો નહીં. થોડી વાર પછી ફરી પ્રયત્ન કરો.'; }).then(function () { btn.disabled = false; });
     });
@@ -429,5 +433,5 @@
   if (window.KKPetals) window.KKPetals();
   if (window.KKConfetti) window.KKConfetti();
   if (K.focus) { var fp = document.querySelector('[data-part="' + K.focus + '"]'); if (fp) fp.scrollIntoView({ block: 'start' }); }
-  document.title = CFG.meta && CFG.meta.title ? CFG.meta.title : (F.title + ' — ' + short1 + ' અને ' + short2);
+  document.title = CFG.meta && CFG.meta.title ? CFG.meta.title : (F.title + ' — ' + L('{0} અને {1}', short1, short2));
 })();

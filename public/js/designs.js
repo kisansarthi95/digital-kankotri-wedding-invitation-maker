@@ -8,13 +8,18 @@
   'use strict';
 
   var D = {};
+  var I = typeof module === 'object' && module && module.exports ? require('./i18n.js') : root.KK.i18n;
+  var WORDS = typeof module === 'object' && module && module.exports ? require('./design-words.js') : (root.KK.designWords || {});
+  /* the language of the invitation (not of the website) */
+  D.lang = function (p) { return p && p.lang && I.valid(p.lang) ? p.lang : 'gu'; };
 
   D.LIST = [
     { id: 'classic', name: 'મંગળ પરિણય', en: 'Classic gate', tag: 'દરવાજો, ફૂલોનો વરસાદ અને આપોઆપ સ્ક્રોલ. ઘણાં યુગલ અને લાંબી નામાવલિ માટે ઉત્તમ.', thumb: 'img/designs/classic.jpg' },
     { id: 'suraj', name: 'શુભ વિવાહ', en: 'Temple door', tag: 'મંદિરનો દરવાજો, કવરમાંથી નીકળતો કાર્ડ, કાર્યક્રમ કાર્ડ અને નકશો.', thumb: 'img/designs/suraj.jpg', path: 'designs/suraj/' },
     { id: 'atelier', name: 'રાજવી કંકોત્રી', en: 'Royal story', tag: 'વીડિયો કવર, પ્રસંગોનાં ચિત્રો, ગેલેરી, શુભેચ્છા અને હાજરી ફોર્મ.', thumb: 'img/designs/atelier.jpg', path: 'designs/atelier/' },
     { id: 'blush', name: 'ગુલાબી પત્રિકા', en: 'Blush stationery', tag: 'હળવા ગુલાબી રંગની આધુનિક પત્રિકા: ફૂલ વરસે, કાઉન્ટડાઉન, કાર્યક્રમની સમયરેખા, ઉજવણી બટન અને હાજરી ફોર્મ.', thumb: 'img/designs/blush.jpg', path: 'designs/blush/' },
-    { id: 'haldi', name: 'હલ્દી ઉત્સવ', en: 'Scratch & reveal', tag: 'ગલગોટાનાં ફૂલ અને બાંધણી ભાત. મહેમાન આંગળીથી ઘસીને લગ્નની તારીખ જુએ, પછી ફૂલોનો વરસાદ.', thumb: 'img/designs/haldi.jpg', path: 'designs/haldi/' }
+    { id: 'haldi', name: 'હલ્દી ઉત્સવ', en: 'Scratch & reveal', tag: 'ગલગોટાનાં ફૂલ અને બાંધણી ભાત. મહેમાન આંગળીથી ઘસીને લગ્નની તારીખ જુએ, પછી ફૂલોનો વરસાદ.', thumb: 'img/designs/haldi.jpg', path: 'designs/haldi/' },
+    { id: 'ivory', name: 'અંગ્રેજી શૈલી', en: 'Ivory & gold', tag: 'વિદેશી શૈલીની હાથીદાંત રંગની પત્રિકા: મહોરવાળું કવર ખૂલે, સુંદર અક્ષરમાં નામ, દિવસનો કાર્યક્રમ અને જવાબ કાર્ડ.', thumb: 'img/designs/ivory.jpg', path: 'designs/ivory/' }
   ];
   D.get = function (id) { return D.LIST.filter(function (d) { return d.id === id; })[0] || D.LIST[0]; };
 
@@ -59,6 +64,20 @@
       ['contact', 'સંપર્ક અને ફર્મ', 'ફોન, વોટ્સએપ અને વ્યવસાય'],
       ['venue', 'સ્થળ અને નકશો', 'સ્થળનું નામ, સરનામું અને રસ્તો'],
       ['closing', 'આભાર કાર્ડ', 'મંગલ શ્લોક અને આભાર'],
+      ['footer', 'છેલ્લી લીટી', 'નામ, તારીખ અને આભાર']
+    ],
+    ivory: [
+      ['envelope', 'મહોરવાળું કવર (શરૂઆત)', 'ટચ કરતાં કવર ખૂલે અને પત્રિકા દેખાય'],
+      ['hero', 'મુખ્ય પત્રિકા', 'નામ, ફોટો, આમંત્રણની લીટી અને તારીખ'],
+      ['countdown', 'કાઉન્ટડાઉન', 'લગ્નને કેટલા દિવસ બાકી'],
+      ['story', 'આમંત્રણ લખાણ', 'પરિવાર તરફથી આમંત્રણ અને નિમંત્રક'],
+      ['couples', 'વર-કન્યા (દરેક યુગલ)', 'ફોટો, નામ અને વિગત'],
+      ['events', 'દિવસનો કાર્યક્રમ', 'દરેક પ્રસંગ સમયરેખા પર'],
+      ['family', 'પરિવારનાં નામ', 'દર્શનાભિલાષી, આશીર્વાદ, ટહુકો'],
+      ['gallery', 'ફોટો ગેલેરી', 'ટચ કરતાં મોટો થાય'],
+      ['rsvp', 'હાજરી ફોર્મ (અમે આવીશું)', 'મહેમાન જવાબ આપે, તમને લિસ્ટમાં દેખાય'],
+      ['contact', 'સંપર્ક અને ફર્મ', 'ફોન, વોટ્સએપ અને વ્યવસાય'],
+      ['venue', 'સ્થળ અને નકશો', 'સ્થળનું નામ, સરનામું અને રસ્તો'],
       ['footer', 'છેલ્લી લીટી', 'નામ, તારીખ અને આભાર']
     ],
     haldi: [
@@ -170,6 +189,42 @@
       ['navContact', 'મેનુ: સંપર્ક', 'સંપર્ક'],
       ['navVenue', 'મેનુ: સ્થળ', 'સ્થળ']
     ],
+    ivory: [
+      ['cardSmall', 'કવરમાંના કાર્ડ પરનું લખાણ', 'શુભ લગ્ન'],
+      ['tapHint', 'કવર નીચેનું લખાણ', 'કવર ખોલવા મહોર પર ટચ કરો'],
+      ['together', 'નામની ઉપરની લીટી', 'બંને પરિવારના આશીર્વાદ સાથે'],
+      ['request', 'નામ નીચેનું આમંત્રણ', 'આપને અમારા લગ્નની ઉજવણીમાં સ્નેહપૂર્વક આમંત્રિત કરે છે'],
+      ['alsoLine', 'બીજાં યુગલની લીટી', 'સાથે જ શુભ લગ્ન'],
+      ['scrollHint', 'નીચે જવાનું લખાણ', 'આમંત્રણ વાંચો'],
+      ['countSmall', 'કાઉન્ટડાઉન: નાનું શીર્ષક', 'શુભ ઘડીની પ્રતીક્ષા'],
+      ['countHeading', 'કાઉન્ટડાઉન: શીર્ષક', 'લગ્નને હવે બાકી'],
+      ['countDone', 'પ્રસંગ પછીનું લખાણ', 'શુભ લગ્ન સંપન્ન થયાં. આપના આશીર્વાદ બદલ આભાર 🙏'],
+      ['calendarButton', 'કેલેન્ડર બટન', 'તારીખ કેલેન્ડરમાં ઉમેરો'],
+      ['storySmall', 'આમંત્રણ: નાનું શીર્ષક', 'સ્નેહભર્યું'],
+      ['storyHeading', 'આમંત્રણ: શીર્ષક', 'આમંત્રણ'],
+      ['storyQuote', 'આમંત્રણ: સુવિચાર', 'બે હૈયાં, એક સફર'],
+      ['hostLabel', 'નિમંત્રકનું લખાણ', 'નિમંત્રક'],
+      ['couplesSmall', 'યુગલ: નાનું શીર્ષક', 'બે પરિવારનું મિલન'],
+      ['couplesHeading', 'યુગલ: શીર્ષક', 'વર અને કન્યા'],
+      ['couplesSub', 'યુગલ: લીટી', 'વડીલોના આશીર્વાદ સાથે નવી સફરની શરૂઆત'],
+      ['eventsSmall', 'કાર્યક્રમ: નાનું શીર્ષક', 'દિવસનો કાર્યક્રમ'],
+      ['eventsHeading', 'કાર્યક્રમ: શીર્ષક', 'શુભ કાર્યક્રમ'],
+      ['eventsSub', 'કાર્યક્રમ: લીટી', 'દરેક પ્રસંગે આપની હાજરી અમારો ઉત્સાહ વધારશે.'],
+      ['mainTag', 'મુખ્ય પ્રસંગ પરનું લખાણ', 'મુખ્ય પ્રસંગ'],
+      ['familySmall', 'પરિવાર: નાનું શીર્ષક', 'સ્નેહીજનો'],
+      ['familyHeading', 'પરિવાર: શીર્ષક', 'પરિવાર અને સ્નેહીજનો'],
+      ['gallerySmall', 'ગેલેરી: નાનું શીર્ષક', 'યાદગાર પળો'],
+      ['galleryHeading', 'ગેલેરી: શીર્ષક', 'ફોટો ગેલેરી'],
+      ['rsvpSmall', 'હાજરી: નાનું શીર્ષક', 'જવાબ આપશો'],
+      ['rsvpHeading', 'હાજરી: શીર્ષક', 'આપ પધારશો ને?'],
+      ['rsvpText', 'હાજરી: લખાણ', 'આપ પ્રસંગમાં પધારી શકશો કે નહીં તે અમને જણાવશો.'],
+      ['rsvpYes', 'હાજરી: “હા” નું લખાણ', 'આનંદથી આવીશું'],
+      ['rsvpNo', 'હાજરી: “ના” નું લખાણ', 'માફ કરશો, નહીં આવી શકીએ'],
+      ['contactHeading', 'સંપર્ક: શીર્ષક', 'સંપર્ક'],
+      ['venueSmall', 'સ્થળ: નાનું શીર્ષક', 'શુભ સ્થળ'],
+      ['venueHeading', 'સ્થળ: શીર્ષક', 'કેવી રીતે પહોંચશો'],
+      ['footerLine', 'છેલ્લી લીટી', 'આપનું શુભ આગમન એ જ અમારા માટે સૌથી મોટા આશીર્વાદ છે']
+    ],
     haldi: [
       ['ganesh', 'ઉપરની લીટી', '॥ શ્રી ગણેશાય નમઃ ॥'],
       ['shloka', 'શ્લોક', 'વક્રતુણ્ડ મહાકાય સૂર્યકોટિ સમપ્રભ । નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥'],
@@ -212,6 +267,7 @@
   D.PHOTOS = {
     suraj: [['heroImage', 'પહેલા પાનાનું ચિત્ર (ગણેશજી)'], ['introImage', 'વર-કન્યાનું ચિત્ર']],
     haldi: [['storyImage', 'વર-કન્યા વિભાગનો મોટો ફોટો (ઇચ્છા હોય તો)']],
+    ivory: [['heroImage', 'પત્રિકા પરનો ફોટો (ઊભો)'], ['storyImage', 'આમંત્રણ વિભાગનો ફોટો (ઇચ્છા હોય તો)']],
     blush: [['heroImage', 'મુખ્ય કાર્ડનો ફોટો (આડો)'], ['storyImage', '“નવી સફર” નો ફોટો (ઊભો)']],
     atelier: [['heroImage', 'મુખ્ય ફોટો (પહેલું પાનું)'], ['portraitImage', 'યુગલનો ફોટો'], ['coverPoster', 'દરવાજાનો ફોટો (વિડીયો પહેલાં દેખાય)']]
   };
@@ -250,11 +306,15 @@
   function toGu(s) { return String(s).replace(/[0-9]/g, function (d) { return GU.charAt(+d); }); }
   function plain(s) { return String(s || '').replace(/\*\*/g, '').trim(); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  function stripTitle(n) { return plain(n).replace(/^(ચિ\.|ચિ|ચી\.|કુ\.|કુમારી|શ્રી|સૌ\.|અ\.સૌ\.)\s*/, '').trim(); }
+  function stripTitle(n) { return plain(n).replace(/^(ચિ\.|ચિ|ચી\.|કુ\.|કુમારી|શ્રી|સૌ\.|અ\.સૌ\.|चि\.|चिं\.|कु\.|कुमारी|श्री|सौ\.|अ\.सौ\.|Chi\.|Kum\.|Mr\.|Ms\.|Miss)\s*/i, '').trim(); }
   D.toGu = toGu;
   D.plain = plain;
 
-  var TIME_RE = /સવારે|બપોરે|સાંજે|રાત્રે|કલાકે|વાગ્યે|વાગે|\d+\s*[:.-]\s*\d+|[૦-૯]+\s*[:.-]\s*[૦-૯]+/;
+  /* time words in Gujarati, Hindi/Marathi and English; afternoon/evening/night ones add 12 hours */
+  var AM_WORDS = 'સવારે|કલાકે|વાગ્યે|વાગે|सुबह|प्रातः|सकाळी|बजे|वाजता|morning|\\ba\\.?m\\b\\.?';
+  var PM_WORDS = 'બપોરે|સાંજે|રાત્રે|दोपहर|शाम|सायं|संध्या|रात|दुपारी|संध्याकाळी|रात्री|afternoon|evening|night|\\bp\\.?m\\b\\.?';
+  var WORD_RE = new RegExp('(' + AM_WORDS + '|' + PM_WORDS + ')', 'i'), PM_RE = new RegExp('(' + PM_WORDS + ')', 'i');
+  var TIME_RE = new RegExp('(' + AM_WORDS + '|' + PM_WORDS + ')|\\d+\\s*[:.-]\\s*\\d+|[૦-૯]+\\s*[:.-]\\s*[૦-૯]+', 'i');
   var DATE_RE = /([0-9૦-૯]{1,2})\s*[\/.-]\s*([0-9૦-૯]{1,2})\s*[\/.-]\s*([0-9૦-૯]{2,4})/;
 
   /* "સંવત … • ૧૦/૨/૨૦૨૭ • સવારે ૯-૦૦\nસ્થળ" → parts */
@@ -265,9 +325,9 @@
     var out = { samvat: '', date: '', time: '', venue: lines.join(', '), iso: '' };
     var rest = [];
     parts.forEach(function (x) {
-      if (/^સંવત/.test(x)) out.samvat = x;
+      if (/^(સંવત|संवत|samvat|vikram)/i.test(x)) out.samvat = x;
       else if (!out.date && DATE_RE.test(x)) out.date = x;
-      else if (!out.time && /સવારે|બપોરે|સાંજે|રાત્રે|કલાકે|વાગ્યે|વાગે/.test(x)) out.time = x;
+      else if (!out.time && WORD_RE.test(x)) out.time = x;
       else rest.push(x);
     });
     if (rest.length) {
@@ -279,19 +339,20 @@
     return out;
   }
   function isoOf(date, time) {
-    var m = DATE_RE.exec(toLatin(date || ''));
+    var m = DATE_RE.exec(I.latin(date || ''));
     if (!m) return '';
     var y = +m[3]; if (y < 100) y += 2000;
-    var hh = 10, mm = 0, t = toLatin(time || ''), tm = /(\d{1,2})\s*[:.-]\s*(\d{2})/.exec(t) || /(\d{1,2})\s*(કલાકે|વાગ્યે|વાગે)/.exec(t);
+    var hh = 10, mm = 0, t = I.latin(time || ''), tm = /(\d{1,2})\s*[:.-]\s*(\d{2})/.exec(t) || /(\d{1,2})\s*(કલાકે|વાગ્યે|વાગે|बजे|वाजता|am|pm|a\.m|p\.m|o'clock)/i.exec(t);
     if (tm) { hh = +tm[1]; mm = tm[2] && /^\d+$/.test(tm[2]) ? +tm[2] : 0; }
-    if (/બપોરે|સાંજે|રાત્રે/.test(t) && hh < 12) hh += 12;
-    if (/બપોરે/.test(t) && hh >= 12 + 6) hh -= 12;
+    if (PM_RE.test(t) && hh < 12) hh += 12;
+    if (/બપોરે|दोपहर|दुपारी|afternoon/i.test(t) && hh >= 12 + 6) hh -= 12;
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     return y + '-' + pad(+m[2]) + '-' + pad(+m[1]) + 'T' + pad(hh) + ':' + pad(mm) + ':00+05:30';
   }
   D.parseDetails = parseDetails;
 
-  function guDate(iso) {
+  function guDate(iso, lang) {
+    if (lang && lang !== 'gu') return I.date(iso, lang);
     var d = new Date(iso);
     if (isNaN(d)) return '';
     var M = ['જાન્યુઆરી', 'ફેબ્રુઆરી', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન', 'જુલાઈ', 'ઑગસ્ટ', 'સપ્ટેમ્બર', 'ઑક્ટોબર', 'નવેમ્બર', 'ડિસેમ્બર'];
@@ -314,6 +375,7 @@
 
   /* ---------- the shared details, read from the project ---------- */
   D.facts = function (p) {
+    var lang = D.lang(p);
     var images = p.images || {};
     var secs = (p.sections || []).filter(function (s) { return s && s.visible !== false; });
     function first(t) { return secs.filter(function (s) { return s.type === t; })[0] || null; }
@@ -322,9 +384,10 @@
 
     var hero = first('hero'), loc = first('location'), foot = first('footer'), gal = first('gallery');
     var f = {
-      title: plain((p.gate && p.gate.title) || (hero && hero.title) || 'શુભ લગ્ન'),
+      lang: lang,
+      title: plain((p.gate && p.gate.title) || (hero && hero.title) || I.t('શુભ લગ્ન', lang)),
       family: plain(p.gate && p.gate.subtitle),
-      topLine: plain((hero && hero.topLine) || (p.gate && p.gate.topLine) || '॥ શ્રી ગણેશાય નમઃ ॥'),
+      topLine: plain((hero && hero.topLine) || (p.gate && p.gate.topLine) || I.t('॥ શ્રી ગણેશાય નમઃ ॥', lang)),
       dateLine: plain(hero && hero.dateLine),
       countdown: (p.countdown && p.countdown.target) || '',
       heroImage: own(hero && hero.image),
@@ -337,7 +400,7 @@
       f.couples.push({ name1: plain(c.name1), name2: plain(c.name2), short1: stripTitle(c.name1), short2: stripTitle(c.name2), joiner: c.joiner || '💍', description: plain(c.description), date: plain(c.date), image: own(c.image), anyImage: src(c.image) });
     });
     f.main = f.couples[0] || { name1: '', name2: '', short1: '', short2: '', description: '', date: '' };
-    f.coupleShort = f.couples.length > 1 ? f.couples.map(function (c) { return c.short1 + '–' + c.short2; }).join(' • ') : (f.main.short1 + ' અને ' + f.main.short2);
+    f.coupleShort = f.couples.length > 1 ? f.couples.map(function (c) { return c.short1 + '–' + c.short2; }).join(' • ') : I.t('{0} અને {1}', lang, f.main.short1, f.main.short2);
 
     secs.forEach(function (s) {
       if (s.type === 'events') {
@@ -354,10 +417,10 @@
           if (b.kind === 'poem') { if (!f.poem) f.poem = { heading: plain(b.heading) || 'ટહુકો', text: text }; return; }
           if (items.length) {
             var g = { heading: plain(b.heading) || plain(s.heading) || plain(s.small), small: b.heading ? '' : plain(s.small), items: items, note: text };
-            if (/આશીર્વાદ|આશિષ/.test(plain(s.small) + plain(s.heading)) && !b.heading && !f.elders.length) f.elders = items;
+            if (/આશીર્વાદ|આશિષ|आशीर्वाद|आशीष|blessing/i.test(plain(s.small) + plain(s.heading)) && !b.heading && !f.elders.length) f.elders = items;
             f.groups.push(g);
           } else if (text) {
-            if (/નિમંત્રક/.test(text)) f.host = text.replace(/^નિમંત્રક\s*:\s*/, '');
+            if (/^(નિમંત્રક|निमंत्रक|Invited by|Inviting|Host)\s*:/i.test(text)) f.host = text.replace(/^(નિમંત્રક|निमंत्रक|Invited by|Inviting|Host)\s*:\s*/i, '');
             else if (!f.invite) f.invite = text;
             else f.groups.push({ heading: plain(b.heading) || plain(s.heading), small: '', items: [], note: text });
           }
@@ -379,12 +442,12 @@
     if (loc) f.venue = { name: plain(loc.place), address: plain(loc.address), mapUrl: mapLink(loc.mapUrl || [loc.place, loc.address].join(', ')) };
     else {
       var withPlace = f.events.filter(function (e) { return e.venue; });
-      var main = withPlace.filter(function (e) { return /લગ્ન|હસ્તમેળ|ભોજન/.test(e.title); })[0] || withPlace[withPlace.length - 1];
+      var main = withPlace.filter(function (e) { return /લગ્ન|હસ્તમેળ|ભોજન|विवाह|शादी|लग्न|फेरे|wedding|marriage|reception/i.test(e.title); })[0] || withPlace[withPlace.length - 1];
       if (main) f.venue = { name: main.venue.split(',')[0], address: main.venue, mapUrl: main.mapUrl || mapLink(main.venue) };
     }
     if (!f.countdown) { var ev = f.events.filter(function (e) { return e.iso; })[0]; if (ev) f.countdown = ev.iso.slice(0, 16); }
     f.countdownISO = f.countdown ? (f.countdown.length <= 16 ? f.countdown + ':00+05:30' : f.countdown) : '';
-    f.weddingDate = f.dateLine || (f.countdownISO ? guDate(f.countdownISO) : f.main.date);
+    f.weddingDate = f.dateLine || (f.countdownISO ? guDate(f.countdownISO, lang) : f.main.date);
     f.city = f.venue ? (f.venue.address.split(',').map(function (x) { return x.trim(); }).filter(Boolean).pop() || '') : '';
     f.phone = (f.contacts[0] && f.contacts[0].phone) || '';
     return f;
@@ -489,7 +552,7 @@
       if (!e.venue) return;
       if (venues.some(function (v) { return v.address === e.venue || v.name === e.venue; })) return;
       if (venues.length >= 3) return;
-      venues.push({ id: 'v' + venues.length, type: e.title + 'નું સ્થળ', name: e.venue.split(',')[0], address: e.venue, mapsUrl: e.mapUrl || mapLink(e.venue) });
+      venues.push({ id: 'v' + venues.length, type: I.t('{0}નું સ્થળ', D.lang(p), e.title), name: e.venue.split(',')[0], address: e.venue, mapsUrl: e.mapUrl || mapLink(e.venue) });
     });
     var start = f.countdownISO ? new Date(f.countdownISO) : null;
     function cal(d) { return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'; }
@@ -505,7 +568,7 @@
       openingCover: { video: video(p, oo, 'atelier', 'coverVideo'), poster: photo(p, oo, 'coverPoster') || 'assets/images/envelope-poster.jpg', tapHint: t.tapHint },
       audio: { src: 'assets/audio/mangal-dhun.mp3', title: 'મંગલ ધૂન', loop: true },
       couple: {
-        title: (m.short1 || m.name1) + ' સંગ ' + (m.short2 || m.name2), subtitle: f.family || 'એક સુંદર શરૂઆત',
+        title: I.t('{0} સંગ {1}', D.lang(p), m.short1 || m.name1, m.short2 || m.name2), subtitle: f.family || 'એક સુંદર શરૂઆત',
         heroImage: photo(p, oo, 'heroImage') || f.heroImage || A + 'hero-couple.jpg',
         portraitImage: photo(p, oo, 'portraitImage') || m.image || A + 'couple-portrait.jpg',
         groom: { title: 'ચિ.', name: m.short1 || m.name1, fullName: m.name1, role: 'Groom', parents: { father: '', mother: '' } },
@@ -567,6 +630,43 @@
     };
   };
 
+  D.config.ivory = function (p, ctx) {
+    ctx = ctx || {};
+    var f = D.facts(p), oo = D.opts(p, 'ivory'), m = f.main, t = textOf(oo, 'ivory');
+    var anyCouple = f.couples.filter(function (c) { return c.image || c.anyImage; })[0];
+    return {
+      meta: { title: plain(p.meta && p.meta.title) || f.title },
+      photos: {
+        hero: photo(p, oo, 'heroImage') || f.heroImage || (anyCouple && (anyCouple.image || anyCouple.anyImage)) || '',
+        story: photo(p, oo, 'storyImage') || ''
+      },
+      kk: {
+        parts: partsOf(oo), text: t, facts: f, gallery: f.gallery, preview: !!ctx.preview, rsvpUrl: ctx.rsvpUrl || '', builderUrl: ctx.builderUrl || '',
+        brand: ctx.brand !== false, guest: ctx.guest || ''
+      }
+    };
+  };
+
+  /* Every design: texts in the invitation's language, and the words the design shows by itself. */
+  D.words = function (id, lang) {
+    var out = {};
+    if (!lang || lang === 'gu') return out;
+    (WORDS[id] || []).forEach(function (h) { var v = I.byHash(h, lang); if (v != null) out[h] = v; });
+    return out;
+  };
+  Object.keys(D.config).forEach(function (id) {
+    var make = D.config[id];
+    D.config[id] = function (p, ctx) {
+      var cfg = make(p, ctx), lang = D.lang(p);
+      if (lang !== 'gu') I.deep(cfg, lang);
+      cfg.kk = cfg.kk || {};
+      cfg.kk.lang = lang;
+      cfg.kk.tr = D.words(id, lang);
+      if (I.rtl(lang)) cfg.kk.rtl = true;
+      return cfg;
+    };
+  });
+
   /* Put the config, a <base> and extra head tags into a design's index.html. */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   D.esc = esc;
@@ -575,6 +675,8 @@
     var tag = (base ? '<base href="' + esc(base) + '">' : '') + (headExtra || '') + '<script>window.KK_CFG=' + json + ';<\/script>';
     var title = cfg.meta && cfg.meta.title ? cfg.meta.title : (cfg.event ? cfg.event.title : '');
     if (title) html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + esc(title) + '</title>');
+    var lang = cfg.kk && cfg.kk.lang;
+    if (lang) html = html.replace(/<html\b[^>]*>/i, '<html lang="' + esc(lang) + '"' + (cfg.kk.rtl ? ' dir="rtl"' : '') + ' class="lang-' + esc(lang) + '">');
     return html.replace(/<head>/i, '<head>' + tag);
   };
 

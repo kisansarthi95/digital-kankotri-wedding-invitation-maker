@@ -4,6 +4,9 @@
   'use strict';
 
   /* h('div.cls', {attrs}, children...) */
+  /* KK.f('… {0} …', a) — a text with values, in the website's language */
+  KK.f = function () { return KK.i18n ? KK.i18n.f.apply(null, arguments) : String(arguments[0]); };
+  KK.locale = function () { return ((KK.i18n && KK.i18n.ui) || 'gu') + '-IN'; };
   var h = KK.h = function (sel, attrs) {
     var m = sel.split('.'), tag = m[0].split('#'), el = document.createElement(tag[0] || 'div');
     if (tag[1]) el.id = tag[1];
@@ -143,7 +146,7 @@
               var c = JSON.parse(JSON.stringify(item)); KK.reid(c); a.splice(i + 1, 0, c); openSet[c.id] = true; ch(f); draw();
             } }, ICON.dup),
             h('button.ib.danger', { type: 'button', title: 'કાઢી નાખો · Delete', onclick: function () {
-              KK.confirm('“' + String(title).slice(0, 40) + '” કાઢી નાખવું છે? · Delete this item?').then(function (ok) { if (ok) { a.splice(i, 1); ch(f); draw(); } });
+              KK.confirm(KK.f('“{0}” કાઢી નાખવું છે? · Delete this item?', String(title).slice(0, 40))).then(function (ok) { if (ok) { a.splice(i, 1); ch(f); draw(); } });
             } }, ICON.del)));
         card.appendChild(head);
         if (isOpen) { KK.form(body, item, f.fields, function (x) { ch(x); var t = card.querySelector('.lit'); if (t && f.title) t.lastChild.textContent = ' ' + String(f.title(item, i) || '#' + (i + 1)).slice(0, 60); }); card.appendChild(body); }
@@ -232,17 +235,17 @@
         list.forEach(function (r) {
           ul.appendChild(h('div.rrow', null,
             h('div', null, h('b', r.name), r.phone ? h('a', { href: 'tel:' + r.phone }, ' 📞 ' + r.phone) : null),
-            h('div.rmeta', (r.attending ? '✅ આવશે • ' + (r.guests || 1) + ' વ્યક્તિ' : '🙏 નહીં આવી શકે') + ' • ' + new Date(r.created_at).toLocaleDateString('gu-IN')),
+            h('div.rmeta', (r.attending ? KK.f('✅ આવશે • {0} વ્યક્તિ', r.guests || 1) : KK.f('🙏 નહીં આવી શકે')) + ' • ' + new Date(r.created_at).toLocaleDateString(KK.locale())),
             r.message ? h('div.rmsg', r.message) : null));
         });
         body.appendChild(ul);
         if (list.length) body.appendChild(h('button.btn2.sm', { type: 'button', onclick: function () {
           var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
-          var csv = '\ufeffનામ,મોબાઇલ,આવશે,વ્યક્તિ,સંદેશ,તારીખ\n' + list.map(function (r) { return [r.name, r.phone, r.attending ? 'હા' : 'ના', r.guests, r.message, new Date(r.created_at).toLocaleString('gu-IN')].map(q).join(','); }).join('\n');
+          var csv = '\ufeff' + ['નામ', 'મોબાઇલ', 'આવશે', 'વ્યક્તિ', 'સંદેશ', 'તારીખ'].map(function (x) { return KK.f(x); }).join(',') + '\n' + list.map(function (r) { return [r.name, r.phone, KK.f(r.attending ? 'હા' : 'ના'), r.guests, r.message, new Date(r.created_at).toLocaleString(KK.locale())].map(q).join(','); }).join('\n');
           var a = h('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'rsvp.csv' });
           document.body.appendChild(a); a.click(); a.remove();
         } }, '⬇️ Excel માટે યાદી (CSV)'));
-      }).catch(function (e) { body.innerHTML = ''; body.appendChild(h('p.mmsg', '⚠ જવાબો મળ્યા નહીં: ' + e.message)); });
+      }).catch(function (e) { body.innerHTML = ''; body.appendChild(h('p.mmsg', KK.f('⚠ જવાબો મળ્યા નહીં: {0}', e.message))); });
       return h('div', null, h('h3', title || '🙋 અમે આવીશું — જવાબો'), body,
         h('div.mbtns', null, h('button.btn2', { type: 'button', onclick: function () { close(); } }, 'બંધ કરો · Close')));
     }, { wide: true });

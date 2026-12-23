@@ -98,7 +98,7 @@
           cv.style.width = Math.round(r.w * scale) + 'px'; cv.style.height = Math.round(r.h * scale) + 'px';
           cv.getContext('2d').drawImage(rotated(), r.x, r.y, r.w, r.h, 0, 0, cv.width, cv.height);
           var s = Math.min(1, st.max / Math.max(r.w, r.h));
-          info.textContent = 'મૂળ ' + im.naturalWidth + '×' + im.naturalHeight + ' → સેવ ' + Math.round(r.w * s) + '×' + Math.round(r.h * s) + ' px';
+          info.textContent = KK.f('મૂળ {0}×{1} → સેવ {2}×{3} px', im.naturalWidth, im.naturalHeight, Math.round(r.w * s), Math.round(r.h * s));
           estimate();
         }
         var et = 0, sizeEl = h('span.csize');

@@ -87,12 +87,12 @@
       } }, '❌ નામંજૂર') : null,
       v.status !== 'pending' ? h('button.btn2.sm', { type: 'button', onclick: function () { act(v, 'pending'); } }, '⏳ બાકીમાં મૂકો') : null,
       h('button.btn2.sm', { type: 'button', onclick: function () {
-        KK.rsvpModal('🙋 ' + (v.title || v.slug) + ' — જવાબો', function () { return call('/api/admin/invites/' + v.slug + '/rsvps').then(function (r) { return r.json(); }).then(function (d) { return d.rsvps; }); });
-      } }, '🙋 જવાબો' + (v.rsvps ? ' (' + v.rsvps + ')' : '')),
+        KK.rsvpModal(KK.f('🙋 {0} — જવાબો', v.title || v.slug), function () { return call('/api/admin/invites/' + v.slug + '/rsvps').then(function (r) { return r.json(); }).then(function (d) { return d.rsvps; }); });
+      } }, v.rsvps ? KK.f('🙋 જવાબો ({0})', v.rsvps) : '🙋 જવાબો'),
       h('a.btn2.sm', { href: wa(v.phone, 'નમસ્તે ' + v.name + ' 🙏\n'), target: '_blank', rel: 'noopener' }, '💬 ગ્રાહક'),
       h('a.btn2.sm', { href: 'tel:' + v.phone }, '📞'),
       h('button.btn2.sm.danger', { type: 'button', onclick: function () {
-        KK.confirm('“' + (v.title || v.slug) + '” કાયમ માટે કાઢી નાખવી છે? ફોટા અને લિંક બંને જશે.', 'કાઢી નાખો').then(function (ok) {
+        KK.confirm(KK.f('“{0}” કાયમ માટે કાઢી નાખવી છે? ફોટા અને લિંક બંને જશે.', v.title || v.slug), 'કાઢી નાખો').then(function (ok) {
           if (ok) call('/api/admin/invites/' + v.slug + '/delete', { method: 'POST' }).then(list).catch(function (e) { KK.toast(e.message, true); });
         });
       } }, '🗑'));

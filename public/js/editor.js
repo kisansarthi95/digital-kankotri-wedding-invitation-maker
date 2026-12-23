@@ -272,7 +272,7 @@
   function dupSec(i) { var c = KK.reid(JSON.parse(JSON.stringify(secs()[i]))); secs().splice(i + 1, 0, c); app.openSec = c.id; changed(); renderTab(); KK.toast('⧉ વિભાગ ડુપ્લિકેટ થયો · Duplicated'); }
   function delSec(i) {
     var t = secTitle(secs()[i]);
-    KK.confirm('“' + t.label + '” વિભાગ કાઢી નાખવો છે? (Undo થી પાછો લાવી શકાશે) · Delete this section?', 'કાઢી નાખો · Delete').then(function (ok) {
+    KK.confirm(KK.f('“{0}” વિભાગ કાઢી નાખવો છે? (Undo થી પાછો લાવી શકાશે) · Delete this section?', KK.f(t.label)), 'કાઢી નાખો · Delete').then(function (ok) {
       if (!ok) return; secs().splice(i, 1); changed(); renderTab();
     });
   }
@@ -387,7 +387,7 @@
 
   function tabSections(el) {
     if (designOf() !== 'classic') {
-      el.appendChild(h('div.tabhead', null, h('h2', '🧩 ભાગો · Parts'), h('p.help', '“' + KK.designs.get(designOf()).name + '” ડિઝાઇનમાં કયો ભાગ દેખાય અને કયા ક્રમમાં, તે અહીં નક્કી કરો. તમારો પોતાનો વિભાગ પણ ઉમેરી શકો.')));
+      el.appendChild(h('div.tabhead', null, h('h2', '🧩 ભાગો · Parts'), h('p.help', KK.f('“{0}” ડિઝાઇનમાં કયો ભાગ દેખાય અને કયા ક્રમમાં, તે અહીં નક્કી કરો. તમારો પોતાનો વિભાગ પણ ઉમેરી શકો.', KK.f(KK.designs.get(designOf()).name)))));
       KK.partsEditor(el);
       el.appendChild(h('details.grp', null, h('summary', 'ℹ️ વિગતો (નામ, પ્રસંગ, યાદી) ક્યાં બદલવી?'), h('div.gbody', null, h('p.help', 'લખાણ “✏️ સામગ્રી” અને “💍 યુગલ” ટેબમાં બદલો. તે બધી ડિઝાઇનમાં એકસાથે બદલાશે.'))));
       return;
@@ -421,17 +421,17 @@
     el.appendChild(h('div.tabhead', null, h('h2', '🖼️ ફોટા · Photo manager'), h('p.help', 'બધા ફોટા અહીં છે. “બદલો” થી ફોટો બદલશો તો જ્યાં-જ્યાં વપરાયો હોય ત્યાં બદલાઈ જશે. ફોટા આપોઆપ નાના (optimize) થાય છે.')));
     el.appendChild(h('div.row', null,
       h('button.btn2.primary', { type: 'button', onclick: function () { KK.uploadImage().then(function (id) { if (id) { changed(); renderTab(); KK.toast('✓ ફોટો ઉમેરાયો · Added'); } }); } }, '📤 ફોટો અપલોડ (કાપો / ફેરવો) · Upload'),
-      h('button.btn2', { type: 'button', onclick: function () { KK.uploadMany().then(function (ids) { if (ids.length) { changed(); renderTab(); KK.toast('✓ ' + ids.length + ' ફોટા ઉમેરાયા'); } }); } }, '📤 ઘણા ફોટા · Many')));
+      h('button.btn2', { type: 'button', onclick: function () { KK.uploadMany().then(function (ids) { if (ids.length) { changed(); renderTab(); KK.toast(KK.f('✓ {0} ફોટા ઉમેરાયા', ids.length)); } }); } }, '📤 ઘણા ફોટા · Many')));
     var ids = Object.keys(p.images);
     var total = ids.reduce(function (a, id) { return a + KK.kb(p.images[id].src); }, 0);
-    el.appendChild(h('p.help', ids.length + ' ફોટા · કુલ ≈ ' + total + ' KB'));
+    el.appendChild(h('p.help', KK.f('{0} ફોટા · કુલ ≈ {1} KB', ids.length, total)));
     var grid = h('div.pgrid');
     ids.forEach(function (id) {
       var im = p.images[id], used = KK.imageUsage(p, id);
       var dims = h('small');
       var img = h('img', { src: im.src, alt: '', onload: function () { dims.textContent = img.naturalWidth + '×' + img.naturalHeight + ' • ' + KK.kb(im.src) + ' KB'; } });
       grid.appendChild(h('div.pcard', null, h('div.pimg', null, img),
-        h('div.pinfo', null, h('b', im.name || id), dims, h('small' + (used ? '' : '.warn'), used ? '✓ ' + used + ' જગ્યાએ વપરાયો' : 'વપરાયો નથી · unused')),
+        h('div.pinfo', null, h('b', im.name || id), dims, h('small' + (used ? '' : '.warn'), used ? KK.f('✓ {0} જગ્યાએ વપરાયો', used) : 'વપરાયો નથી · unused')),
         h('div.pbtns', null,
           h('button.ib', { type: 'button', title: 'બદલો · Replace', onclick: function () { KK.uploadImage({ replaceId: id }).then(function (r) { if (r) { changed(); renderTab(); KK.toast('✓ ફોટો બદલાયો · Replaced'); } }); } }, '🔄'),
           h('button.ib', { type: 'button', title: 'કાપો / ફેરવો · Crop', onclick: function () {
@@ -440,7 +440,7 @@
           h('button.ib', { type: 'button', title: 'નામ · Rename', onclick: function () { KK.prompt('ફોટોનું નામ · Photo name', im.name).then(function (v) { if (v != null) { im.name = v; changed(); renderTab(); } }); } }, '✏️'),
           h('button.ib', { type: 'button', title: 'ડાઉનલોડ · Download', onclick: function () { var a = h('a', { href: im.src, download: (im.name || id) + '.' + (/webp/.test(im.src.slice(0, 20)) ? 'webp' : /png/.test(im.src.slice(0, 20)) ? 'png' : 'jpg') }); document.body.appendChild(a); a.click(); a.remove(); } }, '⬇️'),
           h('button.ib.danger', { type: 'button', title: 'કાઢી નાખો · Delete', onclick: function () {
-            KK.confirm('આ ફોટો કાઢી નાખવો છે?' + (used ? ' તે ' + used + ' જગ્યાએથી દૂર થશે.' : '') + ' · Delete this photo?', 'કાઢી નાખો · Delete').then(function (ok) {
+            KK.confirm(used ? KK.f('આ ફોટો કાઢી નાખવો છે? તે {0} જગ્યાએથી દૂર થશે. · Delete this photo?', used) : KK.f('આ ફોટો કાઢી નાખવો છે? · Delete this photo?'), 'કાઢી નાખો · Delete').then(function (ok) {
               if (ok) { KK.removeImage(p, id); changed(); renderTab(); }
             });
           } }, '🗑'))));
@@ -478,10 +478,10 @@
     el.appendChild(h('div.themes', null, mine.map(function (t, i) {
       return h('div.theme.mine', null, h('button', { type: 'button', onclick: function () { applyTheme(t); } }, swatch(t), h('span', t.name)),
         h('button.ib.danger', { type: 'button', title: 'કાઢો · Delete', onclick: function () {
-          KK.confirm('“' + t.name + '” થીમ કાઢી નાખવી છે?', 'કાઢી નાખો · Delete').then(function (ok) { if (ok) { mine.splice(i, 1); KK.store.saveThemes(mine); renderTab(); } });
+          KK.confirm(KK.f('“{0}” થીમ કાઢી નાખવી છે?', KK.f(t.name)), 'કાઢી નાખો · Delete').then(function (ok) { if (ok) { mine.splice(i, 1); KK.store.saveThemes(mine); renderTab(); } });
         } }, '🗑'));
     }), h('button.theme.addt', { type: 'button', onclick: function () {
-      KK.prompt('થીમનું નામ · Theme name', 'મારી થીમ ' + (mine.length + 1)).then(function (n) {
+      KK.prompt('થીમનું નામ · Theme name', KK.f('મારી થીમ {0}', mine.length + 1)).then(function (n) {
         if (!n) return;
         var t = JSON.parse(JSON.stringify(app.project.theme)); t.name = n;
         mine.push(t);
@@ -495,7 +495,7 @@
   function tabAnimation(el) {
     el.appendChild(h('div.tabhead', null, h('h2', '✨ એનિમેશન · Animation'), h('p.help', 'પ્રિવ્યૂમાં “▶ શરૂઆતથી” દબાવીને દરવાજો અને આપોઆપ સ્ક્રોલ જુઓ.')));
     if (designOf() !== 'classic') {
-      el.appendChild(h('p.note', '“' + KK.designs.get(designOf()).name + '” ડિઝાઇનનાં એનિમેશન અને સંગીત તૈયાર છે. શરૂઆતનો દરવાજો / કવર “🎨 ડિઝાઇન” માં ભાગ તરીકે ચાલુ-બંધ થાય છે. નીચેનાં સેટિંગ “મંગળ પરિણય” ડિઝાઇન માટે છે.'));
+      el.appendChild(h('p.note', KK.f('“{0}” ડિઝાઇનનાં એનિમેશન અને સંગીત તૈયાર છે. શરૂઆતનો દરવાજો / કવર “🎨 ડિઝાઇન” માં ભાગ તરીકે ચાલુ-બંધ થાય છે. નીચેનાં સેટિંગ “મંગળ પરિણય” ડિઝાઇન માટે છે.', KK.f(KK.designs.get(designOf()).name))));
     }
     KK.form(el, app.project, KK.ANIMATION_FIELDS(), onCh);
   }
@@ -574,6 +574,7 @@
       h('button.btn2.lg', { type: 'button', onclick: doExportJSON }, '⬇️ JSON બેકઅપ · Export JSON'),
       h('button.btn2.lg', { type: 'button', onclick: doImportJSON }, '⬆️ JSON ખોલો · Import JSON')));
 
+    el.appendChild(KK.langRow());
     el.appendChild(h('h4', '📁 મારા પ્રોજેક્ટ · My projects'));
     var list = h('div.plist');
     KK.store.list().forEach(function (x) {
@@ -584,15 +585,15 @@
           KK.store.load(x.id).then(function (q) { if (q) { loadProject(migrate(q)); KK.toast('✓ ' + q.name); } else KK.toast('પ્રોજેક્ટ મળ્યો નહીં', true); });
         } }, 'ખોલો · Open'),
         cur ? null : h('button.ib.danger', { type: 'button', title: 'કાઢો · Delete', onclick: function () {
-          KK.confirm('“' + x.name + '” પ્રોજેક્ટ કાયમ માટે કાઢી નાખવો છે? · Delete project permanently?', 'કાઢી નાખો · Delete').then(function (ok) { if (ok) KK.store.remove(x.id).then(renderTab); });
+          KK.confirm(KK.f('“{0}” પ્રોજેક્ટ કાયમ માટે કાઢી નાખવો છે? · Delete project permanently?', x.name), 'કાઢી નાખો · Delete').then(function (ok) { if (ok) KK.store.remove(x.id).then(renderTab); });
         } }, '🗑')));
     });
     el.appendChild(list);
     el.appendChild(h('div.row', null,
       h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.blankProject()); save(); KK.toast('📄 નવી કંકોત્રી · New'); }); } }, '📄 નવી કંકોત્રી · New'),
-      h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.sampleProject()); save(); KK.toast('📄 નમૂનામાંથી નવી · New from sample'); }); } }, '📄 નમૂનામાંથી · From sample'),
+      h('button.btn2', { type: 'button', onclick: function () { save().then(function () { loadProject(KK.sampleProject(p.lang)); save(); KK.toast('📄 નમૂનામાંથી નવી · New from sample'); }); } }, '📄 નમૂનામાંથી · From sample'),
       h('button.btn2', { type: 'button', onclick: function () {
-        save().then(function () { var c = JSON.parse(JSON.stringify(p)); c.id = KK.uid('p'); delete c.publish; c.share.publicUrl = ''; c.name = p.name + ' (નકલ)'; loadProject(c); save(); KK.toast('⧉ નકલ બની · Duplicated'); });
+        save().then(function () { var c = JSON.parse(JSON.stringify(p)); c.id = KK.uid('p'); delete c.publish; c.share.publicUrl = ''; c.name = KK.f('{0} (નકલ)', p.name); loadProject(c); save(); KK.toast('⧉ નકલ બની · Duplicated'); });
       } }, '⧉ આ પ્રોજેક્ટની નકલ · Duplicate')));
 
     el.appendChild(h('h4', '♻️ રીસેટ · Reset'));
@@ -603,13 +604,71 @@
           h('div.mbtns.col', null,
             h('button.btn2', { type: 'button', onclick: function () { close(); } }, 'રદ કરો · Cancel'),
             h('button.btn2', { type: 'button', onclick: function () { close(); doExportJSON(); } }, '⬇️ પહેલાં બેકઅપ · Backup first'),
-            h('button.btn2.danger', { type: 'button', onclick: function () { close(); var q = KK.sampleProject(); q.id = p.id; q.publish = p.publish; loadProject(q); save(); KK.toast('♻️ નમૂનો પાછો આવ્યો · Reset to sample'); } }, 'નમૂનાની કંકોત્રી પર રીસેટ · Reset to sample'),
+            h('button.btn2.danger', { type: 'button', onclick: function () { close(); var q = KK.sampleProject(p.lang); q.id = p.id; q.publish = p.publish; loadProject(q); save(); KK.toast('♻️ નમૂનો પાછો આવ્યો · Reset to sample'); } }, 'નમૂનાની કંકોત્રી પર રીસેટ · Reset to sample'),
             null));
       });
     } }, '♻️ રીસેટ · Reset…')));
     var us = h('p.help');
     el.appendChild(us);
-    KK.store.usage().then(function (u) { if (u && u.quota) us.textContent = 'બ્રાઉઝર જગ્યા: ' + Math.round(u.usage / 1048576) + ' MB વપરાઈ / ' + Math.round(u.quota / 1048576) + ' MB'; });
+    KK.store.usage().then(function (u) { if (u && u.quota) us.textContent = KK.f('બ્રાઉઝર જગ્યા: {0} MB વપરાઈ / {1} MB', Math.round(u.usage / 1048576), Math.round(u.quota / 1048576)); });
+  }
+
+  /* ---------- language of the invitation ---------- */
+  var I = KK.i18n;
+  function langName(l) { var x = I.info(l); return x ? x[1] + (x[1] !== x[2] ? ' (' + x[2] + ')' : '') : l; }
+  /* the row "🌐 Invitation language" used in simple step 1 and in the project tab */
+  KK.langRow = function () {
+    var sel = h('select', { 'data-raw': '', onchange: function (e) { KK.setInviteLang(e.target.value); } }, I.LANGS.map(function (l) {
+      return h('option', { value: l[0], selected: l[0] === (app.project.lang || 'gu') }, langName(l[0]));
+    }));
+    return h('label.fld.langrow', null, h('span.lb', '🌐 કંકોત્રીની ભાષા · Invitation language'), sel,
+      h('small.help', 'મહેમાનને કંકોત્રીનાં બટન, તારીખ અને નમૂનાનું લખાણ આ ભાષામાં દેખાશે. તમે જાતે લખેલું લખાણ જેમ લખ્યું તેમ જ રહેશે, અંગ્રેજીમાં લખો તો અંગ્રેજી.'));
+  };
+  KK.setInviteLang = function (lang) {
+    var p = app.project;
+    if (!I.valid(lang) || p.lang === lang) return;
+    I.load(lang).then(function () {
+      return KK.modal(function (close) {
+        return h('div', null, h('h3', '🌐 ' + langName(lang)),
+          h('p.mmsg', 'નમૂનાનું લખાણ પણ આ ભાષામાં ભરી દઈએ? તમે બદલેલાં નામ, તારીખ અને લખાણની જગ્યાએ ફરી નમૂનો આવશે. ફોટા અને ડિઝાઇન એ જ રહેશે.'),
+          h('div.mbtns.col', null,
+            h('button.btn2.primary', { type: 'button', onclick: function () { close('sample'); } }, '📄 હા, નમૂનો આ ભાષામાં ભરો'),
+            h('button.btn2', { type: 'button', onclick: function () { close('keep'); } }, '✏️ ના, મારું લખાણ એમ જ રાખો'),
+            h('button.btn2', { type: 'button', onclick: function () { close(null); } }, 'રદ કરો · Cancel')));
+      });
+    }).then(function (v) {
+      if (!v) { renderTab(); return; }
+      if (v === 'sample') {
+        var q = KK.sampleProject(lang);
+        ['id', 'name', 'publish', 'design', 'share'].forEach(function (k) { if (p[k] !== undefined) q[k] = p[k]; });
+        Object.keys(p.images || {}).forEach(function (k) { if (!q.images[k]) q.images[k] = p.images[k]; });
+        q.lang = lang;
+        loadProject(migrate(q));
+      } else {
+        p.lang = lang;
+        changed({ now: true }); renderTab(); reloadPreview();
+      }
+      save();
+      KK.toast('🌐 ' + langName(lang));
+    });
+  };
+  /* first visit: ask which language to make the invitation in */
+  function askLang(done) {
+    I.picker({
+      title: 'કંકોત્રી કઈ ભાષામાં બનાવવી છે? • निमंत्रण किस भाषा में? • Invitation language?',
+      sub: 'નમૂનો આ ભાષામાં ભરાશે. તમે જાતે લખો તે લખાણ જેમ લખો તેમ જ રહેશે. • नमूना इसी भाषा में भरा जाएगा। आप जो लिखेंगे वह वैसा ही रहेगा। • The sample is filled in this language. What you type stays as you type it.',
+      closable: false,
+      onPick: function (lang) {
+        if (!I.chosen && lang !== I.ui) {
+          /* the website follows too, when no language was picked before */
+          try { sessionStorage.setItem('kk_newlang', lang); } catch (e) { }
+          I.setUI(lang);
+          return;
+        }
+        if (!I.chosen) I.keep(lang);
+        done(lang);
+      }
+    });
   }
 
   /* ---------- shell ---------- */
@@ -630,6 +689,7 @@
       h('a.brand', { href: './', title: 'બધી ડિઝાઇન · All designs' }, h('span.logo', '💌'), h('div', null, h('b', 'કંકોત્રી બિલ્ડર'), h('small#pname', app.project.name))),
       h('div.tact', null,
         h('span#status.status.saved', '✓ સેવ થયું'),
+        I.button('btn2 sm langbtn'),
         h('button#mode.btn2.sm', { type: 'button', onclick: function (e) { setMode(app.mode === 'simple' ? 'advanced' : 'simple'); } }, app.mode === 'simple' ? '⚙️ એડવાન્સ' : '✨ સરળ'),
         h('button#undo.ib', { type: 'button', title: 'Undo (Ctrl+Z)', onclick: undo }, '↶'),
         h('button#redo.ib', { type: 'button', title: 'Redo (Ctrl+Y)', onclick: redo }, '↷'),
@@ -667,9 +727,17 @@
 
   function init() {
     var cur = KK.store.current();
+    var pending = null;
+    try { pending = sessionStorage.getItem('kk_newlang'); sessionStorage.removeItem('kk_newlang'); } catch (e) { }
     (cur ? KK.store.load(cur) : Promise.resolve(null)).catch(function () { return null; }).then(function (p) {
-      var fresh = !p;
-      app.project = migrate(p || KK.sampleProject());
+      if (p) return p;
+      if (pending && I.valid(pending)) return I.load(pending).then(function () { return KK.sampleProject(pending); });
+      return new Promise(function (res) { askLang(function (lang) { I.load(lang).then(function () { res(KK.sampleProject(lang)); }); }); });
+    }).then(function (p) {
+      return I.load((p && p.lang) || 'gu').then(function () { return p; });
+    }).then(function (p) {
+      var fresh = !p.updatedAt;
+      app.project = migrate(p);
       var want = /[?&]design=([a-z]+)/.exec(location.search);
       if (want && KK.designs.LIST.some(function (d) { return d.id === want[1]; }) && app.project.design !== want[1]) {
         app.project.design = want[1];

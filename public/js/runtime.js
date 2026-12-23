@@ -23,6 +23,24 @@ function KankotriRuntime(win, doc) {
     'Cormorant Garamond': ['400;600;700', 'serif'],
     'Poppins': ['400;600;700', 'sans-serif'],
     'Great Vibes': ['400', 'cursive'],
+    'Noto Serif Devanagari': ['400;600;700', 'serif'],
+    'Noto Sans Bengali': ['400;600;700', 'sans-serif'],
+    'Noto Serif Bengali': ['400;600;700', 'serif'],
+    'Noto Sans Tamil': ['400;600;700', 'sans-serif'],
+    'Noto Serif Tamil': ['400;600;700', 'serif'],
+    'Noto Sans Telugu': ['400;600;700', 'sans-serif'],
+    'Noto Serif Telugu': ['400;600;700', 'serif'],
+    'Noto Sans Kannada': ['400;600;700', 'sans-serif'],
+    'Noto Serif Kannada': ['400;600;700', 'serif'],
+    'Noto Sans Malayalam': ['400;600;700', 'sans-serif'],
+    'Noto Serif Malayalam': ['400;600;700', 'serif'],
+    'Noto Sans Gurmukhi': ['400;600;700', 'sans-serif'],
+    'Noto Serif Gurmukhi': ['400;600;700', 'serif'],
+    'Noto Sans Oriya': ['400;600;700', 'sans-serif'],
+    'Noto Serif Oriya': ['400;600;700', 'serif'],
+    'Noto Nastaliq Urdu': ['400;600;700', 'serif'],
+    'Noto Sans Ol Chiki': ['400;600;700', 'sans-serif'],
+    'Noto Sans Meetei Mayek': ['400;600;700', 'sans-serif'],
     'System': ['', 'sans-serif']
   };
 
@@ -67,7 +85,7 @@ function KankotriRuntime(win, doc) {
   }
   function fontStack(name) {
     var f = FONTS[name];
-    if (!f || name === 'System') return 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati",sans-serif';
+    if (!f || name === 'System') return 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Gujarati","Noto Sans Devanagari",sans-serif';
     return "'" + name + "'," + f[1];
   }
   function fontUrl(t) {

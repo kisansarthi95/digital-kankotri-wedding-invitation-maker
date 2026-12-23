@@ -111,7 +111,7 @@
   }
 
   /* The built-in sample: a made-up family (names, numbers and photos are placeholders). */
-  KK.sampleProject = function () {
+  KK.sampleProject = function (lang) {
     var IM = window.KK_SAMPLE_IMAGES || {};
     var images = {};
     Object.keys(IM).forEach(function (k) { images[k] = { id: k, name: IM[k].name, src: IM[k].src, sample: true }; });
@@ -203,13 +203,30 @@
       }),
       sec('footer', { line1: '॥ આવજો, રાહ જોઈએ છીએ ॥', line2: 'પટેલ પરિવાર • આણંદ', reveal: false })
     ];
+    return KK.inLang(p, lang || (KK.i18n && KK.i18n.ui) || 'gu');
+  };
+
+  /* The sample, and new parts, in the invitation's language. Text the customer types is never changed. */
+  KK.inLang = function (p, lang) {
+    var I = KK.i18n;
+    if (!I || !lang || !I.valid(lang)) return p;
+    p.lang = lang;
+    if (lang === 'gu') return p;
+    I.deep(p, lang);
+    var f = I.FONTS[lang];
+    if (f && p.theme && p.theme.fonts) { p.theme.fonts.body = f[0]; p.theme.fonts.heading = f[1]; }
     return p;
   };
+  function projectLang() { return (KK.app && KK.app.project && KK.app.project.lang) || 'gu'; }
+  ['makeSection', 'blankEvent', 'blankButton', 'blankFirm', 'blankCouple'].forEach(function (k) {
+    var make = KK[k];
+    KK[k] = function () { var o = make.apply(null, arguments), l = projectLang(); return l !== 'gu' && KK.i18n ? KK.i18n.deep(o, l) : o; };
+  });
 
   /* A new invitation starts fully filled in with the sample text and events,
      so the user only changes names, dates and photos. */
   KK.blankProject = function () {
-    var p = KK.sampleProject();
+    var p = KK.sampleProject(projectLang());
     p.name = 'નવી કંકોત્રી';
     return p;
   };

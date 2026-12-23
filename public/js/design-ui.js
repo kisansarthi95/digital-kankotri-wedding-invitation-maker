@@ -27,7 +27,7 @@
     ch();
     KK.renderTab();
     if (KK.reloadPreview) KK.reloadPreview();
-    KK.toast('🎨 ડિઝાઇન: ' + D.get(id).name);
+    KK.toast(KK.f('🎨 ડિઝાઇન: {0}', KK.f(D.get(id).name)));
   };
 
   /* Parts of the current design: show/hide, order, add your own. */
@@ -49,12 +49,12 @@
       var row = h('div.prow2' + (pt.on === false ? '.off' : ''), { 'data-part': pt.id },
         h('label.ptog', null,
           h('input', { type: 'checkbox', checked: pt.on !== false, onchange: function (e) { pt.on = e.target.checked; ch(); redraw(); } }),
-          h('span', null, h('b', label), h('small', pt.on === false ? 'છુપાયેલ · ' + help : help))),
+          h('span', null, h('b', label), h('small', pt.on === false ? KK.f('છુપાયેલ · {0}', KK.f(help)) : help))),
         h('span.sctl', null,
           h('button.ib', { type: 'button', title: 'ઉપર', disabled: i === 0, onclick: function () { o.parts.splice(i - 1, 0, o.parts.splice(i, 1)[0]); ch(); redraw(); } }, '▲'),
           h('button.ib', { type: 'button', title: 'નીચે', disabled: i === o.parts.length - 1, onclick: function () { o.parts.splice(i + 1, 0, o.parts.splice(i, 1)[0]); ch(); redraw(); } }, '▼'),
           ex ? h('button.ib.danger', { type: 'button', title: 'કાઢો', onclick: function () {
-            KK.confirm('“' + (ex.heading || 'આ વિભાગ') + '” કાઢી નાખવો છે?', 'કાઢી નાખો').then(function (ok) {
+            KK.confirm(KK.f('“{0}” કાઢી નાખવો છે?', ex.heading || KK.f('આ વિભાગ')), 'કાઢી નાખો').then(function (ok) {
               if (!ok) return;
               o.extras.splice(o.extras.indexOf(ex), 1);
               o.parts.splice(o.parts.indexOf(pt), 1);
@@ -63,7 +63,7 @@
           } }, '🗑') : null));
       list.appendChild(row);
       if (ex) {
-        var d = h('details.grp.exed', null, h('summary', '✏️ “' + (ex.heading || 'મારો વિભાગ') + '” નું લખાણ'));
+        var d = h('details.grp.exed', null, h('summary', KK.f('✏️ “{0}” નું લખાણ', ex.heading || KK.f('મારો વિભાગ'))));
         var body = h('div.gbody');
         d.appendChild(body);
         KK.form(body, ex, [

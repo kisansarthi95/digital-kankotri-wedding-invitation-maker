@@ -66,7 +66,7 @@
     var box = h('div');
     var st = h('p.mmsg', '⏳ સ્થિતિ જોઈ રહ્યા છીએ…');
     function adminMsg() {
-      return 'https://wa.me/' + String(c.adminWhatsApp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('🙏 કંકોત્રી પેમેન્ટ કર્યું છે.\nનામ: ' + (pub.name || '') + '\nમોબાઇલ: ' + (pub.phone || '') + '\nકંકોત્રી: ' + (p.meta.title || '') + '\nકોડ: ' + pub.slug + '\nલિંક: ' + url);
+      return 'https://wa.me/' + String(c.adminWhatsApp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(KK.f('🙏 કંકોત્રી પેમેન્ટ કર્યું છે.') + '\n' + KK.f('નામ: {0}', pub.name || '') + '\n' + KK.f('મોબાઇલ: {0}', pub.phone || '') + '\n' + KK.f('કંકોત્રી: {0}', p.meta.title || '') + '\n' + KK.f('કોડ: {0}', pub.slug) + '\n' + KK.f('લિંક: {0}', url));
     }
     var actions = h('div.mbtns.col');
     function draw(status) {
@@ -97,7 +97,7 @@
       var b = e.currentTarget; b.disabled = true; b.textContent = '⏳ મોકલાય છે…';
       api('/api/invites/' + pub.slug, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-edit-key': pub.editKey }, body: JSON.stringify(payload()) })
         .then(function () { KK.toast('✓ લિંકમાં ફેરફાર થઈ ગયા'); b.textContent = '✓ અપડેટ થયું'; })
-        .catch(function (x) { KK.toast('અપડેટ ન થયું: ' + x.message, true); b.disabled = false; b.textContent = '⬆️ નવા ફેરફાર લિંકમાં મોકલો'; });
+        .catch(function (x) { KK.toast(KK.f('અપડેટ ન થયું: {0}', x.message), true); b.disabled = false; b.textContent = '⬆️ નવા ફેરફાર લિંકમાં મોકલો'; });
     }
     box.appendChild(h('h3', '📤 તમારી કંકોત્રીની લિંક'));
     box.appendChild(st);
@@ -136,13 +136,13 @@
         KK.changed();
         close();
         KK.openShare();
-      }).catch(function (x) { KK.toast('મોકલી ન શકાયું: ' + x.message, true); send.disabled = false; send.textContent = '✓ મોકલો'; });
+      }).catch(function (x) { KK.toast(KK.f('મોકલી ન શકાયું: {0}', x.message), true); send.disabled = false; send.textContent = '✓ મોકલો'; });
     }
     return h('div.pay', null,
       h('h3', '📤 કંકોત્રી શેર કરો'),
-      h('p.mmsg', 'લિંક બનાવવા માટે એક વખતનો ચાર્જ ' + (c.price ? '₹' + c.price : '') + ' છે. પેમેન્ટ પછી તમને WhatsApp માં ફોટા સાથે ખૂલતી લિંક મળશે.'),
+      h('p.mmsg', KK.f('લિંક બનાવવા માટે એક વખતનો ચાર્જ {0} છે. પેમેન્ટ પછી તમને WhatsApp માં ફોટા સાથે ખૂલતી લિંક મળશે.', c.price ? '₹' + c.price : '')),
       h('div.step', null, h('b', '૧. UPI થી પેમેન્ટ કરો'),
-        h('a.btn2.primary', { href: upi }, '💳 UPI એપથી ' + (c.price ? '₹' + c.price + ' ' : '') + 'ચૂકવો'),
+        h('a.btn2.primary', { href: upi }, KK.f('💳 UPI એપથી {0} ચૂકવો', c.price ? '₹' + c.price : '')),
         h('div.upi', null, h('span', 'UPI ID: '), h('b', c.upiId), h('button.ib', { type: 'button', title: 'કૉપી', onclick: function () { navigator.clipboard.writeText(c.upiId).then(function () { KK.toast('✓ UPI ID કૉપી થયું'); }); } }, '📋'))),
       h('div.step', null, h('b', '૨. તમારી માહિતી'), name, phone),
       h('div.step', null, h('b', '૩. પેમેન્ટનો સ્ક્રીનશોટ'), h('button.shotbtn', { type: 'button', onclick: function () { file.click(); } }, thumb), file),
