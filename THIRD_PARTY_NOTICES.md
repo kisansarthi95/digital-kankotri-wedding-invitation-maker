@@ -15,5 +15,6 @@ as the licences require. The visible credit on every invitation is “Kisan Sart
 
 All fonts are served from the design folders and use the SIL Open Font Licence 1.1. The licence texts sit next to the
 font files: Noto Serif Gujarati, Hind Vadodara, Farsan, Rasa (`public/designs/atelier/fonts/`, `blush/fonts/`, `haldi/fonts/`),
-and Baloo Bhai 2, Mukta Vaani, Rasa (`public/designs/suraj/fonts/`). The editor and the classic design load
+Baloo Bhai 2, Mukta Vaani, Rasa (`public/designs/suraj/fonts/`), and Cormorant Garamond, Great Vibes, Montserrat,
+Noto Serif Devanagari, Hind, Noto Serif Gujarati, Hind Vadodara (`public/designs/ivory/fonts/`). The editor and the classic design load
 Google Fonts from fonts.googleapis.com.

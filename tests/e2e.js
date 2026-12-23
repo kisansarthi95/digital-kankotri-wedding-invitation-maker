@@ -22,9 +22,14 @@ const m = /data:image\/jpeg;base64,([A-Za-z0-9+/=]+)/.exec(sample);
 const PHOTO = path.join(OUT, 'photo.jpg');
 fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
 
+/* Gujarati website, and a new invitation in Gujarati without asking (the language tests ask). */
+const GU = () => { if (!localStorage.getItem('kk_lang')) localStorage.setItem('kk_lang', 'gu'); sessionStorage.setItem('kk_newlang', 'gu'); };
+
 (async () => {
   const browser = await chromium.launch();
+  const guPage = async (o) => { const c = await browser.newContext(o); await c.addInitScript(GU); return c.newPage(); };
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, acceptDownloads: true });
+  await ctx.addInitScript(GU);
   await ctx.addInitScript(() => { if (!sessionStorage.getItem('kk_test')) { sessionStorage.setItem('kk_test', '1'); localStorage.setItem('kk_mode', 'advanced'); } });
   const page = await ctx.newPage();
   const errors = [];
@@ -226,6 +231,7 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   /* simple step-by-step mode on a phone (fresh browser) */
   console.log('Simple mode');
   const sctx = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  await sctx.addInitScript(GU);
   const simple = await sctx.newPage();
   const sErr = [];
   simple.on('pageerror', e => sErr.push(e.message));
@@ -237,12 +243,14 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
   ok((await simple.locator('.whead h2').textContent()).includes('ડિઝાઇન'), 'next goes to step 2, the design');
   ok(await simple.locator('.dcard').count() >= 5, 'all designs are offered');
   const srcdoc = () => simple.locator('#pv').getAttribute('srcdoc');
-  for (const d of ['suraj', 'atelier', 'blush', 'haldi']) {
+  for (const d of ['suraj', 'atelier', 'blush', 'haldi', 'ivory']) {
     await simple.tap('.dcard[data-design="' + d + '"]');
     await simple.waitForTimeout(1500);
     const html = (await srcdoc()) || '';
     ok(html.includes('KK_CFG') && html.includes('રાહુલ'), d + ': preview shows the same details');
   }
+  await simple.tap('.dcard[data-design="haldi"]');
+  await simple.waitForTimeout(1500);
   ok(await simple.frameLocator('#pv').locator('[data-part="countdown"]').count() === 1, 'haldi shows the countdown part');
   await simple.locator('.prow2[data-part="countdown"] .ptog input').uncheck();
   await simple.waitForTimeout(1200);
@@ -277,21 +285,53 @@ fs.writeFileSync(PHOTO, Buffer.from(m[1], 'base64'));
 
   /* front page and demos */
   console.log('Front page');
-  const land = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const land = await guPage({ viewport: { width: 390, height: 844 } });
   const lErr = [];
   land.on('pageerror', e => lErr.push(e.message));
   await land.goto(BASE + '/');
-  ok(await land.locator('.grid .card').count() >= 5, 'front page lists every design');
-  ok(await land.locator('.card a[href^="editor.html?design="]').count() >= 5, 'each design has a make button');
-  for (const d of ['classic', 'suraj', 'atelier', 'blush', 'haldi']) {
+  ok(await land.locator('.grid .card').count() >= 6, 'front page lists every design');
+  ok(await land.locator('.card a[href^="editor.html?design="]').count() >= 6, 'each design has a make button');
+  for (const d of ['classic', 'suraj', 'atelier', 'blush', 'haldi', 'ivory']) {
     await land.goto(BASE + '/demo.html?d=' + d);
     await land.waitForTimeout(1500);
     ok(lErr.length === 0, d + ' demo opens without errors' + (lErr.length ? ': ' + lErr.join(' | ') : ''));
   }
   await land.close();
 
+  /* languages: asked on the first visit, the website and the invitation each in their own language */
+  console.log('Languages');
+  const lctx = await browser.newContext({ viewport: { width: 1200, height: 860 } });
+  const lp = await lctx.newPage();
+  const lgErr = [];
+  lp.on('pageerror', e => lgErr.push(e.message));
+  await lp.goto(BASE + '/');
+  await lp.waitForTimeout(800);
+  ok(await lp.locator('.kk-lang .kk-lang-btn').count() === 23, 'first visit asks the language, 23 to choose from');
+  await lp.click('.kk-lang-btn[data-lang="hi"]');
+  await lp.waitForLoadState('load');
+  await lp.waitForTimeout(800);
+  ok((await lp.locator('.nav nav').textContent()).includes('डिज़ाइन') && await lp.locator('.kk-lang').count() === 0, 'website shows in Hindi after choosing it');
+  const guLeft = async () => lp.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n, c = 0; while ((n = w.nextNode())) if (/[\u0A80-\u0AFF]/.test(n.nodeValue) && !/SCRIPT|STYLE/.test(n.parentNode.tagName) && !n.parentNode.closest('[translate=no],[data-raw]')) c++; return c; });
+  ok(await guLeft() === 0, 'no Gujarati left on the Hindi front page');
+  await lp.goto(BASE + '/editor.html');
+  await lp.waitForTimeout(1000);
+  ok(await lp.locator('.kk-lang .kk-lang-btn').count() === 23, 'making a new invitation asks its language');
+  await lp.click('.kk-lang-btn[data-lang="en"]');
+  await lp.waitForTimeout(2500);
+  ok((await lp.frameLocator('#pv').locator('body').innerText()).includes('Rahul'), 'the sample invitation is filled in English');
+  ok(/[\u0900-\u097F]/.test(await lp.locator('.whead').textContent()), 'the builder stays in Hindi');
+  ok(await guLeft() === 0, 'no Gujarati left in the Hindi builder');
+  await lp.goto(BASE + '/demo.html?d=ivory&lang=en');
+  await lp.waitForTimeout(1500);
+  ok((await lp.locator('.env-hint').textContent()).trim() === 'Tap the seal to open', 'English-style design shows in English');
+  await lp.click('#envelope');
+  await lp.waitForTimeout(2200);
+  ok(await lp.locator('.invite-card .names .n.latin').count() === 2, 'English names use the script letters');
+  ok(lgErr.length === 0, 'no JavaScript errors with languages' + (lgErr.length ? ': ' + lgErr.join(' | ') : ''));
+  await lctx.close();
+
   /* mobile editor */
-  const phone = await browser.newPage({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  const phone = await guPage({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
   await phone.goto(BASE + '/editor.html');
   await phone.waitForTimeout(1500);
   ok(await phone.locator('.mnav').isVisible(), 'phone layout shows bottom bar');

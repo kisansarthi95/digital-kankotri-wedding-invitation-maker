@@ -16,6 +16,7 @@ and a “આ ડિઝાઇનથી બનાવો” button that opens the e
 | રાજવી કંકોત્રી | atelier | Door video cover, event pictures, gallery, wishes |
 | ગુલાબી પત્રિકા | blush | Light blush stationery, countdown, timeline, confetti |
 | હલ્દી ઉત્સવ | haldi | Scratch the disc to reveal the date, marigold petals |
+| અંગ્રેજી શૈલી (Ivory & gold) | ivory | English-style stationery: sealed envelope, monogram, story, timeline, reply card |
 
 The customer types the details once. Every design reads the same details (`public/js/designs.js`, `facts()`), so switching
 design keeps names, dates, events, family lists and contacts. Each design can turn any of its parts on or off, reorder them,
@@ -26,6 +27,27 @@ Every design has a “અમે આવીશું” form. Replies are stored i
 replies in the share window (with the edit key), the admin sees every invitation's replies, and both can download a CSV.
 
 Licences of the designs that came from other projects are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Languages (ભાષાઓ)
+
+The website, the builder and every design work in 23 languages: Gujarati, Hindi, English and the other languages of India
+(`KK.i18n.LANGS` in `public/js/i18n.js`). There are two separate choices:
+
+- **Website language.** Asked on the first visit (and from the ભાષા button at the top). Saved in the browser (`kk_lang`), or set with `?lang=hi`.
+- **Invitation language.** Asked when a new invitation is started, and changeable in step 1 / the project tab. The sample text,
+  the design's own words (headings, buttons, dates, “Days”, “Tap to open”…) and the fonts follow it. Whatever the customer
+  types stays exactly as typed, in any language or script.
+
+Gujarati is the source text. Each other language is a table from a short hash of the Gujarati text to its translation:
+
+```bash
+node tools/i18n.js extract     # collect every Gujarati text into i18n/keys.tsv
+node tools/i18n.js todo mr     # texts still missing in Marathi
+node tools/i18n.js build       # i18n/src/<lang>.tsv  ->  public/i18n/<lang>.js
+node tools/i18n.js status      # how complete each language is
+```
+
+A missing text falls back along a chain (for example Marathi → Hindi → English), so every page always shows something readable.
 
 ## Two modes
 
@@ -119,7 +141,7 @@ That address already serves everything: the editor at `/`, the admin panel at `/
 echo "ADMIN_PASSWORD=test-admin-123" > .dev.vars
 npm run db:init:local
 npx wrangler dev --port 8787          # open http://127.0.0.1:8787 and http://127.0.0.1:8787/admin
-node tests/e2e.js                      # 73 browser checks: editor, designs, payment, admin, shared link, front page, phone layout
+node tests/e2e.js                      # 85 browser checks: editor, designs, payment, admin, shared link, front page, languages, phone layout
 ```
 
 The editor can also be opened without the server, for example straight from `public/editor.html`. In that case everything works except sharing.
@@ -130,7 +152,9 @@ The editor can also be opened without the server, for example straight from `pub
 public/index.html          front page with all designs
 public/editor.html         editor
 public/demo.html           sample preview of one design
-public/designs/<id>/       the other designs (suraj, atelier, blush, haldi)
+public/designs/<id>/       the other designs (suraj, atelier, blush, haldi, ivory)
+public/js/i18n.js          languages: picker, translation, dates and digits
+public/i18n/<lang>.js      translation tables (made by tools/i18n.js from i18n/src/<lang>.tsv)
 public/js/designs.js       design list, shared details, per-design settings
 public/js/design-ui.js     design picker, parts editor, design texts/photos/videos
 designs-src/atelier/       source of the Atelier design (npm ci && npx vite build)
