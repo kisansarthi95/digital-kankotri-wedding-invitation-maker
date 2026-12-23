@@ -306,7 +306,7 @@
   function toGu(s) { return String(s).replace(/[0-9]/g, function (d) { return GU.charAt(+d); }); }
   function plain(s) { return String(s || '').replace(/\*\*/g, '').trim(); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  function stripTitle(n) { return plain(n).replace(/^(ચિ\.|ચિ|ચી\.|કુ\.|કુમારી|શ્રી|સૌ\.|અ\.સૌ\.|चि\.|चिं\.|कु\.|कुमारी|श्री|सौ\.|अ\.सौ\.|Chi\.|Kum\.|Mr\.|Ms\.|Miss)\s*/i, '').trim(); }
+  function stripTitle(n) { return plain(n).replace(/^(ચિ\.|ચિ|ચી\.|કુ\.|કુમારી|શ્રી|સૌ\.|અ\.સૌ\.|चि\.|चिं\.|कु\.|कुमारी|श्री|सौ\.|अ\.सौ\.|শ্রীমান|শ্রীমতী|শ্রী|செல்வன்|செல்வி|திரு\.|చి\.|ಚಿ\.|ಶ್ರೀ|ചി\.|ശ്രീ|ਚਿ\.|ਸ੍ਰੀ|ଚି\.|ଶ୍ରୀ|چی\.|عزیز|Chi\.|Kum\.|Mr\.|Ms\.|Miss)\s*/i, '').trim(); }
   D.toGu = toGu;
   D.plain = plain;
 
