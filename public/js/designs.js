@@ -311,8 +311,8 @@
   D.plain = plain;
 
   /* time words in Gujarati, Hindi/Marathi and English; afternoon/evening/night ones add 12 hours */
-  var AM_WORDS = 'સવારે|કલાકે|વાગ્યે|વાગે|सुबह|प्रातः|सकाळी|बजे|वाजता|morning|\\ba\\.?m\\b\\.?';
-  var PM_WORDS = 'બપોરે|સાંજે|રાત્રે|दोपहर|शाम|सायं|संध्या|रात|दुपारी|संध्याकाळी|रात्री|afternoon|evening|night|\\bp\\.?m\\b\\.?';
+  var AM_WORDS = 'સવારે|કલાકે|વાગ્યે|વાગે|सुबह|प्रातः|सकाळी|बजे|वाजता|সকাল|காலை|ఉదయం|ಬೆಳಿಗ್ಗೆ|രാവിലെ|ਸਵੇਰੇ|ସକାଳ|صبح|morning|\\ba\\.?m\\b\\.?';
+  var PM_WORDS = 'બપોરે|સાંજે|રાત્રે|दोपहर|शाम|सायं|संध्या|रात|दुपारी|संध्याकाळी|रात्री|দুপুর|বিকেল|সন্ধ্যা|রাত|மதியம்|மாலை|இரவு|మధ్యాహ్నం|సాయంత్రం|రాత్రి|ಮಧ್ಯಾಹ್ನ|ಸಂಜೆ|ರಾತ್ರಿ|ഉച്ച|വൈകുന്നേരം|രാത്രി|ਦੁਪਹਿਰ|ਸ਼ਾਮ|ਰਾਤ|ମଧ୍ୟାହ୍ନ|ସନ୍ଧ୍ୟା|ରାତି|دوپہر|شام|رات|afternoon|evening|night|\\bp\\.?m\\b\\.?';
   var WORD_RE = new RegExp('(' + AM_WORDS + '|' + PM_WORDS + ')', 'i'), PM_RE = new RegExp('(' + PM_WORDS + ')', 'i');
   var TIME_RE = new RegExp('(' + AM_WORDS + '|' + PM_WORDS + ')|\\d+\\s*[:.-]\\s*\\d+|[૦-૯]+\\s*[:.-]\\s*[૦-૯]+', 'i');
   var DATE_RE = /([0-9૦-૯]{1,2})\s*[\/.-]\s*([0-9૦-૯]{1,2})\s*[\/.-]\s*([0-9૦-૯]{2,4})/;
@@ -324,8 +324,9 @@
     var parts = first.split('•').map(function (x) { return x.trim(); }).filter(Boolean);
     var out = { samvat: '', date: '', time: '', venue: lines.join(', '), iso: '' };
     var rest = [];
-    parts.forEach(function (x) {
-      if (/^(સંવત|संवत|samvat|vikram)/i.test(x)) out.samvat = x;
+    parts.forEach(function (x, i) {
+      /* the Hindu calendar part: its word in any language, or a first part with a year that is not a date */
+      if (/^(સંવત|संवत|samvat|vikram)/i.test(x) || (i === 0 && /\d{4}/.test(I.latin(x)) && !DATE_RE.test(x))) out.samvat = x;
       else if (!out.date && DATE_RE.test(x)) out.date = x;
       else if (!out.time && WORD_RE.test(x)) out.time = x;
       else rest.push(x);
