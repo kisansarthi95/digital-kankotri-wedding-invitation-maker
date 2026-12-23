@@ -12,7 +12,11 @@
   function link(href, cls, text, blank) { var a = el('a', cls, text); a.href = href; if (blank) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
   function img(src, alt) { var i = el('img'); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; return i; }
   var GU = '૦૧૨૩૪૫૬૭૮૯';
-  function gu(n) { return String(n).replace(/[0-9]/g, function (d) { return GU[d]; }); }
+  var LANG = K.lang || 'gu';
+  /* numbers in Gujarati digits only for a Gujarati invitation */
+  function gu(n) { return LANG === 'gu' ? String(n).replace(/[0-9]/g, function (d) { return GU[d]; }) : String(n); }
+  /* a text with {0}, {1} … in the invitation's language */
+  function L(s) { var a = arguments, I = window.KK && window.KK.i18n; s = I ? I.t(s, LANG) : s; return String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1] != null ? a[+i + 1] : m; }); }
   var MONTHS = ['જાન્યુઆરી', 'ફેબ્રુઆરી', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન', 'જુલાઈ', 'ઑગસ્ટ', 'સપ્ટેમ્બર', 'ઑક્ટોબર', 'નવેમ્બર', 'ડિસેમ્બર'];
   var DAYS = ['રવિવાર', 'સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
   function dp(iso) {
@@ -131,7 +135,7 @@
     [['d', 'દિવસ'], ['h', 'કલાક'], ['m', 'મિનિટ'], ['s', 'સેકન્ડ']].forEach(function (u) { n[u[0]] = el('b', null, '--'); grid.appendChild(add(el('div'), n[u[0]], el('span', null, u[1]))); });
     var doneMsg = el('p', 'count-done');
     add(w, grid, doneMsg);
-    var c = cal(F.title + ' — ' + s1 + ' અને ' + s2, F.countdownISO, F.venue && F.venue.address);
+    var c = cal(F.title + ' — ' + L('{0} અને {1}', s1, s2), F.countdownISO, F.venue && F.venue.address);
     if (c) w.appendChild(add(el('div', 'btns'), link(c, 'btn ghost sm', '📅 ' + T.calendarButton, true)));
     var target = new Date(F.countdownISO).getTime();
     function two(x) { return gu(x < 10 ? '0' + x : x); }
@@ -193,7 +197,7 @@
       if (e.venue) body.appendChild(el('p', null, '📍 ' + e.venue));
       if (e.chips && e.chips.length) body.appendChild(el('p', 'who', e.chips.join(' • ')));
       var acts = el('div', 'acts');
-      var c = cal(e.title + ' — ' + s1 + ' અને ' + s2, e.iso, e.venue);
+      var c = cal(e.title + ' — ' + L('{0} અને {1}', s1, s2), e.iso, e.venue);
       if (c) acts.appendChild(link(c, null, '📅 કેલેન્ડર', true));
       if (e.venue || e.mapUrl) acts.appendChild(link(e.mapUrl || maps(e.venue), null, '🗺️ નકશો', true));
       if (acts.children.length) body.appendChild(acts);
@@ -258,7 +262,7 @@
       fetch(K.rsvpUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).then(function (r) {
         if (!r.ok) throw new Error();
         f.reset(); name.value = '';
-        msg.textContent = data.attending ? 'આભાર, ' + data.name + '! આપની રાહ જોઈશું. 🙏' : 'જાણ કરવા બદલ આભાર, ' + data.name + '.';
+        msg.textContent = data.attending ? L('આભાર, {0}! આપની રાહ જોઈશું. 🙏', data.name) : L('જાણ કરવા બદલ આભાર, {0}.', data.name);
         if (data.attending) shower(70);
       }).catch(function () { msg.textContent = 'જવાબ મોકલાયો નહીં. થોડી વાર પછી ફરી પ્રયત્ન કરો.'; }).then(function () { btn.disabled = false; });
     });
@@ -352,5 +356,5 @@
     au.loop = true; mb.hidden = false;
     mb.addEventListener('click', function () { on = !on; if (on) au.play().catch(function () { }); else au.pause(); mb.textContent = on ? '🔇' : '🎵'; });
   }
-  document.title = CFG.meta && CFG.meta.title ? CFG.meta.title : (F.title + ' — ' + s1 + ' અને ' + s2);
+  document.title = CFG.meta && CFG.meta.title ? CFG.meta.title : (F.title + ' — ' + L('{0} અને {1}', s1, s2));
 })();

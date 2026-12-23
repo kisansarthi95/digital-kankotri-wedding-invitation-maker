@@ -2,6 +2,7 @@
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
+<script src="js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>નમૂનાની કંકોત્રી</title>
 <meta name="robots" content="noindex">
@@ -9,6 +10,7 @@
 <body style="margin:0;background:#2e0306;color:#f7e6b8;font-family:sans-serif">
 <p id="msg" style="text-align:center;padding:40px">નમૂનો ખૂલે છે…</p>
 <script src="js/runtime.js"></script>
+<script src="js/design-words.js"></script>
 <script src="js/designs.js"></script>
 <script src="js/sample-images.js"></script>
 <script src="js/sample-project.js"></script>
@@ -22,7 +24,7 @@
   var home = new URL('./', location.href).href;
   function show(html) { document.open(); document.write(html); document.close(); }
   if (p.design === 'classic') {
-    p.brand = { url: home, label: '💌 Kisan Sarthi • મારી કંકોત્રી બનાવો' };
+    p.brand = { url: home, label: KK.i18n.t('💌 Kisan Sarthi • મારી કંકોત્રી બનાવો', p.lang) };
     show(KankotriRuntime(window, document).documentHTML(p, KankotriRuntime.toString()));
     return;
   }

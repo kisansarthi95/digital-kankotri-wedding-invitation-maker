@@ -49,20 +49,20 @@
     W.idx[key] = i;
     var chips = h('div.wchips', null, arr.map(function (it, n) {
       return h('button' + (n === i ? '.on' : ''), { type: 'button', onclick: function () { W.idx[key] = n; KK.renderTab(); } },
-        h('b', String(n + 1)), ' ', String(o.title(it) || o.noun).slice(0, 26));
+        h('b', String(n + 1)), ' ', String(o.title(it) || KK.f(o.noun)).slice(0, 26));
     }));
     el.appendChild(chips);
     if (arr.length) {
       var it = arr[i];
-      var card = h('div.wcard', null, h('div.wcardh', null, h('span.wnum', String(i + 1)), h('b', o.noun + ' ' + (i + 1)),
+      var card = h('div.wcard', null, h('div.wcardh', null, h('span.wnum', String(i + 1)), h('b', KK.f('{0} {1}', KK.f(o.noun), i + 1)),
         h('button.ib.danger', { type: 'button', title: 'કાઢો', onclick: function () {
-          KK.confirm(o.noun + ' ' + (i + 1) + ' કાઢી નાખવું છે?', 'કાઢી નાખો').then(function (ok) {
+          KK.confirm(KK.f('{0} {1} કાઢી નાખવું છે?', KK.f(o.noun), i + 1), 'કાઢી નાખો').then(function (ok) {
             if (!ok) return; o.remove ? o.remove(it, i) : arr.splice(i, 1); W.idx[key] = Math.max(0, i - 1); ch(); KK.renderTab();
           });
         } }, '🗑')));
       KK.form(card, it, o.fields(it), function () {
         ch();
-        var c = chips.children[i]; if (c) c.lastChild.textContent = ' ' + String(o.title(it) || o.noun).slice(0, 26);
+        var c = chips.children[i]; if (c) c.lastChild.textContent = ' ' + String(o.title(it) || KK.f(o.noun)).slice(0, 26);
       });
       el.appendChild(card);
     } else {
@@ -71,7 +71,7 @@
     el.appendChild(h('button.add', { type: 'button', onclick: function () {
       o.add(); W.idx[key] = o.list().length - 1; ch(); KK.renderTab();
       setTimeout(function () { var f = document.querySelector('.wcard input'); if (f) f.focus(); }, 50);
-    } }, '＋ ' + (arr.length ? 'બીજું ' : '') + o.noun + ' ઉમેરો'));
+    } }, '＋ ' + (arr.length ? KK.f('બીજું {0} ઉમેરો', KK.f(o.noun)) : KK.f('{0} ઉમેરો', KK.f(o.noun)))));
   }
 
   var STEPS = [
@@ -86,9 +86,10 @@
         } }, h('span', '📄'), h('b', 'નવી કંકોત્રી'), h('small', 'બધું લખાણ ભરેલું, ફક્ત નામ-તારીખ બદલો')),
         h('button.wbig', { type: 'button', onclick: function () {
           KK.confirm('નમૂનાની કંકોત્રી નવા પ્રોજેક્ટ તરીકે ખોલવી છે? હાલની કંકોત્રી સેવ રહેશે.', 'હા, ખોલો', false).then(function (ok) {
-            if (!ok) return; KK.save().then(function () { KK.loadProject(KK.sampleProject()); KK.save(); KK.toast('♻️ નમૂનાની કંકોત્રી ખૂલી'); go(0); });
+            if (!ok) return; KK.save().then(function () { KK.loadProject(KK.sampleProject(p().lang)); KK.save(); KK.toast('♻️ નમૂનાની કંકોત્રી ખૂલી'); go(0); });
           });
         } }, h('span', '♻️'), h('b', 'નમૂનાની કંકોત્રી'), h('small', 'તૈયાર નમૂનો ફરી ખોલો'))));
+      el.appendChild(KK.langRow());
       el.appendChild(h('p.help', 'આગળ વધવા નીચે “આગળ ▶” દબાવો.'));
     } },
     { icon: '🎨', name: 'ડિઝાઇન', render: function (el) {
@@ -266,7 +267,7 @@
     }));
     el.appendChild(bar);
     var s = STEPS[cur];
-    el.appendChild(h('div.whead', null, h('small', 'પગલું ' + (cur + 1) + ' / ' + STEPS.length), h('h2', s.icon + ' ' + s.name)));
+    el.appendChild(h('div.whead', null, h('small', KK.f('પગલું {0} / {1}', cur + 1, STEPS.length)), h('h2', s.icon + ' ' + s.name)));
     var box = h('div.wbody');
     el.appendChild(box);
     s.render(box);
