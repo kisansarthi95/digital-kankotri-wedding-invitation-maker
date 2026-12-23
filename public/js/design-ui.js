@@ -13,7 +13,7 @@
     var cur = KK.designId();
     el.appendChild(h('div.dgrid', null, D.LIST.map(function (d) {
       return h('button.dcard' + (d.id === cur ? '.on' : ''), { type: 'button', 'data-design': d.id, onclick: function () { KK.setDesign(d.id); } },
-        h('img', { src: d.thumb, alt: '', loading: 'lazy' }),
+        h('img', { src: D.thumbFor(d), alt: '', loading: 'lazy', onerror: function () { if (this.dataset.fb) return; this.dataset.fb = '1'; this.src = d.thumb; } }),
         h('span.dname', null, h('b', d.name), d.id === cur ? h('i', '✓ પસંદ') : null),
         h('small', d.tag));
     })));

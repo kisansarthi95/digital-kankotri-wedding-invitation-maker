@@ -81,7 +81,9 @@
       '<div class="body"><h3></h3><small class="en"></small><p></p>' +
       '<div class="acts"><a class="btn" href="editor.html?design=' + d.id + '">✏️ આ ડિઝાઇનથી બનાવો</a>' +
       '<a class="btn ghost" href="demo.html?d=' + d.id + '" target="_blank" rel="noopener">👁️ નમૂનો જુઓ</a></div></div>';
-    card.querySelector('img').src = d.thumb;
+    var img = card.querySelector('img');
+    img.onerror = function () { img.onerror = null; img.src = d.thumb; };
+    img.src = D.thumbFor(d);
     card.querySelector('h3').textContent = d.name;
     if (KK.i18n.ui !== 'en') card.querySelector('.en').textContent = d.en;
     card.querySelector('p').textContent = d.tag;

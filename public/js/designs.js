@@ -21,6 +21,11 @@
     { id: 'haldi', name: 'હલ્દી ઉત્સવ', en: 'Scratch & reveal', tag: 'ગલગોટાનાં ફૂલ અને બાંધણી ભાત. મહેમાન આંગળીથી ઘસીને લગ્નની તારીખ જુએ, પછી ફૂલોનો વરસાદ.', thumb: 'img/designs/haldi.jpg', path: 'designs/haldi/' },
     { id: 'ivory', name: 'અંગ્રેજી શૈલી', en: 'Ivory & gold', tag: 'વિદેશી શૈલીની હાથીદાંત રંગની પત્રિકા: મહોરવાળું કવર ખૂલે, સુંદર અક્ષરમાં નામ, દિવસનો કાર્યક્રમ અને જવાબ કાર્ડ.', thumb: 'img/designs/ivory.jpg', path: 'designs/ivory/' }
   ];
+  /* the front-page picture in the website's language (made by tools/thumbs.js); Gujarati keeps the original */
+  D.thumbFor = function (d) {
+    var l = (typeof KK !== 'undefined' && KK.i18n && KK.i18n.ui) || 'gu';
+    return l === 'gu' ? d.thumb : 'img/designs/' + l + '/' + d.id + '.jpg';
+  };
   D.get = function (id) { return D.LIST.filter(function (d) { return d.id === id; })[0] || D.LIST[0]; };
 
   /* Parts each design can show. [id, label, help]. Custom parts are added by the customer. */

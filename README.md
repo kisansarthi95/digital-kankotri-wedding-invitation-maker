@@ -49,6 +49,15 @@ node tools/i18n.js status      # how complete each language is
 
 A missing text falls back along a chain (for example Marathi → Hindi → English), so every page always shows something readable.
 
+The design pictures on the front page are screenshots of each sample in each language. After changing a design or a translation, make them again (serve `public/` first, for example with `cd public && python3 -m http.server 8811`):
+
+```bash
+node tools/thumbs.js             # every language
+node tools/thumbs.js hi ks       # only some languages
+```
+
+Translations for Kashmiri, Manipuri, Bodo and Santali are a first draft and should be checked by a native speaker.
+
 ## Two modes
 
 * **✨ સરળ (Simple, default):** 11 numbered steps that ask for one thing at a time, with a 👉 hint under every field:
