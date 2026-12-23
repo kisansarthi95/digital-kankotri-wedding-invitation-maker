@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Built with the Kisan Sarthi kankotri builder.
+  Styles and the petals/confetti effects are adapted from "Royal Indian Wedding Invitation"
+  by yashGit06 (https://github.com/yashGit06/wed-invites), MIT licence. See LICENSE-original.txt.
+-->
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>શુભ વિવાહ</title>
+<meta name="theme-color" content="#fbe5e0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/kk.css">
+</head>
+<body>
+<canvas id="petals-canvas" aria-hidden="true"></canvas>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<aside class="floating-celebration-bar" aria-label="ઉજવણી">
+  <button type="button" id="music-btn" class="petals-toggle-btn" hidden>🎵 <span>સંગીત</span></button>
+  <button type="button" id="petals-toggle-btn" class="petals-toggle-btn">🌸 <span>ફૂલ રોકો</span></button>
+  <button type="button" id="confetti-btn" class="confetti-btn" title="ઉજવણી"><span class="confetti-icon" aria-hidden="true">🎉</span><span>ઉજવણી</span></button>
+</aside>
+<header class="site-header" id="top-nav">
+  <div class="container nav-container">
+    <a href="#top" class="brand-monogram"><div class="monogram-circle" id="nav-monogram" aria-hidden="true"></div><div class="brand-text" id="nav-brand-text"></div></a>
+    <nav aria-label="મેનુ"><ul class="nav-links" id="nav-links"></ul></nav>
+    <div class="nav-actions">
+      <a href="#countdown" class="btn btn-primary btn-sm" id="nav-cta">તારીખ યાદ રાખો</a>
+      <button type="button" class="mobile-nav-toggle" aria-label="મેનુ ખોલો" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu-drawer" id="mobile-drawer"><ul class="mobile-menu-links" id="mobile-links"></ul></div>
+</header>
+<main id="main-content"><span id="top"></span></main>
+<script>
+/* Sample details, used only when the page is opened on its own. The builder puts the real details in window.KK_CFG. */
+window.KK_CFG = window.KK_CFG || null;
+</script>
+<script src="js/effects.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -12,7 +12,8 @@
   D.LIST = [
     { id: 'classic', name: 'મંગળ પરિણય', en: 'Classic gate', tag: 'દરવાજો, ફૂલોનો વરસાદ અને આપોઆપ સ્ક્રોલ. ઘણાં યુગલ અને લાંબી નામાવલિ માટે ઉત્તમ.', thumb: 'img/designs/classic.jpg' },
     { id: 'suraj', name: 'શુભ વિવાહ', en: 'Temple door', tag: 'મંદિરનો દરવાજો, કવરમાંથી નીકળતો કાર્ડ, કાર્યક્રમ કાર્ડ અને નકશો.', thumb: 'img/designs/suraj.jpg', path: 'designs/suraj/' },
-    { id: 'atelier', name: 'રાજવી કંકોત્રી', en: 'Royal story', tag: 'વીડિયો કવર, પ્રસંગોનાં ચિત્રો, ગેલેરી, શુભેચ્છા અને હાજરી ફોર્મ.', thumb: 'img/designs/atelier.jpg', path: 'designs/atelier/' }
+    { id: 'atelier', name: 'રાજવી કંકોત્રી', en: 'Royal story', tag: 'વીડિયો કવર, પ્રસંગોનાં ચિત્રો, ગેલેરી, શુભેચ્છા અને હાજરી ફોર્મ.', thumb: 'img/designs/atelier.jpg', path: 'designs/atelier/' },
+    { id: 'blush', name: 'ગુલાબી પત્રિકા', en: 'Blush stationery', tag: 'હળવા ગુલાબી રંગની આધુનિક પત્રિકા: ફૂલ વરસે, કાઉન્ટડાઉન, કાર્યક્રમની સમયરેખા, ઉજવણી બટન અને હાજરી ફોર્મ.', thumb: 'img/designs/blush.jpg', path: 'designs/blush/' }
   ];
   D.get = function (id) { return D.LIST.filter(function (d) { return d.id === id; })[0] || D.LIST[0]; };
 
@@ -43,6 +44,21 @@
       ['venue', 'સ્થળ', 'સ્થળ અને રસ્તો'],
       ['reminder', 'કેલેન્ડરમાં યાદ', 'તારીખ કેલેન્ડરમાં ઉમેરવાનું બટન'],
       ['footer', 'છેલ્લી લીટી', 'આભાર અને નામ']
+    ],
+    blush: [
+      ['hero', 'મુખ્ય કાર્ડ', 'શ્લોક, નામ, તારીખ અને ફોટો'],
+      ['countdown', 'કાઉન્ટડાઉન', 'લગ્નને કેટલા દિવસ બાકી'],
+      ['invite', 'આમંત્રણ લખાણ', 'પરિવાર તરફથી આમંત્રણ અને નિમંત્રક'],
+      ['couples', 'વર-કન્યા (દરેક યુગલ)', 'ફોટો, નામ અને પરિવારની વિગત'],
+      ['story', 'નવી સફરની શરૂઆત', 'ફોટો અને પ્રેમભર્યા શબ્દો'],
+      ['events', 'કાર્યક્રમની સમયરેખા', 'સગાઈ, મંડપ, જાન, લગ્ન વગેરે'],
+      ['family', 'પરિવારનાં નામ', 'દર્શનાભિલાષી, આશીર્વાદ, ટહુકો'],
+      ['gallery', 'ફોટો ગેલેરી', 'ટચ કરતાં મોટો થાય'],
+      ['rsvp', 'હાજરી ફોર્મ (અમે આવીશું)', 'મહેમાન જવાબ આપે, તમને લિસ્ટમાં દેખાય'],
+      ['contact', 'સંપર્ક અને ફર્મ', 'ફોન, વોટ્સએપ અને વ્યવસાય'],
+      ['venue', 'સ્થળ અને નકશો', 'સ્થળનું નામ, સરનામું અને રસ્તો'],
+      ['closing', 'આભાર કાર્ડ', 'મંગલ શ્લોક અને આભાર'],
+      ['footer', 'છેલ્લી લીટી', 'નામ, તારીખ અને આભાર']
     ]
   };
 
@@ -86,12 +102,66 @@
       ['venueHeading', 'સ્થળ: શીર્ષક', 'લગ્ન સ્થળ'],
       ['reminderTitle', 'કેલેન્ડર: શીર્ષક', 'શુભ દિવસની પ્રતીક્ષા'],
       ['footerLine', 'છેલ્લી લીટી', 'આપની હાજરી એ જ અમારી સાચી ભેટ']
+    ],
+    blush: [
+      ['shloka', 'ઉપરનો શ્લોક', '॥ ૐ શ્રી ગણેશાય નમઃ ॥'],
+      ['subShloka', 'શ્લોક નીચેની લીટી', 'શુભ વિવાહ'],
+      ['introLine', 'નામની ઉપરની લીટી', 'વડીલોના આશીર્વાદ સાથે, આ પાવન બંધનમાં સહભાગી થવા આપને સ્નેહભર્યું આમંત્રણ'],
+      ['alsoLine', 'બીજાં યુગલની લીટી', 'સાથે જ શુભ લગ્ન'],
+      ['dateBadge', 'તારીખ પરનું લખાણ', 'શુભ લગ્ન'],
+      ['photoBadge', 'ફોટા પરનું લખાણ', 'સાત ફેરા · સાત જનમ'],
+      ['ctaEvents', 'કાર્યક્રમ બટન', 'કાર્યક્રમ જુઓ'],
+      ['ctaVenue', 'સ્થળ બટન', 'સ્થળ અને નકશો'],
+      ['navCta', 'ઉપરનું બટન', 'તારીખ યાદ રાખો'],
+      ['countSmall', 'કાઉન્ટડાઉન: નાનું શીર્ષક', 'શુભ મુહૂર્ત'],
+      ['countHeading', 'કાઉન્ટડાઉન: શીર્ષક', 'લગ્નની શુભ ઘડીને બાકી'],
+      ['countDone', 'પ્રસંગ પછીનું લખાણ', 'શુભ લગ્ન સંપન્ન થયાં. આપના આશીર્વાદ બદલ આભાર 🙏'],
+      ['calendarButton', 'કેલેન્ડર બટન', 'લગ્નની તારીખ કેલેન્ડરમાં ઉમેરો'],
+      ['inviteSmall', 'આમંત્રણ: નાનું શીર્ષક', 'સ્નેહભર્યું આમંત્રણ'],
+      ['couplesSmall', 'યુગલ: નાનું શીર્ષક', 'બે પરિવારનું મિલન'],
+      ['couplesHeading', 'યુગલ: શીર્ષક', 'વર અને કન્યા'],
+      ['couplesSub', 'યુગલ: લીટી', 'માતા-પિતાના આશીર્વાદ સાથે જીવનની નવી સફર શરૂ કરીએ છીએ.'],
+      ['coupleTag', 'યુગલ કાર્ડ પરનું લખાણ', 'શુભ લગ્ન'],
+      ['storySmall', 'સફર: નાનું શીર્ષક', 'નવી સફરની શરૂઆત'],
+      ['storyHeading', 'સફર: શીર્ષક', 'પ્રેમ અને પરંપરાનું બંધન'],
+      ['storyQuote', 'સફર: સુવિચાર', '“બે હૈયાં, બે પરિવાર અને એક સુંદર સફર.”'],
+      ['storyText', 'સફર: લખાણ', 'હસતી યાદોથી લઈને જીવનભરના સાથના વચન સુધી, આ શુભ પ્રસંગ આપ સૌ સ્નેહીજનોની હાજરીમાં ઉજવવાની અમારી ઇચ્છા છે.'],
+      ['eventsSmall', 'કાર્યક્રમ: નાનું શીર્ષક', 'કાર્યક્રમ અને મુહૂર્ત'],
+      ['eventsHeading', 'કાર્યક્રમ: શીર્ષક', 'શુભ પ્રસંગો'],
+      ['eventsSub', 'કાર્યક્રમ: લીટી', 'દરેક મંગલ વિધિમાં આપની હાજરી અમારો આનંદ વધારશે.'],
+      ['mainBadge', 'મુખ્ય પ્રસંગ પરનું લખાણ', '⭐ મુખ્ય શુભ પ્રસંગ'],
+      ['familySmall', 'પરિવાર: નાનું શીર્ષક', 'સ્નેહીજનો'],
+      ['familyHeading', 'પરિવાર: શીર્ષક', 'પરિવાર અને સ્નેહીજનો'],
+      ['gallerySmall', 'ગેલેરી: નાનું શીર્ષક', 'યાદગાર પળો'],
+      ['galleryHeading', 'ગેલેરી: શીર્ષક', 'ફોટો ગેલેરી'],
+      ['rsvpSmall', 'હાજરી: નાનું શીર્ષક', 'અમે આવીશું'],
+      ['rsvpHeading', 'હાજરી: શીર્ષક', 'આપ પધારશો ને?'],
+      ['rsvpText', 'હાજરી: લખાણ', 'આપ પ્રસંગમાં પધારી શકશો કે નહીં તે અમને જણાવશો.'],
+      ['contactSmall', 'સંપર્ક: નાનું શીર્ષક', 'કંઈ પણ પૂછવું હોય તો'],
+      ['contactHeading', 'સંપર્ક: શીર્ષક', 'સંપર્ક'],
+      ['venueSmall', 'સ્થળ: નાનું શીર્ષક', 'શુભ સ્થળ'],
+      ['venueHeading', 'સ્થળ: શીર્ષક', 'કેવી રીતે પહોંચશો'],
+      ['closingShloka1', 'આભાર કાર્ડ: શ્લોક ૧', '॥ મંગલમ્ ભગવાન વિષ્ણુઃ મંગલમ્ ગરુડધ્વજઃ ॥'],
+      ['closingShloka2', 'આભાર કાર્ડ: શ્લોક ૨', '॥ મંગલમ્ પુંડરીકાક્ષઃ મંગલાય તનો હરિઃ ॥'],
+      ['closingHeading', 'આભાર કાર્ડ: શીર્ષક', 'સ્નેહભર્યું આમંત્રણ'],
+      ['closingText', 'આભાર કાર્ડ: લખાણ', 'આપની હાજરી અને આશીર્વાદ અમારા આ શુભ પ્રસંગને વધુ આનંદમય બનાવશે.'],
+      ['footerLine', 'છેલ્લી લીટી', 'આપનું શુભ આગમન એ જ અમારા માટે સૌથી મોટા આશીર્વાદ છે'],
+      ['navCountdown', 'મેનુ: કાઉન્ટડાઉન', 'તારીખ'],
+      ['navInvite', 'મેનુ: આમંત્રણ', 'આમંત્રણ'],
+      ['navCouples', 'મેનુ: યુગલ', 'વર-કન્યા'],
+      ['navEvents', 'મેનુ: કાર્યક્રમ', 'કાર્યક્રમ'],
+      ['navFamily', 'મેનુ: પરિવાર', 'પરિવાર'],
+      ['navGallery', 'મેનુ: ગેલેરી', 'ફોટા'],
+      ['navRsvp', 'મેનુ: હાજરી', 'હાજરી'],
+      ['navContact', 'મેનુ: સંપર્ક', 'સંપર્ક'],
+      ['navVenue', 'મેનુ: સ્થળ', 'સ્થળ']
     ]
   };
 
   /* Design photos: [key, label]. Empty means the design's own picture. */
   D.PHOTOS = {
     suraj: [['heroImage', 'પહેલા પાનાનું ચિત્ર (ગણેશજી)'], ['introImage', 'વર-કન્યાનું ચિત્ર']],
+    blush: [['heroImage', 'મુખ્ય કાર્ડનો ફોટો (આડો)'], ['storyImage', '“નવી સફર” નો ફોટો (ઊભો)']],
     atelier: [['heroImage', 'મુખ્ય ફોટો (પહેલું પાનું)'], ['portraitImage', 'યુગલનો ફોટો'], ['coverPoster', 'દરવાજાનો ફોટો (વિડીયો પહેલાં દેખાય)']]
   };
 
@@ -412,6 +482,23 @@
         parts: partsOf(oo), text: t, facts: f, groups: f.groups, poem: f.poem, firms: f.firms, couples: f.couples, gallery: gallery,
         initials: initials, preview: !!ctx.preview, rsvpUrl: ctx.rsvpUrl || '', builderUrl: ctx.builderUrl || '', brand: ctx.brand !== false, guest: ctx.guest || '',
         eventsNote: f.eventsNote, host: f.host
+      }
+    };
+  };
+
+  D.config.blush = function (p, ctx) {
+    ctx = ctx || {};
+    var f = D.facts(p), oo = D.opts(p, 'blush'), m = f.main, t = textOf(oo, 'blush');
+    var anyCouple = f.couples.filter(function (c) { return c.image; })[0];
+    return {
+      meta: { title: plain(p.meta && p.meta.title) || f.title },
+      photos: {
+        hero: photo(p, oo, 'heroImage') || f.heroImage || (anyCouple && anyCouple.image) || 'images/couple.webp',
+        story: photo(p, oo, 'storyImage') || (f.couples[1] && f.couples[1].image) || m.image || 'images/couple.webp'
+      },
+      kk: {
+        parts: partsOf(oo), text: t, facts: f, gallery: f.gallery, preview: !!ctx.preview, rsvpUrl: ctx.rsvpUrl || '', builderUrl: ctx.builderUrl || '',
+        brand: ctx.brand !== false, guest: ctx.guest || ''
       }
     };
   };
