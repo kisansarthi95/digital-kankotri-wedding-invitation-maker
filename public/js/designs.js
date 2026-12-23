@@ -13,7 +13,8 @@
     { id: 'classic', name: 'મંગળ પરિણય', en: 'Classic gate', tag: 'દરવાજો, ફૂલોનો વરસાદ અને આપોઆપ સ્ક્રોલ. ઘણાં યુગલ અને લાંબી નામાવલિ માટે ઉત્તમ.', thumb: 'img/designs/classic.jpg' },
     { id: 'suraj', name: 'શુભ વિવાહ', en: 'Temple door', tag: 'મંદિરનો દરવાજો, કવરમાંથી નીકળતો કાર્ડ, કાર્યક્રમ કાર્ડ અને નકશો.', thumb: 'img/designs/suraj.jpg', path: 'designs/suraj/' },
     { id: 'atelier', name: 'રાજવી કંકોત્રી', en: 'Royal story', tag: 'વીડિયો કવર, પ્રસંગોનાં ચિત્રો, ગેલેરી, શુભેચ્છા અને હાજરી ફોર્મ.', thumb: 'img/designs/atelier.jpg', path: 'designs/atelier/' },
-    { id: 'blush', name: 'ગુલાબી પત્રિકા', en: 'Blush stationery', tag: 'હળવા ગુલાબી રંગની આધુનિક પત્રિકા: ફૂલ વરસે, કાઉન્ટડાઉન, કાર્યક્રમની સમયરેખા, ઉજવણી બટન અને હાજરી ફોર્મ.', thumb: 'img/designs/blush.jpg', path: 'designs/blush/' }
+    { id: 'blush', name: 'ગુલાબી પત્રિકા', en: 'Blush stationery', tag: 'હળવા ગુલાબી રંગની આધુનિક પત્રિકા: ફૂલ વરસે, કાઉન્ટડાઉન, કાર્યક્રમની સમયરેખા, ઉજવણી બટન અને હાજરી ફોર્મ.', thumb: 'img/designs/blush.jpg', path: 'designs/blush/' },
+    { id: 'haldi', name: 'હલ્દી ઉત્સવ', en: 'Scratch & reveal', tag: 'ગલગોટાનાં ફૂલ અને બાંધણી ભાત. મહેમાન આંગળીથી ઘસીને લગ્નની તારીખ જુએ, પછી ફૂલોનો વરસાદ.', thumb: 'img/designs/haldi.jpg', path: 'designs/haldi/' }
   ];
   D.get = function (id) { return D.LIST.filter(function (d) { return d.id === id; })[0] || D.LIST[0]; };
 
@@ -58,6 +59,19 @@
       ['contact', 'સંપર્ક અને ફર્મ', 'ફોન, વોટ્સએપ અને વ્યવસાય'],
       ['venue', 'સ્થળ અને નકશો', 'સ્થળનું નામ, સરનામું અને રસ્તો'],
       ['closing', 'આભાર કાર્ડ', 'મંગલ શ્લોક અને આભાર'],
+      ['footer', 'છેલ્લી લીટી', 'નામ, તારીખ અને આભાર']
+    ],
+    haldi: [
+      ['hero', 'ઘસીને તારીખ જુઓ (શરૂઆત)', 'નામ અને ઘસવાથી દેખાતી તારીખ'],
+      ['countdown', 'કાઉન્ટડાઉન', 'લગ્નને કેટલા દિવસ બાકી'],
+      ['invite', 'આમંત્રણ લખાણ', 'પરિવાર તરફથી આમંત્રણ અને નિમંત્રક'],
+      ['couples', 'વર-કન્યા (દરેક યુગલ)', 'ફોટો, નામ અને વિગત'],
+      ['events', 'કાર્યક્રમ', 'દરેક પ્રસંગનું કાર્ડ'],
+      ['family', 'પરિવારનાં નામ', 'દર્શનાભિલાષી, આશીર્વાદ, ટહુકો'],
+      ['gallery', 'ફોટો ગેલેરી', 'ટચ કરતાં મોટો થાય'],
+      ['rsvp', 'હાજરી ફોર્મ (અમે આવીશું)', 'મહેમાન જવાબ આપે, તમને લિસ્ટમાં દેખાય'],
+      ['contact', 'સંપર્ક અને ફર્મ', 'ફોન, વોટ્સએપ અને વ્યવસાય'],
+      ['venue', 'સ્થળ અને નકશો', 'સ્થળનું નામ, સરનામું અને રસ્તો'],
       ['footer', 'છેલ્લી લીટી', 'નામ, તારીખ અને આભાર']
     ]
   };
@@ -155,12 +169,49 @@
       ['navRsvp', 'મેનુ: હાજરી', 'હાજરી'],
       ['navContact', 'મેનુ: સંપર્ક', 'સંપર્ક'],
       ['navVenue', 'મેનુ: સ્થળ', 'સ્થળ']
+    ],
+    haldi: [
+      ['ganesh', 'ઉપરની લીટી', '॥ શ્રી ગણેશાય નમઃ ॥'],
+      ['shloka', 'શ્લોક', 'વક્રતુણ્ડ મહાકાય સૂર્યકોટિ સમપ્રભ । નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥'],
+      ['eventLine', 'નામની ઉપરની લીટી', 'શુભ લગ્ન'],
+      ['alsoLine', 'બીજાં યુગલની લીટી', 'સાથે જ શુભ લગ્ન'],
+      ['scratchLabel', 'ઘસવાના ગોળા પરનું લખાણ', 'અહીં ઘસો'],
+      ['scratchHint', 'ગોળા નીચેની લીટી', 'આંગળીથી ઘસો અને શુભ તારીખ જુઓ'],
+      ['scratchDone', 'તારીખ દેખાયા પછીની લીટી', 'આ શુભ દિવસે આપની રાહ જોઈશું 🙏'],
+      ['scrollHint', 'નીચે જવાનું લખાણ', 'આમંત્રણ વાંચો'],
+      ['countSmall', 'કાઉન્ટડાઉન: નાનું શીર્ષક', 'શુભ ઘડીની પ્રતીક્ષા'],
+      ['countHeading', 'કાઉન્ટડાઉન: શીર્ષક', 'લગ્નને હવે બાકી'],
+      ['countDone', 'પ્રસંગ પછીનું લખાણ', 'શુભ લગ્ન સંપન્ન થયાં. આપના આશીર્વાદ બદલ આભાર 🙏'],
+      ['calendarButton', 'કેલેન્ડર બટન', 'તારીખ કેલેન્ડરમાં ઉમેરો'],
+      ['inviteSmall', 'આમંત્રણ: નાનું શીર્ષક', 'સ્નેહભર્યું'],
+      ['inviteHeading', 'આમંત્રણ: શીર્ષક', 'આમંત્રણ'],
+      ['couplesSmall', 'યુગલ: નાનું શીર્ષક', 'બે પરિવારનું મિલન'],
+      ['couplesHeading', 'યુગલ: શીર્ષક', 'વર અને કન્યા'],
+      ['couplesSub', 'યુગલ: લીટી', 'વડીલોના આશીર્વાદ સાથે નવી સફરની શરૂઆત'],
+      ['storyQuote', 'યુગલ: સુવિચાર', '“હળદરનો રંગ, મહેંદીની સુગંધ અને સાત ફેરાનું વચન.”'],
+      ['storyText', 'યુગલ: લખાણ', 'આ આનંદના અવસરે આપ સૌ સ્નેહીજનોની હાજરી અમારા માટે સૌથી મોટી ભેટ છે.'],
+      ['eventsSmall', 'કાર્યક્રમ: નાનું શીર્ષક', 'મંગલ પ્રસંગો'],
+      ['eventsHeading', 'કાર્યક્રમ: શીર્ષક', 'શુભ કાર્યક્રમ'],
+      ['eventsSub', 'કાર્યક્રમ: લીટી', 'દરેક પ્રસંગે આપની હાજરી અમારો ઉત્સાહ વધારશે.'],
+      ['mainTag', 'મુખ્ય પ્રસંગ પરનું લખાણ', '⭐ મુખ્ય પ્રસંગ'],
+      ['familySmall', 'પરિવાર: નાનું શીર્ષક', 'સ્નેહીજનો'],
+      ['familyHeading', 'પરિવાર: શીર્ષક', 'પરિવાર અને સ્નેહીજનો'],
+      ['gallerySmall', 'ગેલેરી: નાનું શીર્ષક', 'યાદગાર પળો'],
+      ['galleryHeading', 'ગેલેરી: શીર્ષક', 'ફોટો ગેલેરી'],
+      ['rsvpSmall', 'હાજરી: નાનું શીર્ષક', 'અમે આવીશું'],
+      ['rsvpHeading', 'હાજરી: શીર્ષક', 'આપ પધારશો ને?'],
+      ['rsvpText', 'હાજરી: લખાણ', 'આપ પ્રસંગમાં પધારી શકશો કે નહીં તે અમને જણાવશો.'],
+      ['contactHeading', 'સંપર્ક: શીર્ષક', 'સંપર્ક'],
+      ['venueSmall', 'સ્થળ: નાનું શીર્ષક', 'શુભ સ્થળ'],
+      ['venueHeading', 'સ્થળ: શીર્ષક', 'કેવી રીતે પહોંચશો'],
+      ['footerLine', 'છેલ્લી લીટી', 'આપનું શુભ આગમન એ જ અમારા માટે સૌથી મોટા આશીર્વાદ છે']
     ]
   };
 
   /* Design photos: [key, label]. Empty means the design's own picture. */
   D.PHOTOS = {
     suraj: [['heroImage', 'પહેલા પાનાનું ચિત્ર (ગણેશજી)'], ['introImage', 'વર-કન્યાનું ચિત્ર']],
+    haldi: [['storyImage', 'વર-કન્યા વિભાગનો મોટો ફોટો (ઇચ્છા હોય તો)']],
     blush: [['heroImage', 'મુખ્ય કાર્ડનો ફોટો (આડો)'], ['storyImage', '“નવી સફર” નો ફોટો (ઊભો)']],
     atelier: [['heroImage', 'મુખ્ય ફોટો (પહેલું પાનું)'], ['portraitImage', 'યુગલનો ફોટો'], ['coverPoster', 'દરવાજાનો ફોટો (વિડીયો પહેલાં દેખાય)']]
   };
@@ -496,6 +547,19 @@
         hero: photo(p, oo, 'heroImage') || f.heroImage || (anyCouple && anyCouple.image) || 'images/couple.webp',
         story: photo(p, oo, 'storyImage') || (f.couples[1] && f.couples[1].image) || m.image || 'images/couple.webp'
       },
+      kk: {
+        parts: partsOf(oo), text: t, facts: f, gallery: f.gallery, preview: !!ctx.preview, rsvpUrl: ctx.rsvpUrl || '', builderUrl: ctx.builderUrl || '',
+        brand: ctx.brand !== false, guest: ctx.guest || ''
+      }
+    };
+  };
+
+  D.config.haldi = function (p, ctx) {
+    ctx = ctx || {};
+    var f = D.facts(p), oo = D.opts(p, 'haldi'), t = textOf(oo, 'haldi');
+    return {
+      meta: { title: plain(p.meta && p.meta.title) || f.title },
+      photos: { story: photo(p, oo, 'storyImage') || f.heroImage || '' },
       kk: {
         parts: partsOf(oo), text: t, facts: f, gallery: f.gallery, preview: !!ctx.preview, rsvpUrl: ctx.rsvpUrl || '', builderUrl: ctx.builderUrl || '',
         brand: ctx.brand !== false, guest: ctx.guest || ''
