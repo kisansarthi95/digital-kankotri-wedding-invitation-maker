@@ -122,18 +122,26 @@ export const OpeningCover: React.FC<OpeningCoverProps> = ({ isOpen, onOpen }) =>
 
             {/* Main Envelope Video Player / Poster */}
             <div className="relative w-full max-w-3xl flex items-center justify-center">
-              <video
-                ref={videoRef}
-                playsInline
-                webkit-playsinline="true"
-                preload="auto"
-                muted
-                poster={weddingConfig.openingCover.poster}
-                onEnded={handleFinish}
-                className="w-full h-auto max-h-[100vh] object-contain cursor-pointer shadow-2xl rounded-sm"
-              >
-                <source src={weddingConfig.openingCover.video} type="video/mp4" />
-              </video>
+              {weddingConfig.openingCover.video ? (
+                <video
+                  ref={videoRef}
+                  playsInline
+                  webkit-playsinline="true"
+                  preload="auto"
+                  muted
+                  poster={weddingConfig.openingCover.poster}
+                  onEnded={handleFinish}
+                  className="w-full h-auto max-h-[100vh] object-contain cursor-pointer shadow-2xl rounded-sm"
+                >
+                  <source src={weddingConfig.openingCover.video} />
+                </video>
+              ) : (
+                <img
+                  src={weddingConfig.openingCover.poster}
+                  alt=""
+                  className="w-full h-auto max-h-[100vh] object-contain cursor-pointer shadow-2xl rounded-sm"
+                />
+              )}
 
               {/* Soft Golden Halo behind envelope */}
               <div className="absolute -inset-4 bg-[#C2A773]/10 rounded-full blur-2xl pointer-events-none -z-10" />

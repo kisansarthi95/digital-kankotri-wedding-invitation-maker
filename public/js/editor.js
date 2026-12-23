@@ -109,8 +109,28 @@
       .then(function (t) { tplCache[id] = t; return t; });
   }
   function builderHome() { return new URL('./', location.href).href; }
+  /* Big videos go to the preview as blob links instead of being copied into the page each time. */
+  var blobs = {};
+  function withBlobVideos(p) {
+    var vids = p.videos || {}, ids = Object.keys(vids);
+    if (!ids.length) return p;
+    var out = Object.assign({}, p, { videos: {} });
+    ids.forEach(function (id) {
+      var v = vids[id], src = v.src;
+      if (/^data:/.test(src)) {
+        if (!blobs[id] || blobs[id].data !== src) {
+          var m = /^data:([^;]+);base64,(.*)$/.exec(src), bin = atob(m[2]), a = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+          blobs[id] = { data: src, url: URL.createObjectURL(new Blob([a], { type: m[1] })) };
+        }
+        src = blobs[id].url;
+      }
+      out.videos[id] = Object.assign({}, v, { src: src });
+    });
+    return out;
+  }
   function designHTML(id, preview) {
-    var cfg = KK.designs.config[id](app.project, { preview: preview, builderUrl: builderHome() });
+    var cfg = KK.designs.config[id](withBlobVideos(app.project), { preview: preview, builderUrl: builderHome() });
     return KK.designs.inject(tplCache[id], cfg, new URL(KK.designs.get(id).path, location.href).href);
   }
   function showDesign(keepScroll) {

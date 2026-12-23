@@ -92,7 +92,13 @@
   /* Design photos: [key, label]. Empty means the design's own picture. */
   D.PHOTOS = {
     suraj: [['heroImage', 'પહેલા પાનાનું ચિત્ર (ગણેશજી)'], ['introImage', 'વર-કન્યાનું ચિત્ર']],
-    atelier: [['heroImage', 'મુખ્ય ફોટો (પહેલું પાનું)'], ['portraitImage', 'યુગલનો ફોટો']]
+    atelier: [['heroImage', 'મુખ્ય ફોટો (પહેલું પાનું)'], ['portraitImage', 'યુગલનો ફોટો'], ['coverPoster', 'દરવાજાનો ફોટો (વિડીયો પહેલાં દેખાય)']]
+  };
+
+  /* Videos a design plays: [key, label, the design's own video ('' = none by default)]. */
+  D.VIDEOS = {
+    suraj: [['heroVideo', 'પહેલા પાનાની પાછળ ચાલતો વિડીયો', '']],
+    atelier: [['coverVideo', 'શરૂઆતમાં દરવાજો ખૂલવાનો વિડીયો', 'assets/video/envelope-open.mp4']]
   };
 
   /* Atelier event pictures (some have Gujarati words painted in), chosen by keywords in the event name. */
@@ -308,6 +314,14 @@
     o.extras.forEach(function (x) { map[x.id] = x; });
     return o.parts.map(function (x) { return { id: x.id, on: x.on !== false, extra: map[x.id] || null }; });
   }
+  function video(p, o, id, key) {
+    var def = ((D.VIDEOS[id] || []).filter(function (x) { return x[0] === key; })[0] || [])[2] || '';
+    var v = o.videos && o.videos[key];
+    if (v === 'none') return '';
+    if (v && v.id && p.videos && p.videos[v.id] && p.videos[v.id].src) return p.videos[v.id].src;
+    return def;
+  }
+  D.videoOf = video;
   function photo(p, o, key) { var r = o.photos[key]; return r && r.id && p.images && p.images[r.id] ? p.images[r.id].src : ''; }
 
   /* ---------- design configs ---------- */
@@ -325,7 +339,7 @@
       venue: f.venue ? { name: f.venue.name, city: f.venue.address, mapQuery: f.venue.address || f.venue.name, mapLink: f.venue.mapUrl, parkingNote: '' } : { name: '', city: '', mapQuery: '' },
       schedule: { events: f.events.map(function (e) { return { title: e.title, subtitle: e.chips.join(', ') || e.samvat, dateDisplay: e.date, dateISO: e.iso, timeDisplay: e.time, venueLine: e.venue }; }) },
       media: {
-        heroVideoDesktop: '', heroVideoMobile: '', bgMusicPrimary: 'music/hero.mp3', bgMusicSecondary: 'music/invitation.mp3',
+        heroVideoDesktop: video(p, oo, 'suraj', 'heroVideo'), heroVideoMobile: '', bgMusicPrimary: 'music/hero.mp3', bgMusicSecondary: 'music/invitation.mp3',
         heroImage: photo(p, oo, 'heroImage') || 'images/ganesh.webp',
         introImage: photo(p, oo, 'introImage') || m.image || 'images/couple.webp'
       },
@@ -367,7 +381,7 @@
     ]);
     return {
       meta: { title: plain(p.meta && p.meta.title) || f.title, description: f.description, siteUrl: '', ogImage: '' },
-      openingCover: { video: 'assets/video/envelope-open.mp4', poster: 'assets/images/envelope-poster.jpg', tapHint: t.tapHint },
+      openingCover: { video: video(p, oo, 'atelier', 'coverVideo'), poster: photo(p, oo, 'coverPoster') || 'assets/images/envelope-poster.jpg', tapHint: t.tapHint },
       audio: { src: 'assets/audio/mangal-dhun.mp3', title: 'મંગલ ધૂન', loop: true },
       couple: {
         title: (m.short1 || m.name1) + ' સંગ ' + (m.short2 || m.name2), subtitle: f.family || 'એક સુંદર શરૂઆત',

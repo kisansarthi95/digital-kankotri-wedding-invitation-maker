@@ -83,6 +83,58 @@
   };
 
   /* Design-only extras: headings, own photos, event pictures and wishes. */
+
+  /* One video slot: the design's own video, the customer's video, or none. */
+  function videoField(x, o, ch) {
+    var key = x[0], wrap = h('div.fld');
+    var file = h('input', { type: 'file', accept: 'video/mp4,video/webm', style: 'display:none' });
+    function proj() { return KK.app.project; }
+    function draw() {
+      wrap.innerHTML = '';
+      var v = o.videos[key], mine = v && v.id && proj().videos && proj().videos[v.id];
+      var mode = v === 'none' ? 'none' : mine ? 'own' : 'def';
+      wrap.appendChild(h('span.lb', x[1]));
+      var opts = [['def', x[2] ? '🎞️ ડિઝાઇનનો વિડીયો' : '— વિડીયો નહીં (ડિઝાઇન મુજબ)'], ['own', '📤 મારો વિડીયો'], ['none', '✖ વિડીયો નહીં']];
+      if (!x[2]) opts.splice(2, 1);
+      var sel = h('select', { onchange: function (e) {
+        var val = e.target.value;
+        if (val === 'own') { file.click(); e.target.value = mode; return; }
+        if (val === 'none') o.videos[key] = 'none'; else delete o.videos[key];
+        ch(); draw();
+      } }, opts.map(function (c) { return h('option', { value: c[0], selected: c[0] === mode }, c[1]); }));
+      wrap.appendChild(sel);
+      if (mine) {
+        wrap.appendChild(h('div.imgrow', null, h('span', '🎬 ' + (mine.name || 'વિડીયો')),
+          h('button.btn2.sm', { type: 'button', onclick: function () { file.click(); } }, '📤 બદલો'),
+          h('button.btn2.sm.danger', { type: 'button', onclick: function () { delete proj().videos[v.id]; delete o.videos[key]; ch(); draw(); } }, '✖ દૂર')));
+      }
+      wrap.appendChild(file);
+    }
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0];
+      file.value = '';
+      if (!f) return;
+      if (!/^video\/(mp4|webm)$/.test(f.type)) { KK.toast('ફક્ત MP4 કે WebM વિડીયો ચાલશે', true); return; }
+      if (f.size > 20 * 1024 * 1024) { KK.toast('વિડીયો ૨૦ MB થી નાનો રાખો', true); return; }
+      KK.toast('⏳ વિડીયો ઉમેરાય છે…');
+      var r = new FileReader();
+      r.onload = function () {
+        var p = proj(), old = o.videos[key];
+        p.videos = p.videos || {};
+        if (old && old.id) delete p.videos[old.id];
+        var vid = 'vid_' + Math.random().toString(36).slice(2, 8);
+        p.videos[vid] = { id: vid, name: f.name.slice(0, 80), src: r.result };
+        o.videos[key] = { id: vid };
+        ch(); draw();
+        KK.toast('✓ વિડીયો ઉમેરાયો');
+      };
+      r.onerror = function () { KK.toast('વિડીયો ખૂલ્યો નહીં', true); };
+      r.readAsDataURL(f);
+    });
+    draw();
+    return wrap;
+  }
+
   KK.designExtras = function (el) {
     var id = KK.designId();
     if (id === 'classic') return;
@@ -103,6 +155,16 @@
     pb.appendChild(h('small.hint', '👉 ખાલી રાખો તો ડિઝાઇનનું પોતાનું ચિત્ર દેખાશે. તમે યુગલમાં મૂકેલો ફોટો આપોઆપ વપરાશે.'));
     KK.form(pb, o, (D.PHOTOS[id] || []).map(function (x) { return { t: 'image', k: 'photos.' + x[0], label: x[1], noStyle: true }; }), ch);
     el.appendChild(ph);
+
+    if ((D.VIDEOS[id] || []).length) {
+      var vp = h('details.grp', null, h('summary', '🎬 વિડીયો'));
+      var vb = h('div.gbody');
+      vp.appendChild(vb);
+      vb.appendChild(h('small.hint', '👉 ડિઝાઇનનો વિડીયો રાખો, તમારો પોતાનો MP4 વિડીયો મૂકો (૨૦ MB સુધી), અથવા વિડીયો કાઢી નાખો.'));
+      o.videos = o.videos || {};
+      (D.VIDEOS[id] || []).forEach(function (x) { vb.appendChild(videoField(x, o, ch)); });
+      el.appendChild(vp);
+    }
 
     if (id === 'atelier') {
       var evs = D.facts(p()).events;
